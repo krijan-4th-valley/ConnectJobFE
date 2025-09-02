@@ -1,0 +1,149 @@
+@import "~/variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+.wrapper {
+  font-family: $fontBold;
+  margin: 100px 80px 5px;
+
+  @media (max-width: $break-sm) {
+    margin: 70px 30px 5px;
+  }
+  @media (max-width: $break-xs) {
+    margin: unset;
+    padding: 0 20px;
+  }
+
+  .title {
+    font-weight: bold;
+    font-size: 5vh;
+    margin-bottom: 100px;
+    color: #2f2e41;
+    position: relative;
+
+    @media (max-width: $break-sm) {
+      font-size: 4vh;
+    }
+    @media (max-width: $break-xs) {
+      font-size: 2.5vh;
+      margin: 50px 0px;
+    }
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -30px; /*下線の上下位置調整*/
+      display: inline-block;
+      width: 13vw; /*下線の幅*/
+      height: 0.5vh; /*下線の太さ*/
+      -moz-transform: translateX(-50%);
+      -webkit-transform: translateX(-50%);
+      -ms-transform: translateX(-50%);
+      transform: translate(-50%); /*位置調整*/
+      background-color: black; /*下線の色*/
+
+      @media (max-width: $break-sm) {
+        width: 20vw;
+      }
+      @media (max-width: $break-xs) {
+        width: 30vw;
+        bottom: -20px;
+      }
+    }
+  }
+
+  .text {
+    font-weight: bold;
+    font-size: 3vh;
+    color: #2f2e41;
+
+    @media (max-width: $break-sm) {
+      font-size: 2vh;
+    }
+    @media (max-width: $break-xs) {
+      line-height: 3vh;
+    }
+  }
+  .comment {
+    font-weight: bold;
+    font-size: 2vh;
+    color: #2f2e41;
+
+    @media (max-width: $break-sm) {
+      font-size: 1.5vh;
+    }
+    @media (max-width: $break-xs) {
+      line-height: 2vh;
+    }
+  }
+
+  // blog slides
+  .slidesTitle {
+    font-size: 6vh;
+    position: relative;
+
+    @media (max-width: $break-sm) {
+      font-size: 5vh;
+    }
+    @media (max-width: $break-xs) {
+      font-size: 3vh;
+    }
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -20px; /*下線の上下位置調整*/
+      display: inline-block;
+      width: 13vw; /*下線の幅*/
+      height: 0.5vh; /*下線の太さ*/
+      -moz-transform: translateX(-50%);
+      -webkit-transform: translateX(-50%);
+      -ms-transform: translateX(-50%);
+      transform: translate(-50%); /*位置調整*/
+      background-color: #2f2e41; /*下線の色*/
+      @media (max-width: $break-sm) {
+        width: 20vw;
+      }
+      @media (max-width: $break-xs) {
+        width: 25vw;
+      }
+    }
+  }
+
+  .slidesToList {
+    outline: none;
+    height: 7vh;
+    width: 25vw;
+    text-align: center;
+    background: #fff;
+    border: 3px solid $primaryColor;
+    color: $primaryColor;
+    letter-spacing: 1px;
+    text-shadow: 0;
+    font-size: 2vh;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    @media (max-width: $break-sm) {
+      text-align: center !important;
+      height: 5vh;
+      width: 30vw;
+      font-size: 2vh;
+    }
+    @media (max-width: $break-xs) {
+      height: 7vh;
+      width: 50vw;
+      font-size: 2vh;
+    }
+
+    &:hover {
+      color: white;
+      background: $primaryColor;
+    }
+    &:active {
+      letter-spacing: 2px;
+    }
+  }
+}

@@ -1,0 +1,182 @@
+// @import "~/variables.scss";
+// @import "~/mixins.scss";
+
+// .sectionBackground {
+//     @include sectionBackground(80px);
+//     margin-bottom: 30px;
+
+//     h2 {
+//         @include h2(32px);
+//     }
+
+//     .one {
+//         @include one(55px)
+//     }
+// }
+
+// .outerConatiner {
+//     height: 75vh;
+
+// }
+
+// .leftImageContainer {
+//     padding: 0px;
+
+//     img {
+//         width: 100%;
+//         height: 100%;
+//         object-fit: cover;
+//         border-bottom-left-radius: 20px;
+//         border-top-left-radius: 20px;
+//         object-position: 100%;
+
+//         @media (max-width:$break-xs) {
+//             object-position: 80%;
+//         }
+
+//         @media (min-width:$break-xs) AND (max-width:$break-sm) {
+//             object-position: 70%;
+//         }
+
+//         @media (min-width:$break-sm) AND (max-width:$break-lg) {
+//             object-position: 85%;
+//         }
+//     }
+// }
+
+// .rightContainer {
+//     background: #205732;
+//     border-end-end-radius: 20px;
+//     border-start-end-radius: 20px;
+//     padding: 40px 20px !important;
+//     transition: transform 0.2s ease-in-out;
+
+//     @media (max-width:$break-md) {
+//         padding: 25px 15px !important;
+//     }
+
+//     .boxInner {
+//         .box {
+//             overflow: hidden;
+//             text-overflow: ellipsis;
+
+//             h3 {
+//                 line-height: inherit;
+//                 text-align: left;
+//                 font-weight: bold;
+//                 font-size: 1.75rem;
+//             }
+
+//             div {
+//                 padding: 20px 0px;
+
+//                 p {
+//                     text-align: justify;
+//                     line-height: inherit;
+//                     font-size: 1rem;
+//                 }
+//             }
+
+//             @media (max-width:$break-sm) {
+//                 h3 {
+//                     font-size: 18px;
+//                 }
+
+//                 div {
+//                     p {
+//                         font-size: 14px;
+//                     }
+//                 }
+//             }
+
+//             @media (min-width:$break-sm) AND (max-width:$break-md) {
+//                 h3 {
+//                     font-size: 1.5rem;
+//                 }
+
+//                 p {
+//                     font-size: 14px;
+//                 }
+//             }
+//         }
+
+//     }
+
+//     .linkButton {
+//         text-decoration: underline;
+//         cursor: pointer;
+//     }
+
+//     .applyButton {
+//         padding: 6px 16px;
+//         border-radius: 6px;
+//         margin-top: 10px;
+//         background-color: #eb501e;
+//         color: #ffffff;
+//         white-space: nowrap;
+//         font-family: "Open Sans", sans-serif;
+//         cursor: pointer;
+//         border: 2px solid #eb501e;
+//         transition: all 0.3s;
+//     }
+
+//     &:hover {
+//         background-color: $primaryColor;
+//         color: #fff;
+
+//         .applyButton {
+//             background-color: #fff;
+//             color: $primaryColor;
+
+//             @media (min-width:$break-md) AND (max-width:1020px) {
+//                 transform: translateX(130%);
+//             }
+
+//             @media (min-width:1020px) AND (max-width:1250px) {
+//                 transform: translateX(140%);
+//             }
+
+//             @media (min-width:1250px) AND (max-width:1300px) {
+//                 transform: translateX(160%);
+//             }
+
+//             @media (min-width:1300px) AND (max-width:1400px) {
+//                 transform: translateX(190%);
+//             }
+
+//             @media (min-width:1400px) AND (max-width:1500px) {
+//                 transform: translateX(220%);
+//             }
+
+//             @media (min-width:1500px) {
+//                 transform: translateX(250%);
+//             }
+//         }
+//     }
+// }
+
+// /* Media query for mobile devices */
+// @media screen and (max-width: $break-md) {
+//     .rightContainer {
+//         .boxInner {
+//             .box {
+//                 h4 {
+//                     text-align: left;
+//                 }
+//             }
+//         }
+//     }
+// }
+
+// /* Media query for small and medium devices */
+// @media screen and (min-width: $break-md) and (max-width: $break-lg) {
+//     .rightContainer {
+//         .boxInner {
+//             .box {
+//                 h4 {
+//                     text-align: left;
+//                 }
+//             }
+//         }
+//     }
+// }

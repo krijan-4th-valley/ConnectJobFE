@@ -1,0 +1,173 @@
+@import "~/variables.scss";
+
+.jobFair {}
+
+.jobCarousel {
+  width: 100%;
+
+  .optionalHeader {
+    align-self: flex-start;
+    font-weight: bold;
+    font-size: 5vh !important;
+    color: $primaryColor;
+    margin-bottom: 50px;
+
+    @media (max-width: $break-md) {
+      margin-bottom: 20px;
+      align-self: center;
+      text-align: center;
+      font-size: 4vh !important;
+    }
+
+    @media (max-width: $break-xs) {
+      font-size: 3vh !important;
+      margin-bottom: unset;
+    }
+  }
+
+  .header {
+    flex-direction: row;
+
+    @media (max-width: $break-sm) {
+      flex-direction: column;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .title {
+      font-size: 50px;
+      font-family: $fontBold;
+      line-height: 1.38;
+      color: $primaryColor;
+
+      @media (max-width: $break-md) {
+        font-size: 36px;
+      }
+
+      @media (max-width: $break-sm) {
+        font-size: 25px;
+      }
+    }
+
+    .subTitle {
+      font-family: $fontBold;
+      font-size: 21px;
+      line-height: 3.29;
+      color: #383838;
+
+      @media (max-width: $break-md) {
+        font-size: 18px;
+      }
+
+      @media (max-width: $break-sm) {
+        font-size: 21px;
+        line-height: 3;
+      }
+    }
+
+    .titleISJ {
+      font-size: 4vh;
+      font-family: $fontBold;
+      color: $primaryColor;
+      padding-left: 50px;
+
+      @media (max-width: $break-lg) {
+        padding-left: 40px;
+        font-size: 3.5vh;
+      }
+
+      @media (max-width: $break-sm) {
+        font-size: 4vh;
+        padding-left: unset;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: $break-xs) {
+        font-size: 3vh;
+      }
+    }
+
+    .subTitleISJ {
+      font-family: $fontBold;
+      font-size: 2.5vh;
+      line-height: 2.5;
+      color: #383838;
+
+      @media (max-width: $break-lg) {
+        font-size: 2vh;
+        line-height: 3;
+      }
+
+      @media (max-width: $break-xs) {
+        font-size: 2vh;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  .background {
+    width: 100%;
+
+    @media (max-width: $break-sm) {
+      // padding-top: 30px !important;
+      padding-bottom: 30px !important;
+    }
+
+    @media (min-width: $break-sm) AND (max-width:$break-md) {
+      // padding-top: 30px !important;
+      // padding-bottom: 30px !important;
+    }
+
+    .itemBox {
+      background-color: white;
+      border-radius: 10px;
+      padding-left: 10px;
+      padding-right: 10px;
+
+      .leftBox {
+        border-radius: 10px;
+
+        .carouselBg {
+          color: white;
+          padding: 33px 66px 66px 66px;
+          border-radius: 20px;
+          background-size: cover;
+
+          .textHead {
+            text-shadow: 0 0 7px rgba(0, 0, 0, 0.5);
+            font-family: $fontBold;
+            font-size: 57px;
+            line-height: 1.05;
+          }
+
+          .content {
+            margin-top: 24px;
+            font-family: $fontBold;
+            font-size: 20px;
+            line-height: 1.58;
+          }
+
+          .whiteBadge {
+            background-color: white;
+            color: #383838;
+          }
+
+          .badge {
+            border-radius: 12.5px;
+            width: fit-content;
+
+            span {
+              margin: 0 10px 0 10px;
+              font-size: 12.8px;
+              line-height: 1.88;
+            }
+          }
+        }
+      }
+
+      .logoFeatured {
+        width: 30%;
+      }
+    }
+  }
+}

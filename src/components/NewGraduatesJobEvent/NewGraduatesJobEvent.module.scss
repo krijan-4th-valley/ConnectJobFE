@@ -1,0 +1,18 @@
+@import "~/variables.scss";
+@import "~/mixins.scss";
+
+.jobEvent {
+  // background-color: #fafafa;
+
+  .sectionBackground {
+    @include sectionBackground(100px);
+  }
+
+  h2 {
+    @include h2(32px);
+  }
+
+  .one {
+    @include one(25px);
+  }
+}

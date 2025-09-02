@@ -1,0 +1,54 @@
+@import "~/variables.scss";
+
+.gridConatiner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    cursor: pointer;
+
+    .gridItem {
+        position: relative;
+        border: none;
+        padding: 15px;
+        border-bottom: 2px solid transparent;
+        transition: border-bottom-color 0.3s ease;
+    }
+
+    @media (max-width: $break-sm) {
+        .gridItem {
+            padding: 15px 0;
+        }
+    }
+
+    .active {
+        /* Add your active tab styles here */
+        background-color: #fafafa;
+        color: #eb510e;
+        font-weight: bold;
+        border-bottom-color: #eb510e;
+
+        @media (max-width: $break-md) {
+            font-size: 14px;
+        }
+    }
+
+    .unactive {
+        /* Add your active tab styles here */
+        background-color: #FAFAFA;
+        font-weight: bold;
+
+        @media (max-width: $break-md) {
+            font-size: 14px;
+        }
+    }
+
+    .gridItem:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 1px;
+        background-color: gainsboro;
+    }
+}

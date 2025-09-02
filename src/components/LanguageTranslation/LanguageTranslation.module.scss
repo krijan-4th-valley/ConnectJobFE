@@ -1,0 +1,86 @@
+@import "~/variables.scss";
+
+.language {
+  font-family: $fontBold;
+  background: #ffffff;
+  border-radius: 5px;
+  top: 60px;
+  z-index: -10000;
+  transition: 0.4s ease-in-out;
+  cursor: pointer;
+  border-radius: 25px;
+  padding: 1px 5px 1px 2px;
+  border: 2px solid #eb501e;
+
+  @media (max-width: $break-md) {
+    transition: 0.2s ease-in-out;
+  }
+
+  .item {
+    transition: 0.4s ease-in-out;
+
+    span {
+      padding-left: 8px;
+
+      @media (max-width: $break-md) {
+        padding-left: 8px;
+      }
+    }
+
+    img {
+      width: 24px;
+
+      @media (max-width: $break-md) {
+        width: 22px;
+      }
+    }
+  }
+}
+
+.dropItems {
+  font-family: $fontBold;
+  background: #ffffff;
+  position: absolute;
+  border-radius: 5px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  top: 60px;
+  z-index: -10000;
+  transition: 0.4s ease-in-out;
+  transform: translate(-25px, 0px);
+
+  @media (max-width: $break-sm) {
+    top: 40px;
+  }
+
+  .item {
+    transition: 0.4s ease-in-out;
+    padding: 0.6rem 1.5rem 0.6rem 1.5rem;
+
+    &:hover {
+      background: #fafafa;
+    }
+
+    span {
+      padding-left: 15px;
+    }
+
+    img {
+      width: 24px;
+
+      @media (max-width: $break-md) {
+        width: 22px;
+      }
+    }
+  }
+}
+
+.show {
+  opacity: 1 !important;
+  cursor: pointer;
+  visibility: visible !important;
+}
+
+.showOff {
+  opacity: 0;
+  visibility: hidden;
+}

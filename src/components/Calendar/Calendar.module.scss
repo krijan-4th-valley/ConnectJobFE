@@ -1,0 +1,14 @@
+@import "~/variables.scss";
+@import "~/mixins.scss";
+
+.sectionBackground {
+    @include sectionBackground(80px);
+
+    h2 {
+        @include h2(32px);
+    }
+
+    .one {
+        @include one(55px);
+    }
+}

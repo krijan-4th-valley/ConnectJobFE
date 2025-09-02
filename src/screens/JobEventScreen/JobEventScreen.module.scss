@@ -1,0 +1,495 @@
+@import "~/variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+@import "~/mixins.scss";
+
+.containerTop {
+  font-family: $fontBold;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #ffd8c3;
+  border-radius: 10px;
+
+  img {
+    width: 100%;
+    object-fit: cover;
+    color: white;
+    max-height: 360px;
+    object-position: 50% 35%;
+    height: 50vh;
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+
+    @media (max-width: $break-sm) {
+      object-position: 50% 0%;
+      max-height: 500px;
+      height: 72vh;
+    }
+
+    @media (min-width: $break-sm) AND (max-width: $break-md) {
+      max-height: 410px;
+      height: 62vh;
+    }
+
+    @media (min-width: $break-md) AND (max-width: $break-xl) {
+      max-height: 410px;
+      height: 60vh;
+    }
+
+    @media (min-width: $break-xl) {
+      object-position: 57% 0%;
+      max-height: 410px;
+      height: 57vh;
+    }
+  }
+
+  .textOverlay {
+    color: #000;
+    padding: 40px 45px 0px 45px;
+
+    @media (max-width: $break-md) {
+      padding: 30px 20px 0 20px;
+    }
+
+    @media (min-width: $break-md) AND (max-width: $break-lg) {
+      padding: 30px 25px 0px 25px;
+    }
+
+    /* This prevents the text from being interactive */
+    h4 {
+      font-size: 1.4rem;
+      font-weight: bold;
+      line-height: 1.8rem;
+
+      @media (max-width: $break-sm) {
+        font-size: 1rem;
+      }
+
+      @media (min-width: $break-sm) AND (max-width: $break-lg) {
+        font-size: 1.2rem;
+      }
+    }
+
+    span {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: -15px;
+
+      @media (max-width: $break-sm) {
+        font-size: 0.9rem;
+      }
+
+      @media (min-width: $break-sm) AND (max-width: $break-lg) {
+        font-size: 0.9rem;
+      }
+    }
+
+    p {
+      font-size: 0.9rem;
+      margin: 1.2rem 0;
+      line-height: 24px;
+      overflow-y: auto;
+      height: 13vh;
+
+      @media (max-width: $break-sm) {
+        font-size: 0.8rem;
+        height: 19vh;
+      }
+
+      @media (min-width: $break-sm) AND (max-width: $break-xxl) {
+        height: 16vh;
+      }
+
+      @media (min-width: $break-xxl) {
+        height: 9vh;
+      }
+
+      &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        background-color: #f5f5f5;
+      }
+
+      &::-webkit-scrollbar {
+        width: 5px;
+        background-color: #f5f5f5;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+        background-color: $primaryColor;
+      }
+    }
+
+    Button {
+      padding: 6px 16px;
+      border-radius: 50px;
+      background-color: #eb501e;
+      color: #ffffff;
+      white-space: nowrap;
+      font-family: "Open Sans", sans-serif;
+      cursor: pointer;
+      border: 2px solid #eb501e;
+      animation-name: bouncing-arrow;
+      animation-duration: 2s;
+      animation-iteration-count: infinite;
+
+      &:hover {
+        animation-play-state: paused;
+        color: #eb501e;
+        background-color: #fff;
+      }
+
+      u {
+        text-decoration: none;
+      }
+    }
+  }
+
+  div {
+    h2 {
+      font-size: 3rem;
+      text-align: center;
+      text-transform: capitalize;
+    }
+
+    @media (max-width: $break-sm) {
+      h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (min-width: $break-sm) and (max-width: $break-md) {
+      h2 {
+        font-size: 2.5rem;
+      }
+    }
+  }
+
+  /* Optional gap between the parts */
+  .topImage {
+    // width: calc(100% + 32px);
+    height: 60vh;
+    background-size: cover;
+
+    // Medium devices (tablets, 768px and up)
+    @media (min-width: 768px) and (max-width: 991.98px) {
+      // width: calc(100% + 52px);
+      // height: 300px;
+    }
+
+    // Large devices (desktops, 992px and up)
+    @media (min-width: 992px) and (max-width: 1199.98px) {
+      // width: calc(100% + 80px);
+      // height: 350px;
+    }
+
+    // Extra large devices (large desktops, 1200px and up)
+    @media (min-width: 1200px) and (max-width: 1399.98px) {
+      // width: calc(100% + #{2 * $containerPadding});
+      // height: 380px;
+    }
+
+    @media (min-width: 1400px) and (max-width: 1599.98px) {
+      // width: calc(100% + #{2 * $containerPadding});
+      // height: 500px;
+    }
+
+    @media (min-width: 1600px) {
+      // width: calc(100% + #{2 * $containerPadding});
+      // height: 400px;
+    }
+  }
+}
+
+.container {
+  font-family: $fontBold;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 30px;
+  margin-bottom: 70px;
+
+  // margin-right: -20px;
+  @media (max-width: $break-sm) {
+    grid-template-columns: 1fr;
+    grid-gap: 10px;
+  }
+
+  .jobFair {
+    margin-top: 150px;
+
+    @media (max-width: $break-md) {
+      margin-top: 100px;
+    }
+
+    width: 100%;
+
+    .header {
+      flex-direction: row;
+
+      @media (max-width: $break-sm) {
+        flex-direction: column;
+      }
+
+      .title {
+        font-size: 50px;
+        font-weight: bold;
+        line-height: 1.38;
+        color: $primaryColor;
+
+        @media (max-width: $break-md) {
+          font-size: 36px;
+        }
+
+        @media (max-width: $break-xs) {
+          font-size: 25px;
+        }
+      }
+
+      .subTitle {
+        font-family: $fontBold;
+        margin-left: 60px;
+        font-size: 21px;
+        line-height: 1.5;
+        color: #383838;
+
+        @media (max-width: $break-md) {
+          font-size: 18px;
+          margin-top: 20px;
+          text-align: center;
+          font-family: $fontBold;
+          line-height: 1.56;
+        }
+
+        @media (max-width: $break-xs) {
+          margin-left: unset;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+.subheading {
+  font-weight: bold;
+  font-size: 5vh;
+  font-family: $fontBold;
+  margin-top: 50px;
+
+  @media (max-width: $break-lg) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 4vh;
+  }
+
+  @media (max-width: $break-md) {
+    margin-top: unset;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  @media (max-width: $break-xs) {
+    font-size: 3vh;
+  }
+
+  .subheadingDuration {
+    font-size: 4vh !important;
+
+    @media (max-width: $break-lg) {
+      font-size: 3.5vh !important;
+    }
+
+    @media (max-width: $break-xs) {
+      font-size: 2.5vh !important;
+    }
+  }
+}
+
+.sectionJobEventScreen {
+  // margin-right: -20px;
+
+  h2 {
+    @include h2(32px);
+  }
+
+  .one {
+    @include one(55px);
+    margin-top: 100px;
+
+    @media (max-width: $break-sm) {
+      margin-top: 60px;
+    }
+  }
+
+  .box {
+    border-radius: 10px;
+    flex-direction: column;
+
+    .rowBox {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      position: relative;
+      grid-gap: 30px;
+
+      @media (min-width: $break-xs) and (max-width: $break-md) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (min-width: $break-md) and (max-width: $break-lg) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      @media (max-width: $break-xs) {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      .synthentic {
+        max-width: 150px;
+        margin: 50px 0px;
+
+        @media (max-width: $break-md) {
+          max-width: 120px;
+          margin: 20px 0px;
+        }
+      }
+
+      .imageBox {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+
+        p {
+          margin-top: 1rem;
+          margin-bottom: 0px;
+          text-transform: capitalize;
+          font-size: 20px;
+          font-weight: bold;
+          line-height: 1.75;
+          text-align: center;
+          color: $primaryColor;
+
+          @media (max-width: $break-md) {
+            font-size: 16px;
+          }
+        }
+
+        .noUpper {
+          text-transform: none !important;
+        }
+
+        .content {
+          font-family: $fontBold;
+          font-size: 14px;
+          font-weight: normal;
+          font-stretch: normal;
+          font-style: normal;
+          line-height: 1.6;
+          letter-spacing: normal;
+          text-align: center;
+          color: #383838;
+          margin-top: 16px;
+
+          @media (max-width: $break-md) {
+            font-size: 13px;
+          }
+        }
+
+        .partialImage {
+          height: 17vh;
+          width: auto;
+        }
+
+        .bottomImage {
+          max-height: 80px;
+          width: auto;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          left: 100%;
+          transform: translateX(-50%);
+          width: 2px;
+          /* Adjust the width of the separator */
+          height: 40%;
+          /* Adjust the height of the separator */
+          background-color: rgb(235, 80, 30);
+
+          /* Adjust the color of the separator */
+          @media (max-width: $break-md) {
+            display: none;
+          }
+        }
+
+        &:last-child::after {
+          display: none;
+          /* Display the separator after each grid item except the last one */
+        }
+      }
+    }
+  }
+}
+
+@keyframes bouncing-arrow {
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(20px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.registerSection {
+  padding: 6px 16px;
+  border-radius: 10px;
+  background-color: #eb501e;
+  color: #ffffff;
+  white-space: nowrap;
+  font-family: "Open Sans", sans-serif;
+  cursor: pointer;
+  border: 2px solid #eb501e;
+  margin: auto;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+
+  @media (max-width: $break-md) {
+    margin-top: 45px;
+  }
+
+  a {
+    &:hover {
+      text-decoration: none;
+      color: #ffffff;
+    }
+  }
+}
+
+.addKagLink {
+  color: #eb501e;
+  margin-top: -25px;
+  text-align: end;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  a {
+    &:hover {
+      color: #eb501e;
+      text-decoration: none;
+      filter: brightness(140%);
+    }
+  }
+
+  @media (max-width: $break-sm) {
+    margin-top: 0px;
+  }
+}

@@ -1,0 +1,334 @@
+@import "~/variables.scss";
+
+.jobSummary {
+  color: #383838;
+  padding: 20px 15px;
+  background-color: #fafafa;
+  margin-right: 0px !important;
+  margin-left: 0px !important;
+
+  .logoSection {
+    @media (max-width:$break-xs) {
+      margin-top: -25px;
+      padding-left: 0px !important;
+    }
+
+    @media (min-width:$break-xs) and (max-width:$break-sm) {
+      margin-top: -25px;
+      padding-left: 0px !important;
+    }
+  }
+
+
+  .logo {
+    width: 100%;
+    height: 17vh;
+    object-fit: contain
+  }
+
+  .insuranceLogo {
+    width: 100%;
+    height: 17vh;
+    object-fit: contain;
+
+    @media (max-width:$break-xs) {
+      width: 20vw;
+      margin-left: -15px;
+    }
+  }
+
+  .info {
+
+    .jobName {
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.3;
+      color: #383838;
+
+      @media (max-width: $break-sm) {
+        font-size: 15.2px;
+      }
+    }
+
+    .insuranceName {
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.3;
+      color: #383838;
+
+      @media (max-width: $break-sm) {
+        font-size: 18px;
+      }
+
+    }
+
+    .companyName {
+      @media (max-width: $break-sm) {
+        font-size: 10px;
+      }
+    }
+
+    .insuranceCompanyName {
+      font-size: 18px;
+
+      @media (max-width: $break-sm) {
+        font-size: 16px;
+      }
+    }
+
+    .title12 {
+      font-size: 12px;
+      font-family: $fontBold;
+      line-height: 2.2;
+    }
+
+    .tagContainer {
+      display: flex;
+      width: 80vw;
+
+      @media (max-width: $break-sm) {
+        margin-top: 19px !important;
+        transform: translate(-65px, 0px);
+        // width: max-content !important;
+      }
+    }
+
+    .badge {
+      padding: 0px 10px;
+      display: inline-block;
+      border-radius: 13px;
+      width: fit-content;
+      background-color: $primaryColor;
+      padding-bottom: 2px;
+      color: white;
+      // margin-bottom: 5px;
+      margin-right: 20px;
+      height: fit-content;
+
+      span {
+        // margin: 0px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.88;
+      }
+
+      @media (max-width: $break-sm) {
+        margin-right: 5px;
+
+        span {
+          font-size: 10px;
+        }
+      }
+    }
+
+    .categoryPosition {
+      padding-bottom: 16px;
+      border-bottom: solid 1px #e3e3e3;
+
+      .textKey {
+        font-family: $fontBold;
+        font-size: 14px;
+        line-height: 2.5;
+
+        &:not(:first-child) {
+          margin-left: 26px;
+        }
+
+        @media (max-width: $break-sm) {
+          font-size: 10px;
+        }
+      }
+
+      .textValue {
+        margin-left: 4px;
+        font-family: $fontBold;
+        font-size: 14px;
+        line-height: 2.5;
+
+        @media (max-width: $break-sm) {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}
+
+.buttonWrapper {
+  @media (max-width: $break-xs) {
+    text-align: center;
+  }
+
+  @media (min-width: $break-xs) and (max-width: $break-md) {
+    margin-left: -40px;
+  }
+
+  .applyButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem 2rem;
+    font-weight: 700;
+    font-size: 18px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    backface-visibility: hidden;
+    border-radius: 3rem;
+    transition: transform 0.2s cubic-bezier(0.235, 0, 0.05, 0.95);
+    filter: brightness(120%);
+
+    @media (max-width: $break-sm) {
+      font-size: 13px;
+    }
+
+    &:hover {
+      transform: perspective(1px) scale3d(1.044, 1.044, 1) translateZ(0) !important;
+      filter: brightness(130%);
+    }
+
+    .arrow {
+      position: relative;
+      display: inline-block;
+      vertical-align: middle;
+      text-decoration: none;
+      padding-left: 15px;
+      font-size: 18px;
+      font-weight: bold;
+
+      &::before,
+      &::after {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        margin: auto;
+        content: "";
+        vertical-align: middle;
+      }
+    }
+
+    .arrowLine::before {
+      left: 9px;
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid #ffffff;
+      border-right: 2px solid #ffffff;
+      -webkit-transform: rotate(45deg);
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.toast {
+  font-weight: bold;
+  background-color: $primaryColor !important;
+  color: #ffffff !important;
+  top: 140px !important;
+
+  @media (max-width:$break-md) {
+    top: 50px !important;
+  }
+
+}
+
+.skeletonImage {
+  width: 105px;
+  height: 80px;
+  margin-top: 20px;
+}
+
+.topContainer {
+  padding: 20px;
+  border-radius: 10px;
+  background: #215733;
+  color: #fff;
+  margin-bottom: 20px;
+
+  &Content {
+    display: block;
+    text-align: center;
+
+    h1 {
+      font-weight: bold;
+      font-size: 48px;
+      margin-bottom: 10px;
+
+      @media (max-width:$break-sm) {
+        font-size: 32px;
+      }
+
+      @media (min-width:$break-sm) AND (max-width:$break-md) {
+        font-size: 40px;
+      }
+
+      img {
+        height: 8vh;
+
+        @media (max-width:$break-sm) {
+          height: 7vh;
+        }
+
+        @media (min-width:$break-sm) AND (max-width:$break-md) {
+          height: 8vh;
+        }
+      }
+    }
+
+    p {
+      font-size: 22px;
+      font-weight: 550;
+      margin-bottom: 20px;
+
+      @media (max-width:$break-sm) {
+        font-size: 16px;
+      }
+
+      @media (min-width:$break-sm) AND (max-width:$break-md) {
+        font-size: 20px;
+      }
+
+    }
+
+    div {
+      margin-bottom: 10px;
+      span {
+        border: 1px solid;
+        border-radius: 10px;
+        padding: 5px 10px;
+        background: #fff;
+        color: #000;
+        margin: 6px;
+        font-weight: bold;
+        font-size: 18px;
+
+        @media (max-width:$break-xs) {
+          padding: 5px 10px;
+          margin: 2px;
+          font-size: 11px;
+        }
+
+        @media (min-width:$break-xs) AND (max-width:$break-md) {
+          font-size: 15px;
+        }
+      }
+    }
+  }
+
+  &Icon {
+    display: flex;
+    justify-content: left;
+
+    div:first-child {
+      margin-right: 10px;
+
+      img {
+        height: 6vh;
+      }
+    }
+
+    div:nth-child(2) {
+      margin: auto 0;
+    }
+  }
+
+}

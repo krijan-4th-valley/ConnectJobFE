@@ -1,0 +1,72 @@
+@import "~/variables.scss";
+
+.outerConatiner {
+  height: 75vh;
+}
+
+.rightContainer {
+  border-end-end-radius: 20px;
+  border-start-end-radius: 20px;
+  padding: 40px 20px !important;
+
+  .boxInner {
+    .box {
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      h4 {
+        line-height: inherit;
+        text-align: left;
+      }
+
+      p {
+        text-align: justify;
+        line-height: inherit;
+        padding: 20px 0px;
+      }
+    }
+
+  }
+
+  .linkButton {
+    // text-align: center;
+    // padding: 0px 60px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+
+}
+
+/* Media query for mobile devices */
+@media screen and (max-width: $break-md) {
+  .rightContainer {
+    // padding: 50px 60px !important;
+
+    .boxInner {
+      .box {
+        h4 {
+          text-align: left;
+        }
+      }
+    }
+  }
+}
+
+/* Media query for small and medium devices */
+@media screen and (min-width: $break-md) and (max-width: $break-lg) {
+  .rightContainer {
+    // padding: 100px 60px !important;
+
+    .boxInner {
+      .box {
+        h4 {
+          text-align: left;
+        }
+      }
+    }
+  }
+}
+
+/* Media query for tablets devices */
+@media screen and (max-width: $break-lg) {}

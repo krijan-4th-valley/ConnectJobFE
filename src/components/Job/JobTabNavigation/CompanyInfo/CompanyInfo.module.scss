@@ -1,0 +1,45 @@
+@import "~/variables.scss";
+
+.companyInfo {
+  color: #383838;
+  background-color: #fafafa;
+  padding: 30px;
+  // margin-bottom: 100px;
+
+  @media (max-width:$break-sm) {
+    padding: 30px 10px;
+
+  }
+
+  .title {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 2.3;
+
+    @media (max-width:$break-sm) {
+      font-size: 12px;
+
+    }
+  }
+
+  .content {
+    font-family: $fontBold;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 10px;
+
+    @media (max-width:$break-sm) {
+      font-size: 14px;
+
+    }
+  }
+
+  .link {
+    font-family: $fontBold;
+    font-size: 18px;
+    line-height: 2;
+    color: #027aff;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

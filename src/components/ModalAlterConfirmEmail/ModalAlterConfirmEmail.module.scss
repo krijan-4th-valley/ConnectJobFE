@@ -1,0 +1,36 @@
+@import "~/variables.scss";
+
+.modalContentResend {
+  padding: 54px;
+  border-radius: 12.8px;
+  box-shadow: 0 0 14px 0 rgba(109, 109, 109, 0.5);
+  background-color: #ffffff;
+}
+
+.btnBackToEdit {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  letter-spacing: 1px;
+  color: #383838;
+  text-transform: unset;
+  width: 100%;
+  min-height: 81px;
+  border-radius: 12.6px;
+  border: solid 0.8px #979797;
+  font-size: 24px;
+  font-weight: bold;
+  font-family: $fontBold;
+
+  &:active:focus,
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgb(236 70 39 / 50%);
+  }
+
+  &:active,
+  &:focus,
+  &:hover {
+    color: #ffffff;
+    background-color: #383838;
+    border-color: #383838;
+  }
+}

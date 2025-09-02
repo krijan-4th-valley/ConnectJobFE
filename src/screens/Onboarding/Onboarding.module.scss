@@ -1,0 +1,105 @@
+@import "~/variables.scss";
+
+.titleSignUp {
+  font-size: 40px;
+  text-align: center;
+  color: #eb501e;
+  text-transform: capitalize;
+  font-weight: 600;
+  // margin-top: 50px;
+  margin-bottom: 8px;
+
+  @media (max-width: $break-md) {
+    font-size: 30px;
+    margin-top: 55px;
+  }
+}
+
+.step {
+  font-size: 17px;
+  font-weight: bold;
+  color: #b8b8b8;
+  // border-bottom: solid 1px #b8b8b8;
+  border: 1px solid #b8b8b8;
+  border-radius: 5px;
+  width: 100%;
+  line-height: 2.8;
+  text-align: center;
+  cursor: pointer;
+
+  @media (max-width: $break-sm) {
+    font-size: 14px;
+    // line-height: 2;
+    width: 70%;
+  }
+
+  @media (max-width: $break-xs) {
+    font-size: 13px;
+    line-height: 1.2;
+    padding: 3px;
+    width: 70%;
+  }
+}
+
+.stepActive {
+  border-color: $primaryColor;
+  color: $primaryColor;
+}
+
+.bannerLogo {
+  cursor: pointer;
+  // margin-top: 5rem;
+}
+
+.pageContent {
+  margin-bottom: 100px;
+}
+
+.step1 {
+  // margin-right: 44px;
+  border: 1px solid;
+}
+
+.groupTab {
+  // margin-bottom: 85px;
+
+  // @media (max-width: $break-sm) {
+  //   margin-bottom: 65px;
+  // }
+
+  // @media (max-width: $break-xs) {
+  //   margin-bottom: 50px;
+  // }
+}
+// design for back to edit and confirm button
+.backToEdit {
+  cursor: pointer;
+  color: #eb510e; // Set the color
+  font-weight: bold;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+
+  &:hover {
+    color: darken(#eb510e, 10%); // Darken color on hover
+  }
+
+  .icon {
+    font-size: 1.2rem;
+    margin-right: 0.5rem; // Space between icon and text
+  }
+}
+
+.btnNext {
+  width: 150px; // Button width for alignment
+  font-weight: bold;
+}
+
+.d-flex {
+  height: 100vh; // Ensure the layout takes full vertical space
+}
+
+.w-100 {
+  display: flex;
+  justify-content: space-between; // Ensure alignment
+}

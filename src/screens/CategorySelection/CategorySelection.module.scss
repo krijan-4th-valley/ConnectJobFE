@@ -1,0 +1,136 @@
+.conatinerFull {
+  text-align: center;
+  margin: 12rem 0 7rem 0rem;
+  font-weight: 500;
+
+  span {
+    font-size: 22px;
+  }
+
+  @media (max-width: 767px) {
+    margin: 8rem 4rem;
+
+    span {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    margin: 8rem 4rem;
+
+    span {
+      font-size: 16px;
+    }
+  }
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 2.5rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @media (max-width: 480px) {
+    gap: 15px;
+    margin: 1.5rem;
+  }
+}
+
+.conatinerFull {
+  span {
+    font-weight: 500;
+    font-size: 1.5rem;
+    word-spacing: 1px;
+
+    @media (max-width: 767px) {
+      font-size: 1rem;
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+      font-size: 1.2rem;
+    }
+  }
+}
+
+.box {
+  width: 300px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  font-size: 20px;
+  color: #333;
+  background-color: #fbfbfb;
+  flex-direction: column;
+
+  @media (max-width: 768px) {
+    width: 80%;
+    height: 150px;
+    font-size: 18px;
+  }
+
+  @media (max-width: 480px) {
+    width: 90%;
+    height: 120px;
+    font-size: 16px;
+  }
+}
+
+.box:hover {
+  box-shadow: 0 2px 10px rgba(234, 98, 53, 0.5);
+  background-color: #fff;
+}
+
+.active {
+  color: #eb501e;
+  border-color: #eb501e;
+  font-weight: bold;
+  background-color: #fff;
+}
+
+.buttonContinue {
+  text-align: center;
+
+  span {
+    padding: 8px 25px;
+    border-radius: 50px;
+    background-color: #eb501e;
+    color: #fff;
+    white-space: nowrap;
+    font-family: Open Sans, sans-serif;
+    cursor: pointer;
+    border: 2px solid #eb501e;
+    transition: all 0.3s;
+    font-size: 18px;
+
+    &:hover {
+      background-color: #fff;
+      color: #eb501e;
+    }
+
+    @media (max-width: 768px) {
+      font-size: 16px;
+      padding: 6px 20px;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 14px;
+      padding: 5px 15px;
+    }
+  }
+}
+
+.categoryInfo {
+  font-size: 14px;
+  margin-top: -20px;
+}

@@ -1,0 +1,134 @@
+@import "~/variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+.title {
+  font-family: $fontBold;
+  font-weight: bold;
+  font-size: 6vh;
+  text-align: center;
+  color: #2f2e41;
+  margin-top: 50px;
+  margin-bottom: 100px;
+  position: relative;
+  @media (max-width: $break-sm) {
+    font-size: 5vh;
+  }
+  @media (max-width: $break-xs) {
+    margin-top: 30px;
+    margin-bottom: 70px;
+    font-size: 2.8vh;
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -30px; /*下線の上下位置調整*/
+    display: inline-block;
+    width: 13vw; /*下線の幅*/
+    height: 0.5vh; /*下線の太さ*/
+    -moz-transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translate(-50%); /*位置調整*/
+    background-color: black; /*下線の色*/
+
+    @media (max-width: $break-sm) {
+      width: 20vw;
+    }
+    @media (max-width: $break-xs) {
+      width: 30vw;
+      bottom: -20px;
+    }
+  }
+}
+
+.blogListWrapper {
+  font-family: $fontBold;
+  padding: 0 100px;
+  @media (max-width: $break-sm) {
+    padding: 0 50px;
+  }
+  @media (max-width: $break-xs) {
+    padding: 0 25px;
+  }
+
+  .blogCardWrapper {
+    cursor: pointer;
+    @media (max-width: $break-sm) {
+      padding: 5px 10px;
+    }
+    @media (max-width: $break-xs) {
+      padding: unset;
+    }
+
+    .blogImgTop {
+      width: 15vw;
+      @media (max-width: $break-md) {
+        width: 20vw;
+      }
+      @media (max-width: $break-sm) {
+        width: 35vw;
+      }
+    }
+
+    h5 {
+      @media (max-width: $break-xs) {
+        font-size: 2.5vh;
+      }
+    }
+
+    p {
+      @media (max-width: $break-xs) {
+        font-size: 2vh;
+      }
+    }
+
+    .slidesReadMoreWrapper {
+      @media (max-width: $break-sm) {
+        text-align: center !important;
+      }
+
+      .slidesReadMore {
+        outline: none;
+        height: 4.5vh;
+        text-align: center;
+        width: 9vw;
+        border-radius: 40px;
+        background: #fff;
+        border: 2px solid $primaryColor;
+        color: $primaryColor;
+        letter-spacing: 1px;
+        text-shadow: 0;
+        font-size: 1.5vh;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.25s ease;
+
+        @media (max-width: $break-md) {
+          height: 5vh;
+          width: 15vw;
+        }
+        @media (max-width: $break-sm) {
+          text-align: center !important;
+          height: 5vh;
+          width: 20vw;
+          font-size: 2vh;
+        }
+        @media (max-width: $break-xs) {
+          height: 5vh;
+          width: 40vw;
+          font-size: 1.7vh;
+        }
+
+        &:hover {
+          color: white;
+          background: $primaryColor;
+        }
+        &:active {
+          letter-spacing: 2px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,338 @@
+@import "~/variables.scss";
+@import "~/mixins.scss.scss";
+
+.btnSave {
+  width: 175px;
+  height: 50px;
+  border-radius: 7.8px;
+  border: solid 1px $primaryColor;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  background-color: $primaryColor;
+  color: #ffffff;
+
+  &:active:focus,
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgb(236 70 39 / 50%);
+  }
+
+  &:active,
+  &:focus,
+  &:hover {
+    background-color: $primaryColor;
+    color: #ffffff;
+  }
+}
+
+.boxPassword {
+  background-color: #f5f5f5;
+  padding: 22px;
+  border-radius: 10px;
+  margin: 0 auto 40px;
+}
+
+.categoryLabel {
+  color: $primaryColor;
+  padding: 40px 0px 20px;
+  font-weight: 600;
+  font-size: 28px !important;
+
+  @media (max-width: $break-sm) {
+    padding: 30px 0px;
+    font-size: 22px !important;
+  }
+}
+
+.sectionLabel {
+  color: #383838;
+  margin: 10px 0 20px;
+  font-weight: 600;
+  font-size: 20px !important;
+
+  @media (max-width: $break-sm) {
+    margin: 10px 0 20px;
+    font-size: 18px !important;
+  }
+}
+
+.groupBtnSaveApply {
+}
+
+.modalContent {
+  padding: 54px;
+  border-radius: 12.8px;
+  box-shadow: 0 0 14px 0 rgba(109, 109, 109, 0.5);
+  background-color: #ffffff;
+}
+
+.textSaved {
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 2.3;
+  text-align: center;
+  color: #027aff;
+}
+
+.imgTick {
+  max-width: 72px;
+  max-height: 72px;
+  margin-bottom: 8px;
+}
+
+.titleCvLanguage {
+  font-size: 25px;
+  font-weight: bold;
+  color: $primaryColor;
+  text-align: left;
+  margin: 40px 0;
+}
+
+.textNote {
+  margin-top: 10px;
+  font-size: 20px;
+  color: #383838;
+}
+
+// Added for the profile
+.groupBtnSave {
+  text-align: center;
+  // margin-top: 40px;
+  // padding-top: 30px;
+  padding-bottom: 30px;
+  width: 100%;
+  // border-top: solid 1px #e8e8e8;
+}
+
+.titleGroup {
+  @include titleGroup;
+}
+
+.textNoteBig {
+  @include textNoteBig;
+}
+
+// end for the profile
+.groupBtnPreview {
+  display: none;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 30px;
+  width: 100%;
+  border-top: solid 1px #e8e8e8;
+}
+
+.btnPreview {
+  width: 100%;
+  height: 50px;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  color: $primaryColor;
+}
+
+.btnDelete {
+  width: 100%;
+  height: 50px;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  color: blue;
+}
+
+.btnUpload {
+  height: 50px;
+  font-size: 13px;
+  font-weight: bold;
+  color: red;
+}
+
+.fileName {
+  background-color: #fbf2f2;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #383838;
+}
+
+.nameLabel {
+  min-height: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.formContainer {
+  background-color: #f8f8f8;
+  // border-radius: 20px;
+  padding: 50px 30px;
+  // div{
+  //   display:flex;
+  //   justify-content: space-between;
+  // }
+}
+
+.tabContainer {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fafafa;
+}
+
+.tabButton {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  color: #666;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    border-bottom 0.3s;
+  position: relative;
+  // width: 100%;
+  border: 1px solid #efeaea;
+  border-radius: 2px;
+  width: 33.33%;
+
+  @media (max-width: $break-sm) {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 10px 2px;
+  }
+
+  &:hover {
+    color: #eb510e;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: transparent;
+    transition: background-color 0.3s;
+  }
+}
+
+.active {
+  color: #eb510e;
+
+  &::after {
+    // background-color: #007bff;
+    background-color: #eb510e;
+  }
+}
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  button {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: auto;
+
+    &.btn-primary {
+      background-color: #eb510e;
+      color: white;
+
+      &:hover {
+        background-color: #eb510e;
+      }
+
+      &:disabled {
+        background-color: #ccc;
+      }
+    }
+
+    &.btn-secondary {
+      background-color: #6c757d;
+      color: white;
+
+      &:hover {
+        background-color: #5a6268;
+      }
+
+      &:disabled {
+        background-color: #ccc;
+      }
+    }
+  }
+}
+
+.groupBtnSave {
+  display: flex;
+  justify-content: flex-end;
+  // gap: 10px;
+}
+
+.navigationButtons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  // margin-top: 20px;
+  /* optional */
+  @media (max-width: $break-sm) {
+    font-size: 13px;
+    font-weight: bold;
+    margin: -25px;
+  }
+}
+
+// Add more experience button design
+.buttonWrapper {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1rem;
+
+  @media (max-width: $break-xs) {
+    display: block;
+    margin-top: 10px;
+  }
+
+  div {
+    button {
+      border: 1px solid;
+      padding: 10px;
+      border-radius: 10px;
+      background: #eb510e;
+      color: white;
+      margin: 0px 20px 20px 0;
+      font-size: 14px;
+    }
+  }
+
+  .addMoreWrapper,
+  .hideExperienceWrapper {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 1rem;
+    cursor: pointer;
+  }
+
+  .addMoreBtn,
+  .hideExperienceBtn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .addMoreBtn:hover,
+  .hideExperienceBtn:hover {
+    background-color: #0056b3;
+  }
+}

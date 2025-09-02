@@ -1,0 +1,44 @@
+{
+  "data": {
+    "getJobOrder": {
+      "id": 3857,
+      "title": "【自己分析】国内留学生専任コンサルタントと自己分析をやってみよう(21年6月～）",
+      "customText6": "BRANDING_EVENT",
+      "employmentType": "EVENT",
+      "isOpen": true,
+      "customText7": null,
+      "description": "【自己分析】国内留学生専任コンサルタントと自己分析をやってみよう(21年6月～）",
+      "customText10": "PRODUCTION",
+      "customTextBlock4": null,
+      "customText1": null,
+      "customTextBlock3": null,
+      "benefits": null,
+      "customTextBlock5": null,
+      "startDate": 1623643200000,
+      "dateEnd": 1651291200000,
+      "travelRequirements": null,
+      "customTextBlock1": null,
+      "skills": "・LAMP環境（Linux / Apache / MySQL / PHP）における設計 / 開発 / 運用経験",
+      "categories": {
+        "total": 1,
+        "data": [
+          {
+            "id": 2000162,
+            "name": "System Engineering"
+          }
+        ]
+      },
+      "clientCorporation": {
+        "id": 3472,
+        "name": "Connect Job Agent All (JD publisher)"
+      },
+      "location": "東京都千代田区内幸町",
+      "salary": 100000.0,
+      "payRate": 900000.0,
+      "salaryUnit": "Yen",
+      "customTextBlock2": "Android Engineer",
+      "customText20": "Engineer",
+      "customText21": "[Online]"
+    }
+  }
+}

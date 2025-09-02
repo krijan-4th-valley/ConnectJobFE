@@ -1,0 +1,85 @@
+@import "~/variables.scss";
+
+.modalContent {
+  border: none;
+  padding: 45px;
+  border-radius: 12.8px;
+  background-color: #ffffff;
+}
+
+.textLabel {
+  font-size: 12px;
+  font-weight: bold;
+  color: #383838;
+  margin-bottom: 10px;
+}
+
+.titleFPW {
+  font-size: 16px;
+  font-weight: bold;
+  color: #383838;
+  text-transform: capitalize;
+}
+
+.btnSend {
+  background-color: $primaryColor;
+  border-color: $primaryColor;
+  color: #ffffff;
+  text-transform: uppercase;
+  width: 100%;
+  height: 52px;
+  border-radius: 10px;
+
+  &:active:focus,
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgb(236 70 39 / 50%);
+  }
+
+  &:active,
+  &:focus,
+  &:hover {
+    color: #ffffff;
+    background-color: $primaryColor;
+    border-color: $primaryColor;
+  }
+}
+
+.fieldInput {
+  background-color: #f3f3f3;
+  border-color: #f3f3f3;
+  color: #383838;
+}
+
+.titleAlterSuccess {
+  font-size: 16px;
+  color: #383838;
+  font-weight: bold;
+  margin-top: 45px;
+  margin-bottom: 25px;
+}
+
+.textHightLight {
+  font-size: 16px;
+  font-weight: bold;
+  color: #eb501e;
+  margin-bottom: 30px;
+}
+
+.textNote {
+  font-size: 16px;
+  font-weight: 500;
+  color: #383838;
+  margin-bottom: 30px;
+}
+
+.contentForm {
+  margin-top: 24px;
+}
+
+.titleFPW {
+  margin-bottom: 9px;
+}
+
+.groupField {
+  margin-bottom: 19px;
+}

@@ -1,0 +1,48 @@
+// @import url('https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@400&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@400&family=Noto+Sans&family=Open+Sans:wght@375;500&display=swap");
+// @import url('https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@500&family=Noto+Sans&family=Open+Sans:wght@375;500&family=Roboto:wght@300&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+
+$primaryColor: #eb501e;
+// Extra small devices (portrait phones, less than 576px) => max-width: $break-xs
+$break-xs: 575.98px;
+// Small devices (landscape phones, less than 768px) => max-width: $break-sm
+$break-sm: 767.98px;
+// Medium devices (tablets, less than 992px) => max-width: $break-md
+$break-md: 991.98px;
+// Large devices (desktops, less than 1200px) => max-width: $break-lg
+$break-lg: 1199.98px;
+// Extra large devices (large desktops)
+$break-xl: 1399.98px;
+// Extra-extra-large devices (e.g. large desktops, TVs)
+$break-xxl: 1599.98px;
+
+$containerPadding: 142px;
+$containerPaddingXs: 30px;
+$containerPaddingMd: 45px;
+$containerPaddingLg: 85px;
+
+$fontBold: "Open Sans", sans-serif;
+$fontPoppins: "Poppins", sans-serif;
+// $fontBold:  'Noto Sans', sans-serif;
+// $fontBold:
+// font-family: 'Mukta Vaani', sans-serif;
+// font-family: 'Noto Sans', sans-serif;
+// font-family: 'Open Sans', sans-serif;
+// font-family: 'Roboto', sans-serif;
+
+//cjj24
+$primary-color: #ff5c00;
+$secondary-color: "";
+$black: #33343f;
+$white: #ffffff;
+
+// font size
+$p-font: 1.1rem;
+// Breakpoints
+$min: 769px;
+$sm: 380px;
+$md: 575px;
+$md2: 1080px;
+$md3: 1300px;
+$lg: 1400px;

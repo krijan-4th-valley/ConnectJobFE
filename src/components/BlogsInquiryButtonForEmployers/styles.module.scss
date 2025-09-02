@@ -1,0 +1,70 @@
+@import "~/variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+// inquiry
+
+.btnInquiry {
+  font-family: $fontBold;
+  font-weight: bold;
+  font-size: 3vw;
+  color: #ffffff;
+  padding: 1vh 4vw;
+  border-bottom: 4px solid;
+  border-radius: 50px;
+  border-color: transparent;
+  text-decoration: none;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  filter: brightness(110%);
+
+  @media (max-width: $break-md) {
+    font-size: 3.5vw;
+  }
+  @media (max-width: $break-sm) {
+    font-size: 3vw;
+  }
+  @media (max-width: $break-xs) {
+    font-size: 4vw;
+  }
+
+  &:active {
+    transform: translateY(4px);
+    border-bottom: none;
+  }
+
+  &:hover {
+    filter: brightness(140%);
+  }
+}
+
+// slides arrows for Next and Prev
+.arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border: 0.1em solid white;
+  border-radius: 50%;
+  margin-left: 0.3em;
+  position: relative;
+  text-decoration: none;
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.25);
+
+  &:active {
+    transform: translateY(4px);
+    border-bottom: none;
+  }
+
+  &:after {
+    content: "";
+    display: inline-block;
+    margin-top: 0.14em;
+    margin-left: -0.22em;
+    width: 0.3em;
+    height: 0.3em;
+    border-top: 0.1em solid white;
+    border-right: 0.1em solid white;
+    -moz-transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+    position: absolute;
+  }
+}

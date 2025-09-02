@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="56px" height="74px" viewBox="0 0 56 74" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>document</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="page1" transform="translate(-848.000000, -1415.000000)" fill="#FFFFFF" fill-rule="nonzero">
+            <g id="Group-5" transform="translate(99.000000, 1309.000000)">
+                <g id="Group-Copy-7" transform="translate(677.000000, 0.000000)">
+                    <g id="document" transform="translate(72.000000, 106.000000)">
+                        <polygon id="Path" points="42.4516129 13.5365854 56 13.5365854 42.4516129 0"></polygon>
+                        <path d="M38.0720763,18.1688789 L38.0720763,0 L0,0 L0,74 L56,74 L56,18.1688789 L38.0720763,18.1688789 Z M12.270122,49.6706211 L12.270122,45.3346836 L43.7295928,45.3346836 L43.7295928,49.6706211 L12.270122,49.6706211 Z M35.5671956,56.7526523 L35.5671956,61.0885898 L20.4326618,61.0885898 L20.4326618,56.7526523 L35.5671956,56.7526523 Z M43.7297354,33.9167148 L43.7297354,38.2526523 L12.270122,38.2526523 L12.270122,33.9167148 L43.7297354,33.9167148 Z M12.270122,26.8346836 L12.270122,22.4987461 L27.9999287,22.4987461 L27.9999287,26.8346836 L12.270122,26.8346836 Z" id="Shape"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

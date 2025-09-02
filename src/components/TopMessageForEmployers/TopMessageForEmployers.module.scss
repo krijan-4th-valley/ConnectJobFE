@@ -1,0 +1,132 @@
+@import "~/variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+.topHeader {
+  font-family: $fontBold;
+  margin-top: 40px;
+  margin-bottom: 30px;
+  padding: 0 90px;
+  @media (max-width: $break-lg) {
+    padding: 0 50px;
+  }
+  @media (max-width: $break-sm) {
+    padding: unset;
+  }
+}
+.topMessage {
+  @media (max-width: $break-lg) {
+  }
+  @media (max-width: $break-sm) {
+    margin-top: 1vh;
+  }
+}
+.welcome {
+  font-style: normal;
+  font-weight: bold;
+  font-size: 6vh;
+  letter-spacing: 0;
+  color: black;
+  margin-bottom: 40px;
+
+  @media (max-width: $break-lg) {
+    font-size: 5vh;
+    margin-bottom: 30px;
+  }
+  @media (max-width: $break-sm) {
+    font-size: 5vh;
+    text-align: center;
+  }
+  @media (max-width: $break-xs) {
+    font-size: 4vh;
+  }
+}
+
+.slogan {
+  font-style: normal;
+  // font-weight: 500;
+  font-size: 2.5vh;
+  line-height: 4.1vh;
+  color: #5f5f5f;
+  letter-spacing: 0;
+  margin-top: 10px;
+  @media (max-width: $break-lg) {
+    font-size: 2vh;
+    line-height: 3vh;
+  }
+  @media (max-width: $break-sm) {
+    font-size: 2.5vh;
+    text-align: center;
+    margin: 30px;
+  }
+
+  @media (max-width: $break-xs) {
+    font-size: 2vh;
+    text-align: center;
+  }
+}
+
+.getStartBox {
+  margin-top: 30px;
+  @media (max-width: $break-lg) {
+    margin-top: 20px;
+  }
+  @media (max-width: $break-sm) {
+    align-self: center;
+  }
+  @media (max-width: $break-xs) {
+    text-align: center;
+  }
+}
+
+.btnGetStart {
+  display: inline-block;
+  border-radius: 20.7px;
+  text-align: left;
+  background-color: $primaryColor;
+  font-size: 2.6vh;
+  height: 6.5vh;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border-bottom: 4px solid;
+  border-color: transparent;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  @media (max-width: $break-lg) {
+    height: 6vh;
+    font-size: 1.8vh;
+  }
+  @media (max-width: $break-sm) {
+    height: 7vh;
+    font-size: 2.5vh;
+  }
+  @media (max-width: $break-xs) {
+    height: 7vh;
+    font-size: 2vh;
+  }
+}
+
+.btnGetStart:active {
+  transform: translateY(4px);
+  border-bottom: none;
+}
+
+.imageBox {
+  padding-top: 100px;
+  @media (max-width: $break-lg) {
+    padding-top: 70px;
+  }
+  @media (max-width: $break-sm) {
+    padding-top: 40px;
+    text-align: center;
+  }
+}
+
+.image {
+  width: 40vw;
+  @media (max-width: $break-lg) {
+    width: 45vw;
+  }
+  @media (max-width: $break-sm) {
+    width: 70vw;
+  }
+}

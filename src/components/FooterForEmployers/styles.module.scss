@@ -1,0 +1,53 @@
+.footerWrapper {
+  background-color: #383838;
+  padding: 50px 30px;
+  color: white;
+  // font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+
+  svg {
+    margin-top: -15px;
+  }
+
+  .phone,
+  .email {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .divider {
+    height: 2px;
+    width: 50%;
+    background-color: white;
+  }
+
+  .copyright {
+    font-size: 16px;
+  }
+
+  @media screen and (max-width: 800px) {
+    font-size: 16px;
+
+    .copyright {
+      font-size: 14px;
+    }
+
+    .divider {
+      width: 90%;
+    }
+  }
+}

@@ -1,0 +1,119 @@
+@import "~/variables.scss";
+
+.listJob {
+  padding-top: 53px;
+  width: 100%;
+  position: relative;
+  background-color:rgba(235, 81, 14, 0.2);
+  color: #383838;
+  @media (max-width: $break-xs) {
+    padding-top: unset;
+  }
+  .titleBox {
+    // padding: 90px;
+    padding-bottom: 53px;
+    @media (max-width: $break-md) {
+      padding: 50px;
+    }
+    @media (max-width: $break-xs) {
+      padding: 60px 20px;
+    }
+    // color: white;
+    text-align: center;
+    .over {
+      font-size: 35px;
+      font-family: $fontBold;
+      line-height: 1.36;
+      @media (max-width: $break-md) {
+        font-size: 30px;
+      }
+      @media (max-width: $break-xs) {
+        font-family: $fontBold;
+        font-size: 20px;
+        line-height: 1.25;
+        text-align: center;
+      }
+    }
+    .under {
+      margin-top: 40px;
+      font-family: $fontBold;
+      font-size: 30px;
+      line-height: 1.33;
+      @media (max-width: $break-md) {
+        margin-top: 30px;
+        font-size: 26px;
+      }
+      @media (max-width: $break-xs) {
+        font-family: $fontBold;
+        font-size: 20px;
+        line-height: 1.6;
+        text-align: center;
+      }
+    }
+  }
+  .carouselContainer {
+    margin-right: -$containerPadding;
+    @media (max-width: $break-lg) {
+      margin-right: -$containerPaddingLg;
+    }
+    @media (max-width: $break-md) {
+      margin-right: -$containerPaddingMd;
+    }
+    @media (max-width: $break-sm) {
+      margin-right: -$containerPaddingXs;
+    }
+  }
+  .itemBox {
+    background-color: white;
+    border-radius: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    padding: 26px;
+    height: 100%;
+    .orangeBadge {
+      background-color: #eb501e;
+    }
+    .badge {
+      border-radius: 15px;
+      width: fit-content;
+      span {
+        color: white;
+        margin: 0px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.88;
+      }
+    }
+    .logoBox {
+      height: 70px;
+      align-items: center;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      .companyLogo {
+        max-width: 60%;
+        height: auto;
+      }
+    }
+    .content {
+      font-family: $fontBold;
+      font-size: 12px;
+      line-height: 1.71;
+      img {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+      }
+    }
+    .salary {
+      font-size: 12px;
+      line-height: 1.71;
+      color: $primaryColor;
+      img {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+      }
+    }
+  }
+}

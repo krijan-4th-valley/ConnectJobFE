@@ -1,0 +1,42 @@
+@import "~/variables.scss";
+
+.partialList {
+  color: rgb(73, 73, 73);
+  // padding: 15px;
+  margin-top: 53px;
+  h2 {
+    font-family: $fontBold;
+    text-align: center;
+    font-size: 30px;
+    line-height: 2.3;
+    color: $primaryColor;
+    margin: auto;
+    @media (max-width: $break-sm) {
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+  }
+  .subTitle {
+    text-align: center;
+    font-family: $fontBold;
+    color: #383838;
+    font-size: 21px;
+    line-height: 3.29;
+    @media (max-width: $break-sm) {
+      display: none;
+    }
+  }
+  .imageBox {
+    display: flex;
+    padding: 10px 20px !important;
+    // flex: 1;
+    align-items: center;
+    justify-content: center;
+    .partialImage {
+      width: auto;
+    }
+  }
+  .partialImage {
+    width: auto;
+  }
+}

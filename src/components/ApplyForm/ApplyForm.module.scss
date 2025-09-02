@@ -1,0 +1,580 @@
+@import "~/variables.scss";
+
+.selectWidth {
+  select {
+    width: 100%;
+  }
+}
+
+.title {
+  font-family: $fontBold;
+  font-weight: bold;
+  font-size: 58px;
+  color: rgba(235, 80, 30, 1);
+  line-height: 69px;
+  margin: 60px 0;
+}
+
+.logoHeader {
+  width: 100%;
+  height: 100%;
+}
+
+.jobInfo {
+  display: flex;
+}
+
+.imgWrapper {
+  display: block;
+  width: 274px;
+  height: 274px;
+}
+
+@media only screen and (max-width: 790px) {
+  .jobInfo {
+    display: block;
+  }
+
+  .imgWrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 167px;
+  }
+
+  .logoHeader {
+    width: 167px;
+    height: 167px;
+  }
+}
+
+.infoWrapper {
+  padding-left: 66px;
+  flex-grow: 1;
+}
+
+.engInfoTitle {
+  font-family: $fontBold;
+  font-size: 30px;
+  color: rgba(56, 56, 56, 1);
+  font-weight: bold;
+}
+
+.japInfoTitle {
+  font-family: $fontBold;
+  font-size: 30px;
+  color: rgba(56, 56, 56, 1);
+  font-weight: bold;
+}
+
+.infoDes {
+  margin-top: 9px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.comType {
+  height: 22px;
+  width: 62px;
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(56, 56, 56, 1);
+}
+
+.ownerCom {
+  font-family: $fontBold;
+  font-size: 22px;
+  font-weight: bold;
+  color: rgba(56, 56, 56, 1);
+}
+
+.wrapper {
+  display: flex;
+  align-items: flex-end;
+}
+
+.infoTag {
+  margin-top: 15px;
+}
+
+.tagItem {
+  height: 22px;
+  background-color: rgba(235, 80, 30, 1);
+  border-radius: 11px;
+  padding: 0 10px;
+  margin-right: 11px;
+  display: inline-block;
+}
+
+.tagContent {
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 1);
+  line-height: 22px;
+}
+
+.jobCatPos {
+  margin-top: 18px;
+  display: flex;
+}
+
+.jobCategory {
+  display: flex;
+  margin-right: 26px;
+}
+
+.cateTitle {
+  font-size: 14px;
+  color: rgba(56, 56, 56, 1);
+  font-weight: bold;
+}
+
+.cateContent {
+  font-family: $fontBold;
+  font-size: 14px;
+  color: rgba(56, 56, 56, 1);
+  padding-left: 4px;
+}
+
+.line {
+  margin-top: 16px;
+  height: 1px;
+  border-bottom: 1px solid rgba(227, 227, 227, 1);
+}
+
+.endInfo {
+  height: 22px;
+  margin-top: 30px;
+  display: flex;
+}
+
+.price {
+  display: flex;
+}
+
+.priceIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.priceValue {
+  height: 12px;
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(235, 80, 30, 1);
+  line-height: 12px;
+  margin: 0 30px 0 12px;
+
+  line-height: 20px;
+}
+
+.endInfoValue {
+  height: 12px;
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(56, 56, 56, 1);
+  line-height: 12px;
+  margin: 0 30px 0 12px;
+
+  line-height: 20px;
+}
+
+.jobFormWrapper {
+  background-color: rgba(248, 248, 248, 1);
+  border-radius: 20px;
+  padding: 40px;
+  // padding: 106px 10px 33px 10px;
+  // margin-top: 65px;
+  margin-bottom: 100px;
+
+  @media (max-width: $break-sm) {
+    // padding: 23px 10px 33px 10px;
+    padding: 20px;
+    margin-bottom: 50px;
+    margin-top: 75px;
+  }
+}
+
+.formContent {
+  max-width: 648px;
+  margin: 0 auto;
+}
+
+.txtRequired {
+  &::after {
+    content: "*";
+    color: #ff0000;
+    font-size: 16px;
+    margin-left: 6px;
+  }
+}
+
+.textLabel {
+  font-size: 16px;
+  color: #383838;
+}
+
+.fieldSelect {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-image: linear-gradient(45deg, transparent 50%, black 50%),
+    linear-gradient(135deg, black 50%, transparent 50%),
+    linear-gradient(to right, white, white);
+  background-position: calc(100% - 20px) calc(1em), calc(100% - 15px) calc(1em);
+  background-size: 5px 5px, 5px 5px, 2.5em 2.5em;
+  background-repeat: no-repeat;
+}
+
+.uploadTitle {
+  font-family: $fontBold;
+  font-size: 30px;
+  color: rgba(235, 80, 30, 1);
+  line-height: 69px;
+  font-weight: bold;
+  margin-top: 55px;
+
+  @media (max-width: $break-md) {
+    font-size: 25px;
+    text-align: center;
+    margin-top: 30px;
+  }
+}
+
+.uploadDes {
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(56, 56, 56, 1);
+  font-weight: bold;
+  margin-bottom: 52px;
+
+  @media (max-width: $break-md) {
+    text-align: center;
+  }
+}
+
+.formatWrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  margin-bottom: 16px;
+
+  @media (max-width: $break-md) {
+    justify-content: flex-end;
+  }
+}
+
+.format {
+  height: 16px;
+  font-family: $fontBold;
+  font-size: 16px;
+  color: rgba(56, 56, 56, 1);
+  line-height: 16px;
+  font-weight: bold;
+  margin-right: 8px;
+
+  @media (max-width: $break-md) {
+    font-size: 12px;
+    line-height: 1.33;
+    margin-right: 56px;
+  }
+}
+
+.question {
+  width: 16px;
+  height: 16px;
+}
+
+.uploadSpaceWrapper {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.uploadSpaceTitle {
+  font-family: $fontBold;
+  font-size: 16px;
+  color: rgba(56, 56, 56, 1);
+  line-height: 129px;
+  font-weight: bold;
+
+  @media (max-width: $break-md) {
+    font-size: 12px;
+  }
+}
+
+.uploadSpace {
+  width: 480px;
+  background-color: rgba(239, 239, 239, 1);
+  border: 1px solid rgba(184, 184, 184, 1);
+  border-radius: 10px;
+  padding: 42px 0px 43px 53px;
+  display: flex;
+  flex-direction: row;
+
+  @media (max-width: $break-md) {
+    width: 213px;
+    padding: 19px 21px 19px 21px;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.itemUpload {
+  margin-bottom: 52px;
+}
+
+.iconUpload {
+  height: 44px;
+  width: 36px;
+}
+
+.uploadSpaceGuide {
+  margin-left: 38px;
+
+  @media (max-width: $break-md) {
+    margin-left: 0px;
+  }
+}
+
+.uploadGuideTop {
+  font-family: $fontBold;
+  font-size: 19px;
+  color: rgba(56, 56, 56, 1);
+  font-weight: bold;
+  word-break: break-all;
+  padding-right: 10px;
+  word-break: break-word;
+
+  @media (max-width: $break-md) {
+    text-align: center;
+    margin-top: 11px;
+    margin-bottom: 11px;
+    line-height: 1.05;
+  }
+}
+
+.uploadGuideBot {
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(56, 56, 56, 1);
+  font-weight: bold;
+}
+
+.cfUploadBtn {
+  height: 81px;
+  max-width: 647px;
+  background-color: rgba(235, 80, 30, 1);
+  border-radius: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  margin-top: 109px;
+
+  @media (max-width: $break-md) {
+    max-height: 45px;
+    margin-top: 47px;
+  }
+}
+
+.cfBtnText {
+  font-family: $fontBold;
+  font-size: 24px;
+  color: rgba(255, 255, 255, 1);
+  text-align: center;
+  font-weight: bold;
+
+  @media (max-width: $break-md) {
+    font-size: 16px;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .infoWrapper {
+    padding-left: 20px;
+    margin-top: 30px;
+  }
+
+  .jobCatPos {
+    height: 15px;
+    margin-top: 18px;
+    display: block;
+  }
+
+  .line {
+    margin-top: 30px;
+    height: 1px;
+    border-bottom: 1px solid rgba(227, 227, 227, 1);
+  }
+
+  .infoDes {
+    margin-top: 9px;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .comType {
+    height: 22px;
+    width: 62px;
+    font-family: $fontBold;
+    font-size: 12px;
+    color: rgba(56, 56, 56, 1);
+    padding-top: 5px;
+  }
+
+  .endInfo {
+    height: 22px;
+    margin-top: 30px;
+    display: grid;
+    grid-row-gap: 5px;
+  }
+}
+
+.btnConfirm {
+  background-color: $primaryColor;
+  border-color: $primaryColor;
+  color: #ffffff;
+  text-transform: capitalize;
+  width: 100%;
+  height: 81px;
+  border-radius: 10px;
+  font-size: 24px;
+  letter-spacing: 1px;
+
+  @media (max-width: $break-md) {
+    font-size: 13px;
+    height: 45px;
+  }
+
+  &:active:focus,
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgb(236 70 39 / 50%);
+  }
+
+  &:active,
+  &:focus,
+  &:hover {
+    color: #ffffff;
+    background-color: $primaryColor;
+    border-color: $primaryColor;
+  }
+}
+
+.nameLabel {
+  min-height: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.categoryTopLabel {
+  color: $primaryColor;
+  margin: 0 0 40px;
+  font-weight: 600;
+}
+
+.categoryLabel {
+  color: $primaryColor;
+  margin: 40px 0;
+  font-weight: 600;
+
+  @media (max-width: $break-xs) {
+    margin: 60px 0 45px;
+  }
+}
+
+.titleGroup {
+  color: $primaryColor;
+  margin: 40px 0;
+  font-weight: 600;
+
+  @media (max-width: $break-xs) {
+    margin: 60px 0 45px;
+  }
+}
+
+.textNoteBig {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #383838;
+}
+
+.textNote {
+  font-weight: bold;
+  color: #eb510e;
+}
+
+.cvUploadSection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 40px 0;
+
+  @media (max-width:$break-sm) {
+    grid-template-columns: 1fr;
+    grid-gap: 30px;
+  }
+
+  .uploadResume {
+    display: flex;
+    border: 1px solid;
+    border-radius: 10px;
+    padding: 10px;
+    justify-content: center;
+
+    width: 90%;
+
+    .cvResume {
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin: 10px;
+
+      @media (min-width:768px) AND (max-width:1024px) {
+        margin: 0 10px;
+      }
+    }
+  }
+}
+
+.boxAgreeTerms {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.agreeTermsLabel {
+  font-family: $fontBold;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.8;
+  letter-spacing: 0px;
+  color: #383838;
+  text-align: left;
+  margin-right: 20px;
+}
+
+.agreeTermsLabelLink {
+  cursor: pointer;
+  font-family: $fontBold;
+  font-weight: bold;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #027afe;
+  text-decoration: underline;
+}
+
+.checkboxInput {
+  input~span {
+    background-color: #ffffff !important;
+    border: 1px solid #b4bfc9;
+  }
+
+  input:checked~span {
+    background-color: $primaryColor !important;
+    border: unset !important;
+  }
+}

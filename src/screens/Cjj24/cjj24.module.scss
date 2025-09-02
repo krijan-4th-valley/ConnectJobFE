@@ -1,0 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500&display=swap");
+@import "~/variables.scss";
+
+.information {
+    background: #eb510e;
+    text-align: center;
+    padding: 22px;
+    color: #fff;
+    font-size: 24px;
+    line-height: 34px;
+    font-family: "Poppins", sans-serif;
+
+    a {
+        color: #fff;
+        text-decoration: none;
+        cursor: pointer;
+    }
+}
+
+.index {
+    max-width: 120rem;
+    margin: 0 auto;
+    justify-content: center;
+    padding: 0 0.5rem;
+    overflow-x: hidden;
+    font-family: "Poppins", sans-serif;
+
+    p,
+    h4 {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        vertical-align: baseline;
+    }
+}

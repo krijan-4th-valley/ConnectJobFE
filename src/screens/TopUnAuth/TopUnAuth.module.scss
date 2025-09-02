@@ -1,0 +1,17 @@
+@import "~/variables.scss";
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  .textOverlay {
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    font-size: 40px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.7);
+  }
+}

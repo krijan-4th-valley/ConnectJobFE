@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>linkedin</title>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Footer_PC" transform="translate(-1050.000000, -309.000000)" fill="#FFFFFF" fill-rule="nonzero">
+            <g id="Group-22" transform="translate(980.000000, 309.000000)">
+                <g id="linkedin" transform="translate(70.000000, 0.000000)">
+                    <path d="M23.9941977,24 L23.9941977,23.9990259 L24,23.9990259 L24,15.4253014 C24,11.2309753 23.1035394,8 18.2353813,8 C15.8951067,8 14.3246083,9.29355899 13.6834505,10.5199075 L13.6157566,10.5199075 L13.6157566,8.39157433 L9,8.39157433 L9,23.9990259 L13.8062665,23.9990259 L13.8062665,16.2707902 C13.8062665,14.2359674 14.1892206,12.268355 16.6909935,12.268355 C19.1560183,12.268355 19.1927664,14.5905272 19.1927664,16.401315 L19.1927664,24 L23.9941977,24 Z" id="Path"></path>
+                    <polygon id="Path" points="1 8 6 8 6 24 1 24"></polygon>
+                    <path d="M3,0 C1.34385843,0 0,1.33759282 0,2.98601278 C0,4.63443274 1.34385843,6 3,6 C4.65614157,6 6,4.63443274 6,2.98601278 C5.99895906,1.33759282 4.65510062,0 3,0 Z" id="Path"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

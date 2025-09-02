@@ -1,0 +1,38 @@
+/* Style the list */
+@import "~/variables.scss";
+
+ul.breadcrumb {
+  padding: 0px 0px;
+  list-style: none;
+  background-color: "white";
+
+  @media (min-width: 901px) {
+    padding: 0px 0px 0px 0px;
+  }
+
+  li {
+    display: inline;
+    font-size: 12px;
+    font-weight: 600;
+
+    a {
+      color: black;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: $primaryColor;
+      text-decoration: underline;
+    }
+  }
+
+  li:first-child {
+    text-transform: uppercase;
+  }
+
+  li+li:before {
+    padding: 10px;
+    color: black;
+    content: "\276F";
+  }
+}

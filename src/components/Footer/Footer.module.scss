@@ -1,0 +1,316 @@
+@import "~/variables.scss";
+
+.footer {
+  background-color: #383838;
+  color: #a0a0a0;
+  position: relative;
+  bottom: 0;
+
+
+  h4 {
+    font-family: $fontBold;
+    font-size: 20px;
+    font-stretch: normal;
+    line-height: normal;
+    margin-bottom: 15px;
+    color: #fafafa;
+  }
+
+  p {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 0px;
+
+    &.link {
+      cursor: pointer;
+    }
+  }
+
+  @media (max-width: $break-md) {
+    h4 {
+      font-size: 1.4rem;
+    }
+
+    p {
+      font-size: 10px;
+    }
+  }
+
+  .footertop {
+    display: flex;
+    gap: 80px;
+
+    @media (min-width: 1353px) AND (max-width:1440px) {
+      gap: 68px;
+    }
+
+    @media (min-width: 1500px) AND (max-width:1600px) {
+      gap: 104px;
+    }
+
+    @media (min-width: 1600px) AND (max-width:1665px) {
+      gap: 115px;
+    }
+
+    @media (min-width: 1665px) AND (max-width:1700px) {
+      gap: 125px;
+    }
+
+    @media (min-width: 1700px) {
+      gap: 145px;
+    }
+
+    .logo {
+      height: 27px;
+      padding-bottom: 10px;
+
+      @media (max-width: $break-sm) {
+        height: 25px;
+      }
+    }
+
+    @media (min-width: $break-md) AND (max-width: 1353px) {
+      display: flex;
+      gap: 60px;
+
+      .help {
+        font-size: 14px;
+      }
+
+      .media {
+        font-size: 14px;
+      }
+
+    }
+
+    @media (min-width: $break-sm) AND (max-width: $break-md) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 30px;
+      justify-content: center;
+
+      .help {
+        font-size: 14px;
+      }
+
+      .media {
+        font-size: 14px;
+      }
+
+    }
+
+    @media (max-width: $break-xs) {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      grid-gap: 40px;
+      flex-wrap: wrap;
+
+      .connectPartners {
+        text-align: center;
+
+        .help {
+          font-size: 14px;
+        }
+
+        .media {
+          font-size: 14px;
+        }
+      }
+    }
+
+    @media (min-width: $break-xs) AND (max-width: $break-sm) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 30px;
+      justify-content: center;
+
+      .help {
+        font-size: 14px;
+      }
+
+      .media {
+        font-size: 14px;
+      }
+
+    }
+
+    .juniorList {
+      margin-bottom: 15px;
+
+      li {
+        font-size: 12px;
+
+        a {
+          &:hover {
+            text-decoration: none;
+            color: rgba(235, 81, 14, 1)
+          }
+        }
+      }
+    }
+  }
+
+  .footerimage {
+    width: 50px;
+    height: 50px;
+  }
+
+  .footerfeature {
+    text-align: center;
+
+    a {
+      text-decoration: none;
+    }
+
+    h4 {
+      margin-bottom: 0px;
+      margin-top: 10px;
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 13px;
+      width: 250px;
+    }
+  }
+
+  .footerextra {
+    border-top: 1px solid rgba(160, 160, 160, 0.5);
+    margin-top: 4rem;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    padding-top: 2rem;
+    gap: 20px;
+
+    @media (min-width:$break-md) {
+      position: relative;
+
+      div:nth-child(2) {
+        position: absolute;
+        left: 50%;
+      }
+    }
+
+    div:nth-child(3) {
+      a {
+        &:hover {
+          text-decoration: none;
+          color: rgba(235, 81, 14, 1);
+        }
+      }
+
+      p {
+        &:hover {
+          text-decoration: none;
+          color: rgba(235, 81, 14, 1);
+        }
+      }
+    }
+
+    @media (max-width:$break-sm) {
+      flex-direction: column;
+
+      div:first-child {
+        p {
+          font-size: 10px;
+        }
+      }
+
+      div:nth-child(2) {
+        a {
+          img {
+            height: 20px;
+            width: 20px;
+          }
+        }
+      }
+
+      div:nth-child(3) {
+        a {
+          p {
+            font-size: 12px;
+          }
+        }
+
+        p {
+          font-size: 12px;
+        }
+      }
+    }
+
+    @media (min-width:$break-sm) AND (max-width:$break-md) {
+      flex-direction: column;
+
+      div:first-child {
+        p {
+          font-size: 12px;
+        }
+      }
+
+      div:nth-child(2) {
+        a {
+          img {
+            height: 20px;
+            width: 20px;
+          }
+        }
+      }
+
+      div:nth-child(3) {
+
+        a {
+          p {
+            font-size: 12px;
+          }
+        }
+
+        p {
+          font-size: 12px;
+        }
+      }
+    }
+
+    div {
+      gap: 20px;
+      display: flex;
+      justify-content: center;
+
+      p {
+        font-size: 14px;
+        color: #fff;
+      }
+
+      .copyRight {
+        color: #a0a0a0;
+      }
+    }
+  }
+
+  .store {
+    width: 90px;
+    margin-left: 5px;
+  }
+
+  .media {
+    a {
+      &:hover {
+        text-decoration: none;
+        color: rgba(235, 81, 14, 1);
+      }
+    }
+  }
+
+  .help {
+    a {
+      &:hover {
+        text-decoration: none;
+        color: rgba(235, 81, 14, 1);
+      }
+    }
+  }
+}
+
+.linkCursor {
+  cursor: pointer;
+}

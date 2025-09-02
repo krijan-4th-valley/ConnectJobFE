@@ -1,0 +1,108 @@
+@import "~/variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+.lastMessage {
+  font-family: $fontBold;
+  padding: 0 45px;
+  background-image: url("/lastmessage-foremployers.png");
+  background-repeat: no-repeat;
+  background-size: 100%;
+  margin-bottom: 100px;
+
+  @media (max-width: $break-lg) {
+    padding: 0 30px;
+  }
+
+  @media (max-width: $break-xs) {
+    padding: 0 5px;
+  }
+}
+
+.title {
+  font-style: normal;
+  font-weight: bold;
+  font-size: 35px;
+  padding-top: 100px;
+  margin-bottom: 50px;
+
+  @media (max-width: $break-lg) {
+    font-size: 30px;
+    line-height: 50px;
+  }
+  @media (max-width: $break-sm) {
+    font-size: 20px;
+    line-height: 40px;
+  }
+  @media (max-width: $break-xs) {
+    padding-top: 50px;
+    font-size: 15px;
+  }
+}
+
+// inquiry
+
+.btnInquiry {
+  font-family: $fontBold;
+  font-weight: bold;
+  font-size: 2vw;
+  color: #ffffff;
+  padding: 1.5vh 2vw;
+  border-bottom: 4px solid;
+  border-radius: 50px;
+  border-color: transparent;
+  text-decoration: none;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  filter: brightness(110%);
+
+  @media (max-width: $break-md) {
+    font-size: 2.5vw;
+  }
+  @media (max-width: $break-sm) {
+    font-size: 2vw;
+  }
+  @media (max-width: $break-xs) {
+    font-size: 3.5vw;
+  }
+
+  &:active {
+    transform: translateY(4px);
+    border-bottom: none;
+  }
+
+  &:hover {
+    filter: brightness(140%);
+  }
+}
+
+// slides arrows for Next and Prev
+.arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border: 0.1em solid white;
+  border-radius: 50%;
+  margin-left: 0.3em;
+  position: relative;
+  text-decoration: none;
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.25);
+
+  &:active {
+    transform: translateY(4px);
+    border-bottom: none;
+  }
+
+  &:after {
+    content: "";
+    display: inline-block;
+    margin-top: 0.14em;
+    margin-left: -0.22em;
+    width: 0.3em;
+    height: 0.3em;
+    border-top: 0.1em solid white;
+    border-right: 0.1em solid white;
+    -moz-transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+    position: absolute;
+  }
+}

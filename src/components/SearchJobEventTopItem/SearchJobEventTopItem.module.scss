@@ -1,0 +1,65 @@
+@import "~/variables.scss";
+
+.searchJobEventTopItem {
+  background-color: #ffd8c3;
+  border-radius: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-bottom: 20px;
+
+  .carouselBg {
+    padding: 20px;
+    display: block;
+
+    @media (max-width: $break-sm) {
+      display: block;
+    }
+
+    .textHead {
+      font-family: $fontBold;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.5;
+      margin-bottom: 20px;
+
+      @media (min-width: $break-sm) AND (max-width: $break-lg) {
+        padding: 0px 10px 0px 0px;
+        font-size: 18px;
+        font-weight: bold;
+        line-height: 26px;
+
+      }
+
+      @media (max-width: $break-sm) {
+
+        font-size: 20px;
+        line-height: 23px;
+        margin-bottom: 20px;
+        font-weight: bold;
+
+      }
+    }
+
+    .content {
+      margin: auto 0;
+      font-family: $fontBold;
+      font-size: 16px;
+      line-height: 1.6;
+
+      @media (min-width: $break-sm) AND (max-width: $break-lg) {
+
+        font-size: 16px;
+        line-height: 28px;
+      }
+
+      @media (max-width: $break-sm) {
+
+        font-size: 16px;
+        line-height: 28px;
+        margin-bottom: 20px;
+
+      }
+
+    }
+  }
+}

@@ -1,0 +1,75 @@
+@import "~/variables.scss";
+
+.welcome_section {
+    // padding: 4rem 6rem 4rem 6rem;
+    padding: 4rem 0 4rem 0;
+    @media (max-width: $min) {
+        padding: 5rem 0 2rem 0;
+    }
+
+    .text_1 {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        @media (max-width: $md2) {
+            font-size: 2.5rem;
+        }
+
+        @media (max-width: $min) {
+            font-size: 1.1rem;
+            margin-bottom: 7px;
+        }
+    }
+    .text_2 {
+        font-size: 2rem;
+        @media (max-width: $md2) {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: $min) {
+            font-size: 1.1rem;
+        }
+    }
+    .text_3 {
+        font-size: 1.2rem;
+        // font-weight: 500;
+        padding-top: 0.5rem;
+        margin-left: 20px;
+        @media (max-width: $md) {
+            font-size: 1rem;
+            margin-left: 0;
+        }
+        @media (max-width: $sm) {
+            font-size: 0.65rem;
+        }
+    }
+    .text_border {
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+        line-height: 23px;
+        padding: 1.5rem;
+        width: 60vw;
+        margin: 2rem 0rem 2rem 0rem;
+        @media (max-width: $md) {
+            font-size: small;
+            width: 100%;
+            padding: 0.5rem;
+        }
+        // @media (max-width: $min) {
+        //     margin-left: 0;
+        //     margin-right: 0;
+        // }
+    }
+    .image {
+        width: 100%;
+        object-fit: contain;
+        padding-top: 4rem;
+        img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+    .box {
+        @media (max-width: $min) {
+            display: block;
+        }
+    }
+}

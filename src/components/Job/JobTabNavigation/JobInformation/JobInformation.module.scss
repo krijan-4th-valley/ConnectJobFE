@@ -1,0 +1,105 @@
+@import "~/variables.scss";
+
+.jobInfo {
+  color: #383838;
+  font-family: $fontBold;
+
+  .inlineContainer {
+    display: flex;
+    align-items: center;
+  }
+
+  .jobSummary {
+    background: #fafafa;
+    margin-top: 20px;
+    padding: 0 30px;
+  }
+
+  .jobDescription {
+    background: #fafafa;
+    padding: 30px;
+    // margin-bottom: 100px;
+
+    @media (max-width:$break-sm) {
+      padding: 30px 10px;
+    }
+
+    .staticJobInformation {
+      background: #fafafa;
+      padding: 50px 30px;
+      color: #000;
+      font-weight: 550;
+
+      @media (max-width:$break-sm) {
+        padding: 30px 10px;
+      }
+
+      h4 {
+        @media (max-width:$break-sm) {
+          font-size: 16px !important;
+        }
+      }
+
+        p {
+          a {
+            color: #6767ff;
+            text-decoration: underline;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+
+    h2 {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.19;
+      color: $primaryColor;
+
+      @media (max-width: $break-md) {
+        font-size: 18px;
+      }
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 2.3;
+
+      @media (max-width: $break-md) {
+        font-size: 13px;
+      }
+    }
+
+    p {
+      font-family: $fontBold;
+      font-size: 16px;
+      line-height: 2.25;
+      margin-bottom: 0.5rem;
+      overflow: auto;
+
+      &.lead {
+        margin-top: 50px;
+      }
+
+      @media (max-width: $break-sm) {
+        font-size: 14px;
+      }
+    }
+
+    .content {
+      gap: 12px;
+
+      span {
+        margin-left: 12px;
+        font-family: $fontBold;
+        font-size: 18px;
+        line-height: 0.67;
+      }
+
+      @media (max-width: $break-md) {
+        font-size: 16px;
+      }
+    }
+  }

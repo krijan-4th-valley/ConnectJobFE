@@ -1,0 +1,365 @@
+@import "~/variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+.container {
+  font-family:$fontBold;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 6vh;
+  color: #2f2e41;
+  margin-top: 70px;
+  margin-bottom: 90px;
+  position: relative;
+  padding: 0 120px;
+
+  @media (max-width: $break-lg) {
+    font-size: 5vh;
+    padding: 0 80px;
+  }
+  @media (max-width: $break-sm) {
+    font-size: 4vh;
+    margin-top: 60px;
+    margin-bottom: 60px;
+    padding: 0 35px;
+  }
+  @media (max-width: $break-xs) {
+    font-size: 2.5vh;
+    margin: 50px 30px;
+    padding: unset;
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -30px;
+    display: inline-block;
+    width: 130px;
+    height: 2px;
+    -moz-transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translate(-50%);
+    background-color: black;
+
+    @media (max-width: $break-lg) {
+      bottom: -20px;
+    }
+  }
+}
+
+// Explanation on the left side
+
+.body {
+  padding: 0 120px;
+  margin-bottom: 50px;
+
+  @media (max-width: $break-lg) {
+    padding: 0 80px;
+  }
+  @media (max-width: $break-sm) {
+    padding: 0 35px;
+  }
+  @media (max-width: $break-xs) {
+    padding: unset;
+    margin: 0 0px 25px;
+  }
+
+  .boxMaterial {
+    margin-top: 200px;
+    @media (max-width: $break-xs) {
+      margin-top: 10px;
+    }
+    .imgWrapper {
+      @media (max-width: $break-xs) {
+        text-align: center;
+      }
+      .img {
+        width: 85%;
+        border: 1px solid $primaryColor;
+
+        @media (max-width: $break-xs) {
+          width: 100%;
+        }
+      }
+    }
+
+    .imgTextWrapper {
+      width: 85%;
+      margin-top: 50px;
+      font-size: 2vh;
+      @media (max-width: $break-xs) {
+        margin-top: 20px;
+        width: 100%;
+      }
+      .overview {
+        padding: 10px;
+        background-color: rgba(196, 196, 196, 0.2);
+
+        .overviewTitle {
+          text-align: center;
+          font-weight: bold;
+          text-decoration: underline;
+          color: $primaryColor;
+        }
+      }
+      .contact {
+        margin-top: 50px;
+        @media (max-width: $break-xs) {
+          margin-top: 20px;
+        }
+      }
+    }
+  }
+}
+
+// form input fields and checkboxes
+
+.form {
+  @media (max-width: $break-xs) {
+    margin-top: 50px;
+  }
+
+  .formTitle {
+    font-size: 1.8vh;
+    margin-bottom: 50px;
+    @media (max-width: $break-xs) {
+      font-size: 1.6vh;
+      margin-bottom: 30px;
+    }
+  }
+
+  .formItem {
+    margin-bottom: 40px;
+    @media (max-width: $break-lg) {
+      margin-bottom: 30px;
+    }
+  }
+
+  .formText {
+    font-weight: bold;
+    font-size: 2.5vh;
+    color: #2f2e41;
+    margin-bottom: 15px;
+
+    &::after {
+      content: "*";
+      color: #ff0000;
+      margin-left: 5px;
+    }
+  }
+
+  .formInput {
+    background: rgba(#000, 0.02);
+    border: none;
+    border-bottom: 3px solid $primaryColor;
+    width: 100%;
+    font-size: 2vh;
+    outline: 0;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    text-align: left;
+    transition: all 0.15s ease;
+
+    @media (max-width: $break-xs) {
+      font-size: 1.5vh;
+    }
+
+    &:hover {
+      background: rgba(#000, 0.04);
+    }
+    &:focus {
+      border-bottom: 5px solid $primaryColor;
+      outline: none;
+    }
+  }
+
+  .formError {
+    padding-top: 5px;
+    padding-left: 10px;
+
+    @media (max-width: $break-lg) {
+      font-size: 90%;
+    }
+    @media (max-width: $break-sm) {
+      font-size: 80%;
+    }
+    @media (max-width: $break-xs) {
+      font-size: 70%;
+    }
+  }
+
+  .inquiryTitle {
+    font-weight: bold;
+    font-size: 2.5vh;
+    color: #2f2e41;
+    margin-bottom: 15px;
+
+    @media (max-width: $break-xs) {
+      margin-top: 30px;
+    }
+  }
+
+  .inquirySubtitle {
+    font-size: 1.5vh;
+    font-weight: normal;
+    color: #2f2e41;
+    margin-bottom: 20px;
+    @media (max-width: $break-sm) {
+      font-size: 1vh;
+    }
+
+    span {
+      color: red;
+    }
+  }
+
+  .inquiryCheck {
+    font-size: 2vh;
+    line-height: 2;
+    @media (max-width: $break-sm) {
+      font-size: 1.7vh;
+    }
+    @media (max-width: $break-xs) {
+      font-size: 1.6vh;
+    }
+    a {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+  }
+
+  .inquiryInput {
+    display: none;
+  }
+
+  .inquiryLabel {
+    box-sizing: border-box;
+    cursor: pointer;
+    display: inline-block;
+    padding: 0px 30px;
+    position: relative;
+    width: auto;
+
+    @media (max-width: $break-sm) {
+      padding-left: 25px;
+      padding-right: 0px;
+    }
+    @media (max-width: $break-xs) {
+      padding-left: 15px;
+      padding-right: 0px;
+    }
+    span {
+      font-weight: bold;
+    }
+
+    &::before {
+      background: #fff;
+      border: 1px solid $primaryColor;
+      content: "";
+      display: block;
+      height: 16px;
+      width: 16px;
+      left: 0px;
+      margin-top: -6px;
+      position: absolute;
+      top: 40%;
+      border-radius: 10%;
+
+      @media (max-width: $break-sm) {
+        margin-top: -6px;
+        height: 13px;
+        width: 13px;
+      }
+      @media (max-width: $break-xs) {
+        margin-top: -5px;
+        height: 12px;
+        width: 12px;
+        left: -10px;
+      }
+    }
+
+    &::after {
+      border-right: 3px solid $primaryColor;
+      border-bottom: 3px solid $primaryColor;
+      content: "";
+      display: block;
+      height: 11px;
+      width: 6px;
+      left: 5px;
+      margin-top: -7px;
+      opacity: 0;
+      position: absolute;
+      top: 45%;
+      transform: rotate(45deg);
+      @media (max-width: $break-sm) {
+        margin-top: -6px;
+        height: 9px;
+        width: 5px;
+        left: 4px;
+      }
+      @media (max-width: $break-xs) {
+        margin-top: -5.5px;
+        height: 7.5px;
+        width: 4px;
+        left: -5px;
+      }
+    }
+  }
+
+  input[type="checkbox"]:checked + .inquiryLabel::after {
+    opacity: 1;
+  }
+
+  .privacyPolicy {
+    font-size: 1.5vh;
+    color: #2f2e41;
+    margin: 30px 0px 20px;
+
+    @media (max-width: $break-sm) {
+      font-size: 1.2vh;
+    }
+    @media (max-width: $break-xs) {
+      margin: 20px 0px 10px;
+    }
+
+    a {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    span {
+      font-weight: bold;
+    }
+  }
+}
+
+// Form submit button
+
+.btnDiv {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.btnSubmit {
+  display: inline-block;
+  border-radius: 20.7px;
+  text-align: left;
+  background-color: $primaryColor;
+  font-size: 2.6vh;
+  height: 6.5vh;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border-bottom: 4px solid;
+  border-color: transparent;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  @media (max-width: $break-lg) {
+    font-size: 2vh;
+  }
+  @media (max-width: $break-xs) {
+    font-size: 1.6vh;
+  }
+}

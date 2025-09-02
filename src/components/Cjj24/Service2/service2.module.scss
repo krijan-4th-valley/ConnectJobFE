@@ -1,0 +1,128 @@
+@import "~/variables.scss";
+
+.service2 {
+    .border_box {
+        margin-left: 4rem;
+        margin-right: 4rem;
+        margin-bottom: 2rem;
+        border: 4px solid #b9b9b9;
+    }
+    .title_header {
+        font-size: 3rem;
+        text-align: center;
+        padding-top: 4.5rem !important;
+
+        @media (max-width: $md2) {
+            font-size: 1rem;
+        }
+    }
+    .image {
+        height: 12rem;
+        width: 27rem;
+        @media (max-width: $md3) {
+            height: 8rem;
+            width: 15rem;
+        }
+        @media (max-width: $min) {
+            height: 6rem;
+            width: 8rem;
+        }
+        @media (max-width: $sm) {
+            height: 4rem;
+            width: 6rem !important;
+        }
+        img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+    .cards {
+        background: #f7f7f7;
+        padding-bottom: 3rem;
+        padding-left: 2rem;
+        padding-right: 2rem;
+
+        .cardd {
+            margin-top: 5rem;
+            position: relative;
+            background-color: $white;
+            .image {
+                height: auto;
+                width: 100%;
+                padding: 3rem;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                }
+            }
+            .number {
+                position: absolute;
+                background: $primaryColor;
+                width: 6.5rem;
+                height: 6.5rem;
+                border-radius: 50%;
+                left: 50%;
+                right: 50%;
+                margin-top: -100px;
+                transform: translate(-50%, 50%);
+                p {
+                    color: white;
+                    font-size: 3rem;
+                    text-align: center;
+                    margin-top: 33px;
+                    line-height: 30px;
+                }
+            }
+            .text {
+                p {
+                    font-size: 1.5rem;
+                    padding: 1rem;
+                    line-height: 35px;
+                    text-align: center;
+                    @media (max-width: $min) {
+                        font-size: 1rem;
+                        padding: 0.5rem;
+                        line-height: 25px;
+                    }
+                    span {
+                        color: $primary-color;
+                    }
+                }
+            }
+        }
+        .borderr {
+            border-left: 10px solid #f7f7f7;
+            border-right: 10px solid #f7f7f7;
+        }
+    }
+    .text_content {
+        padding: 0 1rem 0 1rem;
+        .list {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+            font-size: 1.8rem;
+            line-height: 40px;
+            box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+            .list1 {
+                font-size: 1.8rem;
+            }
+            .list2 {
+                font-size: 1rem;
+            }
+            @media (max-width: $min) {
+                padding: 1rem;
+                line-height: 25px;
+
+                .list1 {
+                    font-size: 1rem;
+                }
+                .list2 {
+                    font-size: 0.7rem;
+                }
+            }
+        }
+    }
+}

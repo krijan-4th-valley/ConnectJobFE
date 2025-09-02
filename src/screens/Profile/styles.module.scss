@@ -1,0 +1,155 @@
+@import "~/variables.scss";
+@import "~/mixins.scss.scss";
+
+.pageContent {
+}
+
+.title {
+  font-family: $fontBold;
+  font-size: 35px;
+  font-weight: bold;
+  text-align: center;
+  color: $primaryColor;
+  margin: 75px 0 30px;
+
+  @media (max-width: $break-sm) {
+    margin: 70px 0 25px;
+    font-size: 28px;
+  }
+
+  @media (min-width: 901px) {
+    margin: 120px 0 25px;
+    font-size: 35px;
+  }
+}
+
+.icon {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 40em;
+  /*ここで止める位置を調整する*/
+  left: 80em;
+
+  @media (max-width: $break-sm) {
+  }
+}
+
+.cvUploadSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 40px 0;
+
+  @media (max-width: $break-sm) {
+    grid-template-columns: 1fr;
+    grid-gap: 30px;
+  }
+
+  .uploadResume {
+    display: flex;
+    border: 1px solid;
+    border-radius: 10px;
+    padding: 20px;
+    justify-content: center;
+
+    width: 90%;
+
+    .cvResume {
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin: 10px;
+    }
+  }
+}
+
+.titleGroup {
+  @include titleGroup;
+}
+
+.textNoteBig {
+  @include textNoteBig;
+}
+
+.textNote {
+  font-weight: bold;
+  color: #eb510e;
+}
+
+.toggleContainer {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  justify-content: end;
+}
+
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.toggle {
+  width: 50px;
+  height: 25px;
+  background-color: #ccc;
+  border-radius: 25px;
+  margin-left: 10px;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.toggle.midCareer {
+  background-color: #eb510e;
+}
+
+.toggle.juniorFresher {
+  background-color: #eb510e;
+}
+
+.toggleKnob {
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2.5px;
+  left: 3px;
+  transition: transform 0.3s ease;
+}
+
+.toggle.midCareer .toggleKnob {
+  transform: translateX(25px);
+}
+
+.toggleSkeleton {
+  width: 60px; // Adjust width to match the toggle button
+  height: 30px; // Adjust height to match the toggle button
+  background-color: #e0e0e0; // Light gray background
+  border-radius: 15px; // Rounded corners
+  position: relative;
+  overflow: hidden;
+}
+
+.toggleKnobSkeleton {
+  width: 26px; // Adjust width to match the toggle knob
+  height: 26px; // Adjust height to match the toggle knob
+  background-color: #f5f5f5; // Slightly lighter gray for the knob
+  border-radius: 50%; // Circular knob
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  animation: skeletonLoading 1.5s infinite ease-in-out; // Animation for loading effect
+}
+
+@keyframes skeletonLoading {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}

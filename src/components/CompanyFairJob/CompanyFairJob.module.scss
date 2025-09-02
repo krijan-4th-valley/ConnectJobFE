@@ -1,0 +1,94 @@
+@import "~/variables.scss";
+
+.companyFairJob {
+  color: #383838;
+  .logoBox {
+    border: 1px solid #e3e3e3;
+    height: fit-content;
+    width: 276px;
+    height: 276px;
+    @media (max-width: $break-md) {
+      width: 156px;
+      height: 156px;
+    }
+    .logo {
+      max-width: 274px;
+      max-height: 274px;
+      @media (max-width: $break-md) {
+        width: 154px;
+        height: 154px;
+      }
+    }
+  }
+  .companyDetail {
+    margin-top: 34px;
+    @media (min-width: $break-md) {
+      padding-left: 24px;
+      margin-top: 0px;
+    }
+    .title {
+      font-family: $fontBold;
+      font-size: 12px;
+      line-height: 2.5;
+    }
+    .companyName {
+      margin-left: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.36;
+    }
+    .jobBox {
+      border: solid 1px #e8e8e8;
+      border-radius: 10px;
+      padding: 18px 30px 30px 18px;
+
+      .jobTitle {
+        font-family: $fontBold;
+        font-size: 16px;
+        line-height: 1.28;
+        @media (max-width: $break-md) {
+          margin-top: 28px;
+          margin-bottom: 28px;
+        }
+      }
+      .seeDetail {
+        border: none;
+        // margin-left: 40px;
+        padding: 10px 16px;
+        border-radius: 12.6px;
+        background-color: $primaryColor;
+        span {
+          white-space: nowrap;
+          font-size: 16px;
+          font-family: $fontBold;
+          line-height: 1;
+          color: #ffffff;
+        }
+      }
+    }
+  }
+  .actionButton {
+    height: 52px;
+    padding: 12px 34px;
+    border-radius: 26px;
+    border: solid 1px $primaryColor;
+    background-color: white;
+    font-size: 30px;
+    span {
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.5;
+      color: $primaryColor;
+      flex: 1;
+      text-align: left;
+    }
+    &Close {
+      @extend .actionButton;
+    }
+  }
+  .iconArrow {
+    width: 16px;
+    height: 26px;
+    margin-left: 22px;
+  }
+}

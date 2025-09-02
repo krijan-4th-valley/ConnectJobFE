@@ -1,0 +1,272 @@
+@import "~/variables.scss";
+@import "~/mixins.scss";
+
+.nowFeatureBg {
+  // background-color: #f9f9f9;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  background: #ffffff;
+  // padding-top: 100px;
+  @include sectionBackground(100px);
+  // .sectionBackground {
+  //   margin-top: 25px;
+  // }
+  .buttonMain {
+    @include buttonMain;
+  }
+
+  // Now Featured Card View
+  .card {
+    border: 1px solid #e5e8ed;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    cursor: pointer;
+    transition: all ease 0.2s;
+    background-color: #fff;
+    box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.25);
+
+    .cardInner {
+      align-items: center;
+      padding: 0px 15px;
+    }
+
+    .cardImageWrapper {
+      background-color: #f9f9f9;
+      border: 1px solid #e5e8ed;
+      border-radius: 10px;
+      position: relative;
+      /* set the position property to relative to position the img absolutely inside it */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+
+      .cardImage {
+        position: absolute;
+        /* position the image absolutely inside the div */
+        top: 50%;
+        /* move the top edge of the image to the middle of the div */
+        left: 50%;
+        /* move the left edge of the image to the middle of the div */
+        transform: translate(-50%, -50%);
+        /* move the image up and to the left by half of its own width and height */
+        max-width: 100%;
+        max-height: 100%;
+        padding: 10px;
+      }
+    }
+
+    .cardJobTitle {
+      font-family: $fontBold;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      letter-spacing: 0.5px;
+      color: #031b4e;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .cardCategory {
+      display: flex;
+
+      span {
+        padding: 5px 8px;
+        border-radius: 15px;
+        margin: 3px;
+        font-size: 9px;
+        font-weight: bold;
+        color: #485d94;
+        background: #f3f5f9;
+        border: 1px solid #f4f5f9;
+        z-index: 3 !important;
+        transition:
+          background-color 0.5s ease,
+          color 0.5s ease;
+
+        &:hover {
+          background-color: #eb510e;
+          color: #fff;
+        }
+      }
+    }
+
+    .cardMidBody {
+      text-align: center;
+      padding-right: 0px !important;
+
+      div {
+        font-size: 10px;
+        font-family: $fontBold;
+        line-height: 22px;
+        letter-spacing: 0.2px;
+      }
+    }
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 10px 20px 2px rgba(0, 0, 0, 0.25);
+      border: 1px solid #fff;
+
+      .cardApplyButton {
+        opacity: 1;
+        cursor: pointer;
+
+        Button {
+          @include buttonInsideBox;
+        }
+
+        // &:hover {
+        //   Button {
+        //     background-color: #fff;
+        //     color: #eb510e;
+        //   }
+        // }
+      }
+
+      .cardJobTitle {
+        color: $primaryColor;
+        font-size: 18px;
+      }
+
+      .cardImageWrapper {
+        background-color: $white;
+      }
+
+      .cardCategory {
+        span {
+          &:hover {
+            background-color: $primaryColor;
+            color: $white;
+          }
+        }
+      }
+    }
+
+    /* Media query for mobile devices */
+    @media screen and (max-width: $break-xs) {
+      .cardList {
+        padding: 5px !important;
+      }
+
+      .cardInner {
+        align-items: center;
+        padding: 5px 0px !important;
+      }
+
+      .cardLeftBody {
+        padding-right: 0px !important;
+        padding-left: 0px !important;
+      }
+
+      .cardImageWrapper {
+        height: 10vh;
+        width: auto;
+        padding: 0px !important;
+
+        .cardImage {
+        }
+      }
+
+      .cardMidBody {
+        padding-left: 0px !important;
+        padding-right: 0px !important;
+        text-align: center;
+
+        div {
+          font-size: 10px;
+          font-family: $fontBold;
+          line-height: 22px;
+          letter-spacing: 0.2px;
+        }
+      }
+
+      .cardRightBody {
+        // padding: 0px !important;
+      }
+
+      .cardJobTitle {
+        font-size: 13px;
+      }
+
+      .cardCategory {
+        margin-left: -5px;
+
+        span {
+          font-size: 7px;
+          padding: 6px 6px;
+        }
+      }
+
+      .cardApplyButton {
+        display: none;
+      }
+    }
+
+    /* Media query for small and medium devices */
+    @media screen and (min-width: $break-xs) and (max-width: $break-sm) {
+      .cardMidBody {
+        text-align: end;
+      }
+    }
+
+    /* Media query for medium and large devices */
+    @media screen and (min-width: $break-md) and (max-width: $break-xl) {
+      .cardMidBody {
+        text-align: end !important;
+        // padding-right: 15px !important;
+      }
+
+      .cardApplyButton {
+        transform: translate(0px, 32px);
+      }
+    }
+  }
+
+  .cardFontSmall {
+    font-size: 10px;
+    margin: 0px !important;
+    padding: 0px !important;
+    color: #94aabe;
+    font-family: $fontBold;
+    letter-spacing: 0.2px;
+  }
+
+  .cardApplyButton {
+    display: flex;
+    float: right;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    transform: translate(0px, 47px);
+
+    Button {
+      @include buttonInsideBox;
+    }
+  }
+
+  .cardRightBody {
+    padding: 15px 15px;
+
+    span {
+      color: $primaryColor;
+    }
+  }
+
+  .mainRow {
+    div {
+      border: 1px solid;
+      border-radius: 10px;
+      margin: 10px;
+    }
+  }
+
+  h2 {
+    @include h2(32px);
+  }
+
+  .one {
+    @include one(40px);
+  }
+}

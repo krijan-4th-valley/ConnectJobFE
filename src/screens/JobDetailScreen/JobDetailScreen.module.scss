@@ -1,0 +1,89 @@
+@import "~/variables.scss";
+
+.companyInfoSection {
+  margin-top: 20px;
+}
+
+.itemBox {
+  background-color: transparent;
+  border-radius: 15px;
+  padding-left: 10px;
+  padding-right: 10px;
+
+  .leftBox {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 0px solid white;
+    height: 291px;
+
+    @media (max-width: $break-xs) {
+      height: 193px;
+    }
+
+    @media (min-width: $break-xs) and (max-width: $break-sm) {
+      height: 300px;
+    }
+
+    @media (min-width: $break-md) {
+      height: 291px;
+    }
+
+    @media screen and (max-width: $break-md) and (min-width: $break-lg) {
+      height: 230px;
+    }
+
+    @media (min-width: $break-xl) {
+      height: 320px;
+    }
+
+    img {
+      object-fit: cover;
+    }
+
+    >div>img {
+      width: 100% !important;
+    }
+
+    @media (max-width: $break-sm) {
+      >div>img {
+        border-radius: 10px;
+      }
+    }
+  }
+}
+
+.jobAllDescription {
+  margin: 40px 0px 0 -0px;
+}
+
+.jobInformation {
+  background: #fafafa;
+  padding: 30px;
+
+  @media (max-width:$break-sm) {
+    padding: 30px 10px;
+  }
+
+  div {
+    margin-bottom: 30px;
+    h4 {
+      font-size: 16px !important;
+      font-weight: bold;
+      color: #eb510e;
+
+      @media (max-width:$break-sm) {
+        font-size: 14px !important;
+      }
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+}
+
+.dateMemo {
+  margin: 40px -15px 0px -15px;
+}

@@ -1,0 +1,25 @@
+{
+  "id": 3506,
+  "address": {
+    "address1": null,
+    "address2": null,
+    "city": null,
+    "countryCode": "NONE",
+    "countryID": 2378,
+    "countryName": "- None Specified -",
+    "state": null,
+    "timezone": null,
+    "zip": null
+  },
+  "pictureURL": "/job-finatext.png",
+  "companyURL": "http://kirara-tp.co.jp/index.php",
+  "name": "KIRARA HOLDINGS",
+  "companyDescription": "居宅介護支援・サービス付高齢者向け住宅・通所介護・短期入所生活介護・訪問介護・訪問看護・福祉用具・保育園・学童クラブ等総合福祉事業、労働者派遣事業",
+  "customText1": "KIRARA HOLDINGS",
+  "externalID": "10389",
+  "customTextBlock1": null,
+  "numEmployees": 0,
+  "customText7": null,
+  "customTextBlock2": null,
+  "yearFounded": "1996/06"
+}

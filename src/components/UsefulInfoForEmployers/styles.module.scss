@@ -1,0 +1,81 @@
+@import "~/variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+.UsefulInfo {
+  font-family: $fontBold;
+  margin-top: 100px;
+  margin-bottom: 20px;
+  padding: 0 70px;
+
+  @media (max-width: $break-lg) {
+    margin-top: 90px;
+    padding: 0 30px;
+  }
+  @media (max-width: $break-sm) {
+    margin-top: 90px;
+    padding: 0 30px;
+  }
+  @media (max-width: $break-xs) {
+    margin-top: 60px;
+    padding: 0 20px;
+  }
+}
+
+// blog slides
+.slidesTitle {
+  font-style: normal;
+  font-weight: bold;
+  font-size: 50px;
+  margin-bottom: 50px;
+
+  @media (max-width: $break-lg) {
+    font-size: 40px;
+    line-height: 50px;
+    margin-bottom: 30px;
+  }
+  @media (max-width: $break-sm) {
+    font-size: 35px;
+    line-height: 40px;
+  }
+  @media (max-width: $break-xs) {
+    margin-bottom: 20px;
+    font-size: 4vh;
+    line-height: 5vh;
+  }
+}
+
+.slidesToList {
+  outline: none;
+  height: 7vh;
+  text-align: center;
+  width: 25vw;
+  background: #fff;
+  border: 3px solid $primaryColor;
+  color: $primaryColor;
+  letter-spacing: 1px;
+  text-shadow: 0;
+  font-size: 2vh;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+  &:hover {
+    color: white;
+    background: $primaryColor;
+  }
+  &:active {
+    letter-spacing: 2px;
+  }
+
+  @media (max-width: $break-sm) {
+    text-align: center !important;
+    height: 5vh;
+    width: 30vw;
+    font-size: 2vh;
+  }
+  @media (max-width: $break-xs) {
+    height: 7vh;
+    width: 50vw;
+    font-size: 2vh;
+  }
+}

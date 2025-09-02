@@ -1,0 +1,133 @@
+@import "~/variables.scss";
+@import "~/mixins.scss";
+
+.feature {
+  // background-color: #fafafa;
+  .sectionBackground {
+    @include sectionBackground(100px);
+  }
+
+  h2 {
+    @include h2(32px);
+  }
+
+  .one {
+    @include one(55px);
+    // border: 1px solid #eb510e;
+  }
+
+  .box {
+    border-radius: 10px;
+    flex-direction: column;
+
+    .rowBox {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      // background-color: #fafafa;
+      position: relative;
+      /* Creates 4 columns of equal width */
+      // grid-gap: 30px;
+      /* Spacing between columns and rows */
+
+      @media (min-width: $break-xs) and (max-width: $break-md) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (min-width: $break-md) and (max-width: $break-lg) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      @media (max-width: $break-xs) {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      .synthentic {
+        max-width: 150px;
+        margin: 50px 0px;
+
+        @media (max-width: $break-md) {
+          max-width: 120px;
+          margin: 20px 0px;
+        }
+      }
+
+      .imageBox {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 50vh;
+        position: relative;
+        // box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.2);
+        // background-color: #fafafa;
+
+        p {
+          margin-top: 1rem;
+          margin-bottom: 0px;
+          text-transform: capitalize;
+          font-size: 20px;
+          font-weight: bold;
+          line-height: 1.75;
+          text-align: center;
+          color: $primaryColor;
+
+          @media (max-width: $break-md) {
+            font-size: 16px;
+          }
+
+          @media (max-width: $break-sm) {
+            font-size: 20px;
+          }
+        }
+
+        .noUpper {
+          text-transform: none !important;
+        }
+
+        .content {
+          font-family: $fontBold;
+          font-size: 12.6px;
+          font-weight: normal;
+          font-stretch: normal;
+          font-style: normal;
+          line-height: 1.6;
+          letter-spacing: normal;
+          text-align: center;
+          color: #383838;
+          margin-top: 16px;
+        }
+
+        .partialImage {
+          height: 17vh;
+          width: auto;
+        }
+
+        .bottomImage {
+          max-height: 80px;
+          width: auto;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          // bottom: 0;
+          left: 100%;
+          transform: translateX(-50%);
+          width: 2px;
+          /* Adjust the width of the separator */
+          height: 40%;
+          /* Adjust the height of the separator */
+          background-color: rgb(235, 80, 30);
+          /* Adjust the color of the separator */
+          @media (max-width: $break-md) {
+            display: none;
+          }
+        }
+
+        &:last-child::after {
+          display: none;
+          /* Display the separator after each grid item except the last one */
+        }
+      }
+    }
+  }
+}

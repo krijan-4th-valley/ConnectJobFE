@@ -1,0 +1,73 @@
+@import "~/variables.scss";
+
+.internship {
+    .image {
+        height: 12rem;
+        width: 27rem;
+
+        @media (max-width: $md3) {
+            height: 8rem;
+            width: 15rem;
+        }
+
+        @media (max-width: $min) {
+            height: 6rem;
+            width: 8rem;
+        }
+
+        @media (max-width: $sm) {
+            height: 4rem;
+            width: 6rem !important;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .button_group {
+        margin-top: 4rem;
+        margin-bottom: 2rem;
+    }
+
+    .sup_cards {
+        padding: 1rem;
+        background: #f7f7f7;
+
+        .sup_card {
+            padding-bottom: 1.3rem;
+
+            .active {
+                background-color: #eb510e;
+            }
+            
+            .unactive {
+                background: rgb(174, 175, 194);
+            }
+
+            .s_buttonText {
+                text-align: center;
+            }
+
+            .s_image {
+                padding: 2rem;
+
+                img {
+                    width: 100%;
+                    height: 40vh;
+                    padding: 20px;
+                    background: white;
+                    object-fit: contain;
+                    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+                    border-radius: 4px;
+
+                    @media (max-width:700px) {
+                        height: 30vh;
+                    }
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,162 @@
+@import "~/variables.scss";
+
+.container {
+  margin-bottom: 40px;
+  margin-top: 130px;
+
+  .imgTop {
+    margin-bottom: 40px;
+  }
+
+  .name {
+    font-family: $fontBold;
+    font-size: 30px;
+    color: rgba(56, 56, 56, 1);
+    line-height: 23px;
+    margin-bottom: 55px;
+    margin-top: 44px;
+    @media (max-width: $break-sm) {
+      margin-bottom: 32px;
+      margin-top: 23px;
+      line-height: 1.5;
+    }
+  }
+
+  .caption {
+    font-family: $fontBold;
+    font-size: 12px;
+    color: rgba(56, 56, 56, 1);
+    line-height: 23px;
+    margin-top: 40px;
+  }
+  .btnDetail {
+    height: 48px;
+    // width: 122px;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: 12.6px;
+    @media (max-width: $break-md) {
+      margin-top: 35px;
+    }
+  }
+}
+.filterTop {
+  display: flex;
+  justify-content: space-between;
+  @media (max-width: $break-sm) {
+    display: block;
+  }
+}
+.text {
+  width: 100%;
+}
+.icon {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  padding-bottom: 1rem;
+  align-items: center;
+
+  @media (max-width: $break-sm) {
+    padding-top: 0.5rem;
+    justify-content: space-between;
+  }
+  svg {
+    margin-right: 1rem;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 1rem;
+  @media (max-width: "1600px") {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.iconView {
+  font-size: 1.2rem;
+  @media (max-width: $break-xs) {
+    display: none;
+  }
+}
+.dropdown {
+  margin-right: 1rem;
+  background: white !important;
+  color: black !important;
+  padding: 0.25rem !important;
+  font-size: 0.8rem !important;
+  border-color: black !important;
+}
+.filter {
+  display: flex;
+  @media (max-width: $break-md) {
+    display: block;
+  }
+}
+.filterIcon {
+  @media (min-width: $break-md) {
+    display: none;
+  }
+}
+.searchContainer {
+  display: inline-block;
+  width: auto;
+  margin: 0 14px 10px 14px;
+}
+
+.searchForm {
+  display: inline-block;
+}
+
+.searchInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  position: relative; /* Added for clear icon positioning */
+}
+
+.searchInput {
+  width: 300px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding-right: 30px; /* Make space for clear icon */
+
+  @media screen and (max-width: $break-xs) {
+    width: 100%;
+    padding-right: 0px;
+    
+  }
+}
+
+.searchButton {
+  padding: 8px 16px;
+  background-color: #eb510e;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.searchButton:hover {
+  background-color: #d4460a; /* Slightly darker on hover */
+}
+
+.clearIcon {
+  position: absolute;
+  right: 100px; /* Position next to search button */
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #999;
+  font-size: 16px;
+  padding: 0 5px;
+}
+
+.clearIcon:hover {
+  color: #333;
+}

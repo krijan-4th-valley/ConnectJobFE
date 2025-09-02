@@ -1,0 +1,369 @@
+@import "~/variables.scss";
+
+.title {
+  font-family: $fontBold;
+  font-weight: bold;
+  font-size: 58px;
+  color: rgba(235, 80, 30, 1);
+  line-height: 69px;
+  margin: 60px 0;
+}
+
+.logoHeader {
+  width: 274px;
+  height: 274px;
+}
+
+.jobInfo {
+  display: flex;
+}
+
+@media only screen and (max-width: 790px) {
+  .jobInfo {
+    display: block;
+  }
+
+  .imgWrapper {
+    display: flex;
+    justify-content: center;
+    // border: 1px solid rgba(236, 236, 236, 1);s
+  }
+}
+
+.infoWrapper {
+  // width: 850px;
+  // height: 274px;
+  padding-left: 66px;
+  flex-grow: 1;
+}
+
+.engInfoTitle {
+  font-family: $fontBold;
+  font-size: 30px;
+  color: rgba(56, 56, 56, 1);
+  // line-height: 39px;
+  font-weight: bold;
+}
+
+.japInfoTitle {
+  font-family: $fontBold;
+  font-size: 30px;
+  color: rgba(56, 56, 56, 1);
+  font-weight: bold;
+  // line-height: 39px;
+}
+
+.infoDes {
+  margin-top: 9px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.comType {
+  height: 22px;
+  width: 62px;
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(56, 56, 56, 1);
+}
+
+.ownerCom {
+  // width: 258px;
+  font-family: $fontBold;
+  font-size: 22px;
+  font-weight: bold;
+  color: rgba(56, 56, 56, 1);
+}
+
+.wrapper {
+  display: flex;
+  align-items: flex-end;
+}
+
+.infoTag {
+  // display: flex;
+  // height: 23px;
+  margin-top: 15px;
+}
+
+.tagItem {
+  height: 22px;
+  background-color: rgba(235, 80, 30, 1);
+  border-radius: 11px;
+  padding: 0 10px;
+  margin-right: 11px;
+  display: inline-block;
+}
+
+.tagContent {
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 1);
+  line-height: 22px;
+}
+
+.jobCatPos {
+  // height: 15px;
+  margin-top: 18px;
+  display: flex;
+}
+
+.jobCategory {
+  display: flex;
+  margin-right: 26px;
+}
+
+.cateTitle {
+  font-size: 14px;
+  color: rgba(56, 56, 56, 1);
+  font-weight: bold;
+}
+
+.cateContent {
+  font-family: $fontBold;
+  font-size: 14px;
+  color: rgba(56, 56, 56, 1);
+  padding-left: 4px;
+}
+
+.endInfo {
+  height: 22px;
+  margin-top: 30px;
+  display: flex;
+}
+
+.price {
+  display: flex;
+}
+
+.priceIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.priceValue {
+  height: 12px;
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(235, 80, 30, 1);
+  line-height: 12px;
+  margin: 0 30px 0 12px;
+
+  line-height: 20px;
+}
+
+.endInfoValue {
+  height: 12px;
+  font-family: $fontBold;
+  font-size: 12px;
+  color: rgba(56, 56, 56, 1);
+  line-height: 12px;
+  margin: 0 30px 0 12px;
+
+  line-height: 20px;
+}
+
+.infoList {
+  background-color: rgba(248, 248, 248, 1);
+  border-radius: 20px;
+  // margin-top: 65px;
+  margin-bottom: 100px;
+  padding: 57px 30px 103px 30px;
+
+  @media (max-width: $break-md) {
+    padding: 37px 21px 37px 21px;
+    margin-top: 56px;
+    margin-bottom: 50px;
+  }
+}
+
+.infoItem {
+  border-bottom: 1px solid rgba(227, 227, 227, 1);
+  margin-bottom: 16px;
+}
+
+@media only screen and (max-width: 1000px) {
+  .jobInfo {
+    display: block;
+  }
+
+  .imgWrapper {
+    display: flex;
+    justify-content: center;
+    // border: 1px solid rgba(236, 236, 236, 1);s
+  }
+
+  // .infoList {
+  //   background-color: rgba(248, 248, 248, 1);
+  //   border-radius: 20px;
+  // }
+}
+
+.categoryTopLabel {
+  color: $primaryColor;
+  margin: 0px 0 50px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.categoryLabel {
+  color: $primaryColor;
+  margin: 50px 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+.itemTitle {
+  font-family: $fontBold;
+  font-size: 16px;
+  color: rgba(56, 56, 56, 1);
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 23px;
+
+  @media (max-width: $break-md) {
+    margin-bottom: 23px;
+  }
+}
+
+.itemValue {
+  font-family: $fontBold;
+  font-size: 16px;
+  color: rgba(56, 56, 56, 1);
+  text-align: center;
+  margin-bottom: 23px;
+
+  @media (max-width: $break-md) {
+    margin-bottom: 23px;
+  }
+}
+
+.uploadCVTitle {
+  font-family: $fontBold;
+  font-size: 30px;
+  color: rgba(235, 80, 30, 1);
+  line-height: 69px;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 39px;
+  margin-bottom: 38px;
+
+  @media (max-width: $break-md) {
+    font-size: 25px;
+  }
+}
+
+.cvWrapper {
+  background-color: rgba(235, 235, 235, 1);
+  border-radius: 8px;
+  padding: 25px 0;
+  margin-bottom: 60px;
+
+  @media (max-width: $break-md) {
+    margin-bottom: 29px;
+  }
+}
+
+.cvNameFile {
+  font-family: $fontBold;
+  font-size: 16px;
+  color: rgba(56, 56, 56, 1);
+  text-align: center;
+}
+
+.btnZone {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn {
+  border-radius: 13px;
+  height: 81px;
+
+  @media (max-width: $break-md) {
+    height: 45px;
+  }
+}
+
+.btnBack {
+  @extend .btn;
+  border: 1px solid rgba(151, 151, 151, 1);
+  margin-right: 10px;
+
+  &:hover {
+    text-decoration: none
+  }
+}
+
+.btnNext {
+  @extend .btn;
+  margin-left: 10px;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.btnBackText {
+  font-family: $fontBold;
+  font-size: 24px;
+  color: rgba(56, 56, 56, 1);
+  text-align: center;
+  line-height: 16px;
+  font-weight: bold;
+
+  @media (max-width: $break-md) {
+    font-size: 13px;
+  }
+}
+
+.btnNextText {
+  font-family: $fontBold;
+  font-size: 24px;
+  color: white;
+  text-align: center;
+  line-height: 16px;
+  font-weight: bold;
+
+  @media (max-width: $break-md) {
+    font-size: 13px;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .infoWrapper {
+    // width: 850px;
+    // height: 274px;
+    padding-left: 20px;
+    // flex-grow: 1;
+    margin-top: 30px;
+  }
+
+  .jobCatPos {
+    height: 15px;
+    margin-top: 18px;
+    display: block;
+  }
+
+  .infoDes {
+    margin-top: 9px;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .comType {
+    height: 22px;
+    width: 62px;
+    font-family: $fontBold;
+    font-size: 12px;
+    color: rgba(56, 56, 56, 1);
+    padding-top: 5px;
+  }
+
+  .endInfo {
+    height: 22px;
+    margin-top: 30px;
+    display: grid;
+    grid-row-gap: 5px;
+  }
+}

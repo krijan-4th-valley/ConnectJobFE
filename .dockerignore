@@ -1,0 +1,13 @@
+.git
+.next
+.dist
+coverage/
+node_modules
+*Dockerfile*
+codedeploy
+plop-templates
+*.md
+ecosystem.*
+aws
+out
+amplify

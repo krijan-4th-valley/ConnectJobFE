@@ -1,0 +1,88 @@
+@import "~/variables.scss";
+@import "~/mixins.scss";
+
+.ourFacts {
+  background-color: $white;
+  color: #383838;
+  @include sectionBackground(100px); // @media (max-width: $break-md) {
+  //   padding: 70px 50px;
+  // }
+
+  h2 {
+    @include h2(32px);
+  }
+
+  .one {
+    @include one(55px);
+  }
+
+  .box {
+    // @media (max-width: $break-md) {
+    //   margin-top: 50px;
+    // }
+
+    background-color: white;
+    border-radius: 10px;
+    flex-direction: column;
+
+    .rowBox {
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+
+      @media (max-width: $break-sm) {
+        align-items: unset;
+      }
+
+      .imageBox {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        align-items: center;
+        height: fit-content;
+
+        img {
+          @media (max-width: $break-md) {
+            width: 70%;
+          }
+
+          @media (max-width: $break-sm) {
+            width: auto;
+          }
+
+          max-height: 110px;
+          width: auto;
+        }
+
+        .content {
+          margin-top: 50px;
+          font-family: $fontBold;
+          font-size: 12.6px;
+          font-weight: normal;
+          font-stretch: normal;
+          font-style: normal;
+          line-height: 1.43;
+          letter-spacing: normal;
+          text-align: center;
+          color: #383838;
+
+          span {
+            font-weight: 600;
+            font-family: $fontBold;
+            color: #ec521c;
+          }
+        }
+
+        @media (max-width: $break-sm) {
+          &:not(:first-child) {
+            margin-top: 100px;
+          }
+        }
+      }
+
+      @media (max-width: $break-sm) {
+        flex-direction: column !important;
+      }
+    }
+  }
+}

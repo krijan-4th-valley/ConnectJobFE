@@ -1,0 +1,548 @@
+@import "~/variables.scss";
+
+.navProp {
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  width: 100%;
+  font-family: $fontBold;
+  font-size: 1.05rem;
+  display: block;
+
+  @media (max-width: "901px") {
+    display: none;
+  }
+}
+
+.topNav {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  position: relative;
+  z-index: 99999;
+}
+
+.backLine {
+  height: 2px;
+  border-radius: 7px;
+  position: relative;
+  width: 100vw;
+  background-color: #f1f0f0;
+}
+
+.loaderLine {
+  height: 2px;
+  position: absolute;
+  background-color: $primaryColor;
+  transition: 0.1s ease-in-out;
+}
+
+.ml47 {
+  margin-left: 47px;
+}
+
+.btnLink {
+  font-size: 1.05rem;
+  line-height: 1.64;
+  color: #383838 !important;
+  white-space: nowrap;
+  position: relative;
+  cursor: pointer;
+
+  @media (max-width: $break-sm) {
+    font-size: 18px;
+  }
+
+  @media (max-width: $break-xs) {
+    font-size: 14px;
+  }
+}
+
+.btnSignUp {
+  cursor: pointer;
+  @extend .btnLink;
+
+  @media (max-width: $break-sm) {
+    display: none;
+  }
+
+  @media (max-width: $break-xs) {
+    margin-left: 10px;
+    display: none;
+  }
+}
+
+.effectUnderline:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  display: inline-block;
+  height: 1.2em;
+  width: 100%;
+  border-bottom: 2px solid $primaryColor;
+  margin-top: 10px;
+  opacity: 0;
+  -webkit-transition:
+    opacity 0.25s,
+    -webkit-transform 0.25s;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  -webkit-transform: scale(0, 1);
+  transform: scale(0, 1);
+}
+
+.effectUnderline:hover:after {
+  opacity: 1;
+  -webkit-transform: scale(1);
+  transform: scale(1);
+}
+
+.btnForEmployersPC {
+  @extend .btnSignUp;
+}
+
+.btnForEmployersMobile {
+  position: relative;
+  padding-top: 5px;
+  margin-right: 2rem;
+  font-size: 1rem;
+  @extend .btnSignUp;
+
+  @media (max-width: $break-md) {
+    display: inline-block;
+    margin-left: 0.8rem;
+  }
+
+  @media (max-width: $break-sm) {
+    margin-left: 0rem;
+  }
+}
+
+.btnMain {
+  padding: 6px 16px;
+  border-radius: 50px;
+  background-color: $primaryColor;
+  color: #ffffff;
+  white-space: nowrap;
+  font-family: $fontBold;
+  cursor: pointer;
+  border: 2px solid $primaryColor;
+  -webkit-transition: all 0.3s;
+  -moz-transition: all 0.3s;
+  -o-transition: all 0.3s;
+  transition: all 0.3s;
+  margin-left: 2rem;
+
+  &:hover {
+    color: $primaryColor;
+    background-color: #ffffff;
+  }
+
+  @media (max-width: $break-md) {
+    margin-left: 15px;
+    font-size: 14px;
+    line-height: 1.64;
+  }
+
+  @media (max-width: $break-sm) {
+    margin-left: 20px;
+    font-size: 12px;
+    line-height: 1.64;
+  }
+
+  @media (max-width: $break-xs) {
+    margin-left: 10px;
+    padding: 5px;
+    font-size: 9px;
+    line-height: 1.64;
+  }
+}
+
+.btnSecondary {
+  padding: 6px 16px;
+  border-radius: 50px;
+  background-color: #ffffff;
+  color: $primaryColor;
+  white-space: nowrap;
+  font-family: $fontBold;
+  cursor: pointer;
+  border: 2px solid $primaryColor;
+  -webkit-transition: all 0.3s;
+  -moz-transition: all 0.3s;
+  -o-transition: all 0.3s;
+  transition: all 0.3s;
+  margin-left: 2rem;
+
+  &:hover {
+    color: #ffffff;
+    background-color: $primaryColor;
+  }
+
+  @media (max-width: $break-md) {
+    margin-left: 15px;
+    font-size: 14px;
+    line-height: 1.64;
+  }
+
+  @media (max-width: $break-sm) {
+    margin-left: 20px;
+    font-size: 12px;
+    line-height: 1.64;
+  }
+
+  @media (max-width: $break-xs) {
+    margin-left: 10px;
+    padding: 5px;
+    font-size: 9px;
+    line-height: 1.64;
+  }
+}
+
+.btnMenuUser {
+  width: 97px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  border: solid 1px #e8e8e8;
+  background-color: #ffffff;
+  transition: 0.3s ease-in-out;
+
+  svg {
+    margin-left: 4px;
+    font-size: 1.1rem;
+  }
+
+  &>a {
+    display: flex;
+  }
+
+  &>a::after {
+    display: none;
+  }
+
+  :global {
+    .dropdown-menu {
+      position: absolute !important;
+      border-radius: 10px;
+      top: calc(5px + 100%);
+    }
+
+    .dropdown-item.active,
+    .dropdown-item:active {
+      color: #ffffff;
+    }
+  }
+}
+
+.logoHeader {
+  max-width: 176px;
+  margin-right: 10px;
+
+  @media (max-width: $break-xs) {
+    max-width: 140px;
+  }
+
+  @media (max-width: 374.98px) {
+    max-width: 100px;
+  }
+}
+
+.overlay {
+  position: absolute !important;
+  width: 100%;
+}
+
+.mobile_menu {
+  background: white;
+  opacity: 0;
+  position: fixed;
+  top: 5%;
+  height: 100vh;
+  width: 100%;
+  transition: 0.4s;
+  padding-top: 4rem;
+  z-index: 1000;
+  pointer-events: none;
+
+  @media (min-width: $min) {
+    display: none;
+  }
+
+  .mobile_text {
+    position: relative;
+    left: 50%;
+    right: 50%;
+    transform: translate(-36px);
+    margin: 0.5rem;
+    font-size: 1.5rem;
+  }
+}
+
+.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.hamburger_menu_container {
+  align-items: center;
+  justify-content: flex-start;
+  left: 0.5rem;
+  opacity: 0;
+  z-index: 1001;
+  transition: 0.5s ease-in-out;
+  margin-left: -4rem;
+  cursor: none;
+
+  .hamburger_menu {
+    width: 4rem;
+    height: 3rem;
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    div {
+      width: 1.5rem;
+      height: 3px;
+      background-color: $primaryColor;
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.1s;
+
+      &::after,
+      &::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: $primaryColor;
+        border-radius: inherit;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      &::after {
+        transform: translateY(10px);
+      }
+
+      &::before {
+        transform: translateY(-10px);
+      }
+    }
+  }
+
+  .cross {
+    div {
+      background-color: transparent;
+
+      &::after {
+        transform: rotate(45deg);
+        background-color: $primaryColor;
+      }
+
+      &::before {
+        transform: rotate(-45deg);
+        background-color: $primaryColor;
+      }
+    }
+  }
+}
+
+.showOn {
+  opacity: 1;
+  transition: 0.4s ease-in-out;
+  visibility: visible;
+}
+
+.hamBurgerOn {
+  opacity: 1;
+  transition: 0.4s ease-in-out;
+  margin-left: -1.5rem;
+  cursor: pointer;
+}
+
+.showOff {
+  opacity: 0;
+  margin-top: -3.88rem !important;
+  transition: 0.2s ease-in-out;
+  z-index: -10;
+  visibility: hidden;
+}
+
+.navTransition {
+  padding-left: 1.5rem;
+  transition: 0.5s ease-in-out;
+
+  @media (max-width: 1199px) {
+    padding-left: 4.5rem;
+  }
+}
+
+.line {
+  width: 2px;
+  height: 10rem;
+  background: $primaryColor;
+  padding: 0 !important;
+  margin-top: 2.5rem;
+  border-radius: 3px;
+}
+
+.secondNav {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+
+  background: rgba(241, 240, 240, 0.6);
+  padding-right: 10px !important;
+  text-align: center;
+
+  span {
+    margin: 0 2rem 0 2rem;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+  }
+}
+
+.hide {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+.lowVisibility {
+  z-index: 1;
+}
+
+// Add these styles to make the submenu appear on hover
+// 
+.dropDownParent {
+  position: relative;
+
+  &:hover .dropDownItems {
+    opacity: 1;
+    visibility: visible;
+    // transition: opacity 0.4s ease-in-out, visibility 0s ease-in-out 0.4s;
+    transition: 0.4s ease-in-out;
+  }
+}
+
+.triangle {
+  width: 0;
+  height: 0;
+  border-width: 0 9px 15px 9px;
+  border-color: transparent transparent #ffffff transparent;
+  border-style: solid;
+  position: absolute;
+  left: 75px;
+  top: -10px;
+  z-index: 1;
+}
+
+.dropDownItems {
+  display: flex;
+  // justify-content: space-around;
+  position: absolute;
+  top: 87px;
+  text-align: center;
+  // left: -150px;
+  // width: 100%;
+  background: #ffffff;
+  // padding: 1rem;
+  border-radius: 5px;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  transition: 0.4s ease-in-out;
+  opacity: 0;
+  margin-top: -2.6rem !important;
+  transition: 0.2s ease-in-out;
+  visibility: hidden;
+
+  span {
+    font-size: 1rem;
+  }
+
+  @media (max-width: $break-sm) {
+    padding-right: 35px;
+  }
+
+  .dropDownContent {
+    padding-top: 2rem;
+    text-align: start;
+    text-wrap: nowrap;
+  }
+
+  .dropDownImage {
+    width: 13rem;
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+.activemenu {
+  color: #eb510e;
+}
+
+.submenu {
+  font-size: 15px;
+  display: none;
+  transition: display 0.3s ease-in-out;
+}
+
+.showSubmenu {
+  display: block;
+  font-size: 15px;
+  padding-left: 10px;
+}
+
+.dropDownItems.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.dropDownText {
+  transition: 0.2s ease-in-out;
+  line-height: 2rem;
+
+  &:hover {
+    color: $primaryColor;
+  }
+}
+
+.dropDownSubmenu {
+  position: relative;
+
+  &:hover .submenu {
+    display: block;
+    padding-left: 10px;
+  }
+}
+
+.dropDownContent {
+  width: 305px;
+  padding: 20px 0px;
+  text-align: justify;
+}
+
+.dropDownImage {
+  img {
+    width: 200px;
+  }
+}
+
+.dropDownIcon {
+  margin: 8px !important;
+  font-size: 10px !important;
+  transition: transform 0.3s ease; // Smooth rotation
+}
+
+.rotateIcon {
+  transform: rotate(180deg); // Rotate the icon when submenu is active
+}

@@ -1,0 +1,31 @@
+{
+    "serviceName": "dev",
+    "cluster": "connect-job",
+    "loadBalancers": [
+        {
+            "targetGroupArn": "arn:aws:elasticloadbalancing:ap-northeast-1:125501079021:targetgroup/tg-connnect-job-web-1/b7f92e54da24fc25",
+            "containerName": "connect-job-web-nginx",
+            "containerPort": 80
+        }
+    ],
+    "desiredCount": 1,
+    "launchType": "FARGATE",
+    "platformVersion": "LATEST",
+    "taskDefinition": "arn:aws:ecs:ap-northeast-1:125501079021:task-definition/connect-job-web:1",
+    "deploymentConfiguration": {
+        "maximumPercent": 200,
+        "minimumHealthyPercent": 100
+    },
+    "networkConfiguration": {
+        "awsvpcConfiguration": {
+          "subnets": ["subnet-6d4c5c24", "subnet-c010529b"],
+          "securityGroups": ["sg-7a7f6802", "sg-817c6bf9"],
+          "assignPublicIp": "DISABLED"
+        }
+      },
+    "healthCheckGracePeriodSeconds": 0,
+    "schedulingStrategy": "REPLICA",
+    "deploymentController": {
+        "type": "CODE_DEPLOY"
+    }
+}

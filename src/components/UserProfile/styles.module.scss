@@ -1,0 +1,33 @@
+@import "~/variables.scss";
+
+.btnMenuUser {
+    a {
+        color: #eb510e !important;
+        font-size: 1.2 rem !important;
+    }
+
+    div {
+        a {
+            color: #212529 !important;
+
+            &:hover {
+                color: #fff !important;
+                background-color: #eb510e !important;
+            }
+        }
+    }
+
+    .userSVG {
+        font-size: 1.7rem;
+        color: #eb510e;
+    }
+
+    @media (max-width: "901px") {
+        margin-right: 3rem;
+        margin-left: -1rem;
+
+        .userSVG {
+            font-size: 1.2rem;
+        }
+    }
+}

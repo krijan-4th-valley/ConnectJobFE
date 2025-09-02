@@ -1,0 +1,83 @@
+@import "~/variables.scss";
+
+.connective {
+  margin-bottom: 120px;
+  @media (max-width: $break-md) {
+    margin-bottom: 80px;
+  }
+  > a {
+    text-decoration: none;
+  }
+  .item {
+    flex: 1;
+    height: 100%;
+    cursor: pointer;
+    padding: 38px 25px 16px 29px;
+    border-radius: 10px;
+    border: solid 1px #e8e8e8;
+    background-color: #ffffff;
+    .title {
+      font-size: 21.9px;
+      font-weight: bold;
+      line-height: 0.77;
+      color: #383838;
+      @media (max-width: $break-md) {
+        font-size: 18px;
+      }
+    }
+    .subTitle {
+      margin-top: 15px;
+      font-family: $fontBold;
+      font-size: 12.7px;
+      font-style: normal;
+      line-height: 1.33;
+      color: #383838;
+      @media (max-width: $break-md) {
+        font-size: 12px;
+      }
+    }
+    > div:last-child {
+      display: flex;
+      flex-direction: row;
+      margin-top: 50px;
+      align-items: flex-end;
+      @media (max-width: $break-md) {
+        margin-top: 40px;
+      }
+      > p {
+        font-family: $fontBold;
+        font-size: 11px;
+        line-height: 1.69;
+        color: #383838;
+        margin-bottom: 0px;
+      }
+      > img {
+        margin-left: 30px;
+        max-height: 75px;
+        width: auto;
+        @media (max-width: $break-md) {
+          max-height: 50px;
+        }
+        @media (max-width: $break-sm) {
+          max-height: 75px;
+        }
+      }
+    }
+  }
+  > div {
+    @media (max-width: $break-sm) {
+      margin-top: 20px;
+    }
+  }
+  > div:not(:first-child):not(:last-child) {
+    margin-left: 15px;
+    margin-right: 15px;
+    @media (max-width: $break-sm) {
+      margin-left: 0px;
+      margin-right: 0px;
+    }
+  }
+  @media (max-width: $break-sm) {
+    flex-direction: column !important;
+  }
+}

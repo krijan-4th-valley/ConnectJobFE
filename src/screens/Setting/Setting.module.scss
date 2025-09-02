@@ -1,0 +1,130 @@
+@import "~/variables.scss";
+
+.pageContent {
+  max-width: 648px;
+  margin: 0px auto;
+  // margin-bottom: 100px;
+  // box-shadow: 5px 5px 10px 0px #888888;
+  background-color: #fafafa;
+  border-radius: 10px;
+  padding: 10px 30px 60px 30px;
+
+  @media (max-width: $break-md) {
+    margin-bottom: 50px;
+  }
+}
+
+.title {
+  font-family: $fontBold;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  color: $primaryColor;
+  margin: 85px 0 40px 0;
+
+  @media (max-width: $break-md) {
+    font-size: 25px;
+    margin: 53px 0;
+  }
+
+  @media (min-width: 901px) {
+    margin: 120px 0 25px;
+    font-size: 35px;
+  }
+}
+
+.btnDelete {
+  background-color: $primaryColor;
+  border: solid 1px $primaryColor;
+  color: #ffffff;
+  text-transform: capitalize;
+  width: 100%;
+  min-height: 60px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  font-family: $fontBold;
+
+  @media (max-width: $break-md) {
+    font-size: 13px;
+    min-height: 45px;
+  }
+
+  &:hover {
+    color: #fff;
+    text-decoration: none;
+    background-color: #d84718;
+  }
+}
+
+.titleGroup {
+  font-size: 1.3rem;
+  text-align: left;
+  margin: 50px 0 15px 0;
+
+  @media (max-width: $break-md) {
+    font-size: 20px;
+    margin: 10px 0;
+  }
+}
+
+.titleDelete {
+  @extend .titleGroup;
+
+  @media (max-width: $break-md) {
+    margin: 20px 0;
+  }
+}
+
+.btnResetPassword {
+  width: 100%;
+  min-height: 60px;
+  border-radius: 7.8px;
+  border: solid 1px $primaryColor;
+  font-size: 1.2rem;
+  // font-weight: bold;
+  text-align: center;
+  background-color: $primaryColor;
+  color: #ffffff;
+
+  @media (max-width: $break-md) {
+    font-size: 13px;
+    min-height: 45px;
+  }
+
+  &:active:focus,
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgb(236 70 39 / 50%);
+  }
+
+  &:active,
+  &:focus,
+  &:hover {
+    background-color: #d84718;
+    color: #fff;
+  }
+}
+
+.labelPassword {
+  font-size: 16px;
+  font-weight: 500;
+  color: #383838;
+  margin-bottom: 21px;
+}
+
+.valuePassword {
+  font-size: 16px;
+  text-align: left;
+  color: #383838;
+  padding-bottom: 20px;
+  margin-bottom: 38px;
+  border-bottom: solid 1px #b8b8b8;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.btnEye {
+  cursor: pointer;
+}

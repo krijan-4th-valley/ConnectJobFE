@@ -1,0 +1,164 @@
+@import "~/variables.scss";
+
+.chatWidgetContainer {
+    position: fixed;
+    bottom: 20px;
+    right: 18px;
+    z-index: 1000;
+}
+.floatBtn {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.chatBtn {
+    display: flex;
+    gap: 12px;
+    padding: 8px 16px 8px 14px;
+    border-radius: 20px;
+    background: #fff;
+    color: #352b2b;
+    font-weight: 500;
+    width: 300px;
+    font-size: 0.98rem;
+    box-shadow:
+        rgba(0, 0, 0, 0.125) 0px 0.362176px 0.941657px -1px,
+        rgba(0, 0, 0, 0.18) 0px 3px 7.8px -2px;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    pointer-events: none;
+    transition:
+        opacity 0.2s,
+        transform 0.2s;
+}
+
+.chatBtnOpen {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    animation: chatBtn 0.95s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+.chatBtnClose {
+    width: 18px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    color: #aaa;
+    transition: color 0.15s;
+}
+
+.chatBtnClose:hover {
+    color: #eb510e;
+    background: #f2f2f2;
+}
+
+.fab {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #eb510e;
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        transform 0.2s;
+    outline: none;
+    font-size: 2rem;
+    animation: popIn 0.3s;
+}
+
+.fab:hover {
+    background: #d45d2a;
+    transform: scale(1.08);
+}
+
+.fab.open {
+    background: #d45d2a;
+}
+
+.iframeWrapper {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 400px;
+    height: 600px;
+    max-width: 85%;
+    max-height: calc(100% - 120px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(40px) scale(0.95);
+    transition:
+        opacity 0.3s,
+        transform 0.3s;
+    z-index: 1001;
+}
+.iframeWrapper.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+// Responsive styles
+@media (max-height: 675px) {
+    .iframeWrapper {
+        max-height: calc(100% - 80px);
+    }
+}
+@media (max-width: 475px) {
+    .fab {
+        width: 45px;
+        height: 45px;
+    }
+    .chatBtn {
+        width: 250px;
+    }
+    .floatBtn {
+        gap: 10px;
+    }
+}
+
+.iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes chatBtn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.85);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.04);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

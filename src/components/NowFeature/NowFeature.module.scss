@@ -1,0 +1,34 @@
+@import "~/variables.scss";
+@import "~/mixins.scss";
+
+.nowFeatureBg {
+  // @include sectionBackground(52px);
+  padding-top: 100px;
+  background-color: #fff;
+  width: 100%;
+  position: relative;
+
+  @media (max-width: $break-md) {
+    padding-top: 50px;
+  }
+
+  h2 {
+    @include h2(32px);
+  }
+
+  .one {
+    @include one(55px);
+  }
+
+  .carouselContainer {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-gap: 30px;
+    padding-right: 30px;
+
+    @media (max-width: $min) {
+      display: block;
+      padding-right: 0rem;
+    }
+  }
+}

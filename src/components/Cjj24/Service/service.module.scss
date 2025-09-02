@@ -1,0 +1,197 @@
+@import "~/variables.scss";
+
+.service {
+    .mobile_slide {
+        display: none;
+        position: relative;
+        @media (max-width: $min) {
+            display: block;
+        }
+    }
+    .slide_desktop {
+        display: none;
+        @media (max-width: $min) {
+            display: none;
+        }
+    }
+    .activeSlide {
+        display: block;
+        @media (max-width: $min) {
+            display: none;
+        }
+    }
+    .title {
+        padding-bottom: 4rem;
+        // display: block;
+        h4 {
+            font-size: 3rem;
+            padding-bottom: 1.5rem;
+            @media (max-width: $min) {
+                font-size: 1.4rem;
+            }
+        }
+        @media (max-width: $min) {
+            p {
+                font-size: 0.7rem;
+            }
+            padding-bottom: 2rem;
+        }
+    }
+    .date_mob {
+        border-bottom: 3px solid $primary-color;
+        padding-bottom: 1rem;
+        text-align: center;
+        color: $primary-color;
+        display: none;
+        font-size: 1rem;
+        @media (max-width: $min) {
+            display: block;
+        }
+    }
+    .slides {
+        position: relative;
+        @media (max-width: $min) {
+            display: none;
+        }
+
+        .date {
+            padding-left: 3.15rem;
+            border-bottom: 3px solid #f7f7f7;
+            transition: 0.4s;
+            cursor: pointer;
+
+            p {
+                margin-bottom: 1rem;
+                font-size: 1.2rem;
+            }
+        }
+    }
+
+    .active {
+        border-bottom: 3px solid $primary-color !important;
+        p {
+            color: $primary-color;
+        }
+    }
+    .slide_box {
+        padding: 2rem 3rem 3rem 3rem;
+        @media (max-width: $md2) {
+            padding: 1.5rem;
+        }
+        .slide_text {
+            padding: 1rem 0 0 1rem;
+            .text_1 {
+                // font-weight: 800;
+                font-size: 2.5rem;
+                padding-bottom: 1rem;
+
+                @media (max-width: $md2) {
+                    font-size: 2.2rem;
+                    padding-bottom: 2rem;
+                }
+                @media (max-width: $min) {
+                    font-size: 1.2rem;
+                    padding-bottom: 1rem;
+                }
+            }
+
+            .text_2 {
+                font-size: 1.8rem;
+                padding-bottom: 5rem;
+                @media (max-width: $break-lg) {
+                    font-size: 1.5rem;
+                    padding-bottom: 2rem;
+                }
+                @media (max-width: $md2) {
+                    font-size: 1.5rem;
+                    padding-bottom: 2rem;
+                }
+                @media (max-width: $min) {
+                    font-size: 0.8rem;
+                    padding-bottom: 1rem;
+                }
+            }
+        }
+        .text_box {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            @media (max-width: $min) {
+                margin-top: 1rem;
+            }
+        }
+        img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+    .bottom_service {
+        .image {
+            img {
+                width: 100%;
+                height: 100%;
+            }
+            @media (max-width: $min) {
+                margin-bottom: 1rem;
+            }
+        }
+    }
+    .texxt {
+        font-size: 1.2rem;
+        padding-left: 1rem;
+        padding-bottom: 1rem;
+        @media (max-width: $min) {
+            font-size: 1rem;
+        }
+        span {
+            font-size: 1.4rem;
+            color: #f6c23f;
+        }
+    }
+
+    .reactMultiplecarousel__arrow {
+        padding: 0px;
+        position: absolute;
+        outline: 0 !important;
+        transition: all 0.5s;
+        border-radius: 35px;
+        z-index: 1000;
+        border: 0;
+        background: transparent !important;
+        min-width: 40px;
+        min-height: 40px;
+        opacity: 1;
+        top: -23px;
+        cursor: pointer;
+        line-height: 40px;
+        @media (max-width: $break-sm) {
+            // top: 10%;
+            top: -7px;
+        }
+    }
+    .reactMultiplecarousel__arrow::before {
+        font-size: 20px;
+        background-color: white;
+        display: block;
+        font-family: $fontBold;
+        text-align: center;
+        position: relative;
+        font-weight: 600;
+        color: $primaryColor;
+    }
+    .reactMultipleCarousel__arrowLeft {
+        left: 0 !important;
+        background: #ffffff !important;
+        height: 6rem;
+    }
+    .reactMultipleCarousel__arrowLeft::before {
+        content: "\e824";
+    }
+    .reactMultipleCarousel__arrowRight {
+        right: 0 !important;
+        background: #ffffff !important;
+        height: 6rem;
+    }
+    .reactMultipleCarousel__arrowRight::before {
+        content: "\e825";
+    }
+}

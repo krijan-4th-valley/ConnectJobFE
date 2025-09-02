@@ -1,0 +1,17 @@
+@import "~/variables.scss";
+
+.container {
+  background-image: url("/top-foremployers-background.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  object-fit: cover;
+  @media (max-width: $break-sm) {
+    background-image: unset;
+  }
+  @media (max-width: $break-lg) {
+    background-size: 90%;
+    background-position: 400px 0px;
+  }
+}

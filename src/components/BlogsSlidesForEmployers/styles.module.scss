@@ -1,0 +1,94 @@
+@import "~/variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+.slidesWrapper {
+  font-family: $fontBold;
+  margin-top: 50px;
+
+  .slidesCardWrapper {
+    font-family: $fontBold;
+    background: #ffffff;
+    padding: 10px;
+    cursor: pointer;
+
+    @media (max-width: $break-sm) {
+      padding: 5px 10px;
+    }
+    @media (max-width: $break-xs) {
+      font-size: 80%;
+    }
+
+    .slidesImg {
+      width: 15vw;
+      display: inline-block;
+      @media (max-width: $break-md) {
+        width: 30vw;
+      }
+      @media (max-width: $break-sm) {
+        width: 25vw;
+      }
+      @media (max-width: $break-xs) {
+        width: 40vw;
+      }
+    }
+    .slidesReadMoreWrapper {
+      @media (max-width: $break-sm) {
+        text-align: center !important;
+      }
+
+      .slidesReadMore {
+        outline: none;
+        height: 4.5vh;
+        text-align: center;
+        width: 10vw;
+        border-radius: 40px;
+        background: #fff;
+        border: 2px solid $primaryColor;
+        color: $primaryColor;
+        letter-spacing: 1px;
+        text-shadow: 0;
+        font-size: 1.1vh;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.25s ease;
+
+        @media (max-width: $break-md) {
+          height: 5vh;
+          width: 15vw;
+        }
+        @media (max-width: $break-sm) {
+          text-align: center !important;
+          height: 5vh;
+          width: 17vw;
+          font-size: 1.5vh;
+        }
+        @media (max-width: $break-xs) {
+          height: 5vh;
+          width: 40vw;
+          font-size: 1.5vh;
+        }
+
+        &:hover {
+          color: white;
+          background: $primaryColor;
+        }
+        &:active {
+          letter-spacing: 2px;
+        }
+      }
+    }
+  }
+}
+.arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border: 0.1em solid white;
+  border-radius: 50%;
+  margin-left: 0.3em;
+  text-decoration: none;
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.25);
+  &:active {
+    border-bottom: none;
+  }
+}
