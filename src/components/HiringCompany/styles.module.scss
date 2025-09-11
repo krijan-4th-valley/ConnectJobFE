@@ -1,5 +1,5 @@
-// @import "~/variables.scss";
-// @import "~/mixins.scss";
+// @import "../../styles/variables.scss";
+//
 
 // .hiringCompany {
 //     width: 100%;
@@ -10,11 +10,11 @@
 //     background: #ffffff;
 //     z-index: 10;
 //     h2 {
-//         @include h2(32px);
+//         /* @include h2(32px) */;
 //     }
 
 //     .one {
-//         @include one(35px);
+//         /* @include one(35px) */;
 //     }
 //     @media (max-width: 600px) {
 //         padding-top: 2rem;

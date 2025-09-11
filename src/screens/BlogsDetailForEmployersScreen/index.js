@@ -83,7 +83,7 @@ const BlogsDetailForEmployers = () => {
                     dangerouslySetInnerHTML={{ __html: post.post_title }}
                     className={classNames(
                       "text-center",
-                      "font-weight-bold",
+                      "fontBold",
                       styles.blogTitle
                     )}
                   ></p>
@@ -121,7 +121,7 @@ const BlogsDetailForEmployers = () => {
                 <p
                   className={classNames(
                     "text-center",
-                    "font-weight-bold",
+                    "fontBold",
                     styles.slidesTitle
                   )}
                 >

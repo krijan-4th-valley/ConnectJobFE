@@ -1,19 +1,18 @@
-@import "~/variables.scss";
-@import "~/mixins.scss";
+@import "../../styles/variables.scss";
 
 .ourFacts {
   background-color: $white;
   color: #383838;
-  @include sectionBackground(100px); // @media (max-width: $break-md) {
+  /* @include sectionBackground(100px) */ // @media (max-width: $break-md) {
   //   padding: 70px 50px;
   // }
 
   h2 {
-    @include h2(32px);
+    /* @include h2(32px) */
   }
 
   .one {
-    @include one(55px);
+    /* @include one(55px) */
   }
 
   .box {

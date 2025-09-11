@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import Head from "next/head";
 import { useRouter } from "next/navigation";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
 import Breadcrumbs from "~/components/Breadcrumbs";
 import DateMemo from "~/components/DateMemo";
@@ -12,7 +12,7 @@ import JobInformation from "~/components/Job/JobTabNavigation/JobInformation";
 import ModalRedirect from "~/components/Onboarding/Modal/Redirect";
 import ScrollToSpecificId from "~/components/ScrollToSpecificId";
 import { fields, JobException } from "~/constant/jobDetailScreenFields";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import useJobOrder from "~/hook/useJobOrder";
 import useListJobSubmission from "~/hook/useListJobSubmission";
 import {
@@ -34,7 +34,7 @@ function isPromotion(status) {
 }
 
 const JobDetailScreen = () => {
-  const { signedIn, isProcessing, attributes } = useContext(UserContext);
+  const { signedIn, isProcessing, attributes } = useUserStore();
   const router = useRouter();
   const {
     asPath,
@@ -85,7 +85,7 @@ const JobDetailScreen = () => {
   const [showModal, setShowModal] = useState(false);
   const [showOnboardingRedirectModal, setShowOnboardingRedirectModal] =
     useState(false);
-  const { getOnboardingStatus } = useContext(UserContext);
+  const { getOnboardingStatus } = useUserStore();
   const [status1, setStatus1] = useState(null);
 
   const checkStatus = async () => {

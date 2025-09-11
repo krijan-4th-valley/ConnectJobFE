@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .navProp {
   position: fixed;
@@ -33,7 +33,7 @@
 .loaderLine {
   height: 2px;
   position: absolute;
-  background-color: $primaryColor;
+  background-color: $primary-color;
   transition: 0.1s ease-in-out;
 }
 
@@ -79,7 +79,7 @@
   display: inline-block;
   height: 1.2em;
   width: 100%;
-  border-bottom: 2px solid $primaryColor;
+  border-bottom: 2px solid $primary-color;
   margin-top: 10px;
   opacity: 0;
   -webkit-transition:
@@ -122,12 +122,12 @@
 .btnMain {
   padding: 6px 16px;
   border-radius: 50px;
-  background-color: $primaryColor;
+  background-color: $primary-color;
   color: #ffffff;
   white-space: nowrap;
   font-family: $fontBold;
   cursor: pointer;
-  border: 2px solid $primaryColor;
+  border: 2px solid $primary-color;
   -webkit-transition: all 0.3s;
   -moz-transition: all 0.3s;
   -o-transition: all 0.3s;
@@ -135,7 +135,7 @@
   margin-left: 2rem;
 
   &:hover {
-    color: $primaryColor;
+    color: $primary-color;
     background-color: #ffffff;
   }
 
@@ -163,11 +163,11 @@
   padding: 6px 16px;
   border-radius: 50px;
   background-color: #ffffff;
-  color: $primaryColor;
+  color: $primary-color;
   white-space: nowrap;
   font-family: $fontBold;
   cursor: pointer;
-  border: 2px solid $primaryColor;
+  border: 2px solid $primary-color;
   -webkit-transition: all 0.3s;
   -moz-transition: all 0.3s;
   -o-transition: all 0.3s;
@@ -176,7 +176,7 @@
 
   &:hover {
     color: #ffffff;
-    background-color: $primaryColor;
+    background-color: $primary-color;
   }
 
   @media (max-width: $break-md) {
@@ -215,11 +215,11 @@
     font-size: 1.1rem;
   }
 
-  &>a {
+  & > a {
     display: flex;
   }
 
-  &>a::after {
+  & > a::after {
     display: none;
   }
 
@@ -267,7 +267,7 @@
   z-index: 1000;
   pointer-events: none;
 
-  @media (min-width: $min) {
+  @media (min-width: $break-lg) {
     display: none;
   }
 
@@ -307,7 +307,7 @@
     div {
       width: 1.5rem;
       height: 3px;
-      background-color: $primaryColor;
+      background-color: $primary-color;
       border-radius: 3px;
       position: relative;
       cursor: pointer;
@@ -319,7 +319,7 @@
         position: absolute;
         width: 100%;
         height: 100%;
-        background-color: $primaryColor;
+        background-color: $primary-color;
         border-radius: inherit;
         cursor: pointer;
         transition: 0.3s;
@@ -341,12 +341,12 @@
 
       &::after {
         transform: rotate(45deg);
-        background-color: $primaryColor;
+        background-color: $primary-color;
       }
 
       &::before {
         transform: rotate(-45deg);
-        background-color: $primaryColor;
+        background-color: $primary-color;
       }
     }
   }
@@ -385,7 +385,7 @@
 .line {
   width: 2px;
   height: 10rem;
-  background: $primaryColor;
+  background: $primary-color;
   padding: 0 !important;
   margin-top: 2.5rem;
   border-radius: 3px;
@@ -419,7 +419,7 @@
 }
 
 // Add these styles to make the submenu appear on hover
-// 
+//
 .dropDownParent {
   position: relative;
 
@@ -512,7 +512,7 @@
   line-height: 2rem;
 
   &:hover {
-    color: $primaryColor;
+    color: $primary-color;
   }
 }
 

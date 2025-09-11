@@ -5,9 +5,8 @@ import * as yup from "yup";
 import * as R from "ramda";
 import { toast } from "react-toastify";
 import styles from "./Onboarding.module.scss";
-import OnboardingContext from "~/context/Onboarding";
+import { useOnboardingStore } from "~/store";
 import FieldInput from "~/components/Fields/FieldInput";
-import FieldInputContext from "~/context/FieldInput";
 import * as constant from "~/constant";
 import { cleanArrayField, sectionName } from "~/utils/util";
 
@@ -18,7 +17,7 @@ function Step2() {
     memberInfo,
     step,
     listSelectOptionsMasterDb,
-  } = useContext(OnboardingContext);
+  } = useOnboardingStore();
 
   const _initialValues = useMemo(() => {
     return {
@@ -294,16 +293,22 @@ function Step2() {
     [JSON.stringify(listSelectOptionsMasterDb)]
   );
 
+  const { setFormik } = useFieldInputStore();
+
+  useEffect(() => {
+    setFormik(formik);
+  }, [formik, setFormik]);
+
   return (
-    <FieldInputContext.Provider value={formik}>
+    <>
       <form onSubmit={handleNext} className={styles.formContent}>
         <div className={styles.notice}>
-          If you are in school,{" "}
-          <span className="font-weight-bold">Present</span> education
+          If you are in school, <span className="fontBold">Present</span>{" "}
+          education
         </div>
         <div className={styles.notice}>
-          If you have graduated,{" "}
-          <span className="font-weight-bold">Latest</span> education
+          If you have graduated, <span className="fontBold">Latest</span>{" "}
+          education
         </div>
         <br />
         <br />
@@ -331,7 +336,7 @@ function Step2() {
           </button>
         </div>
       </form>
-    </FieldInputContext.Provider>
+    </>
   );
 }
 

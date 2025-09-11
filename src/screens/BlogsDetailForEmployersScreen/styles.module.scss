@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
 
 .blogWrapper {
@@ -37,7 +37,7 @@
 
     // Styling of dangerouslySetInnerHTML
     h2 {
-      color: $primaryColor;
+      color: $primary-color;
       margin-top: 50px;
     }
 
@@ -87,8 +87,8 @@
   text-align: center;
   width: 25vw;
   background: #fff;
-  border: 3px solid $primaryColor;
-  color: $primaryColor;
+  border: 3px solid $primary-color;
+  color: $primary-color;
   letter-spacing: 1px;
   text-shadow: 0;
   font-size: 2vh;
@@ -111,7 +111,7 @@
 
   &:hover {
     color: white;
-    background: $primaryColor;
+    background: $primary-color;
   }
   &:active {
     letter-spacing: 2px;

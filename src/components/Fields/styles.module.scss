@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .boxCheckbox {
   display: flex;
@@ -48,7 +48,7 @@
   }
   /* When the checkbox is checked, add a blue background */
   .container input:checked ~ .checkmark {
-    background-color: $primaryColor;
+    background-color: $primary-color;
   }
   /* Create the checkmark/indicator (hidden when not checked) */
   .checkmark:after {
@@ -77,8 +77,8 @@
 .btnGenderActive {
   font-size: 16px;
   text-align: center;
-  color: $primaryColor;
-  border: solid 1px $primaryColor;
+  color: $primary-color;
+  border: solid 1px $primary-color;
 
   &:active:focus,
   &:focus {
@@ -88,8 +88,8 @@
   &:active,
   &:focus,
   &:hover {
-    border-color: $primaryColor;
-    color: $primaryColor;
+    border-color: $primary-color;
+    color: $primary-color;
   }
 }
 
@@ -108,8 +108,8 @@
   &:active,
   &:focus,
   &:hover {
-    border-color: $primaryColor;
-    color: $primaryColor;
+    border-color: $primary-color;
+    color: $primary-color;
   }
 }
 
@@ -143,8 +143,12 @@
 
   background-image: linear-gradient(45deg, transparent 50%, #000000 50%),
     linear-gradient(-45deg, transparent 50%, #000000 50%);
-  background-position: calc(100% - 20px) calc(1em), calc(100% - 15px) calc(1em);
-  background-size: 5px 5px, 5px 5px;
+  background-position:
+    calc(100% - 20px) calc(1em),
+    calc(100% - 15px) calc(1em);
+  background-size:
+    5px 5px,
+    5px 5px;
   background-repeat: no-repeat;
 }
 

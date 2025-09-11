@@ -1,11 +1,10 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .footer {
   background-color: #383838;
   color: #a0a0a0;
   position: relative;
   bottom: 0;
-
 
   h4 {
     font-family: $fontBold;
@@ -40,19 +39,19 @@
     display: flex;
     gap: 80px;
 
-    @media (min-width: 1353px) AND (max-width:1440px) {
+    @media (min-width: 1353px) AND (max-width: 1440px) {
       gap: 68px;
     }
 
-    @media (min-width: 1500px) AND (max-width:1600px) {
+    @media (min-width: 1500px) AND (max-width: 1600px) {
       gap: 104px;
     }
 
-    @media (min-width: 1600px) AND (max-width:1665px) {
+    @media (min-width: 1600px) AND (max-width: 1665px) {
       gap: 115px;
     }
 
-    @media (min-width: 1665px) AND (max-width:1700px) {
+    @media (min-width: 1665px) AND (max-width: 1700px) {
       gap: 125px;
     }
 
@@ -80,7 +79,6 @@
       .media {
         font-size: 14px;
       }
-
     }
 
     @media (min-width: $break-sm) AND (max-width: $break-md) {
@@ -96,7 +94,6 @@
       .media {
         font-size: 14px;
       }
-
     }
 
     @media (max-width: $break-xs) {
@@ -131,7 +128,6 @@
       .media {
         font-size: 14px;
       }
-
     }
 
     .juniorList {
@@ -143,7 +139,7 @@
         a {
           &:hover {
             text-decoration: none;
-            color: rgba(235, 81, 14, 1)
+            color: rgba(235, 81, 14, 1);
           }
         }
       }
@@ -183,7 +179,7 @@
     padding-top: 2rem;
     gap: 20px;
 
-    @media (min-width:$break-md) {
+    @media (min-width: $break-md) {
       position: relative;
 
       div:nth-child(2) {
@@ -208,7 +204,7 @@
       }
     }
 
-    @media (max-width:$break-sm) {
+    @media (max-width: $break-sm) {
       flex-direction: column;
 
       div:first-child {
@@ -239,7 +235,7 @@
       }
     }
 
-    @media (min-width:$break-sm) AND (max-width:$break-md) {
+    @media (min-width: $break-sm) AND (max-width: $break-md) {
       flex-direction: column;
 
       div:first-child {
@@ -258,7 +254,6 @@
       }
 
       div:nth-child(3) {
-
         a {
           p {
             font-size: 12px;

@@ -1,9 +1,8 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
 
 .header {
     .header_top {
-
         // border-bottom: 1px solid black;
         // box-shadow: 0 4px 30px rgb(0 0 0 / 10%);
         .header_logo {
@@ -204,12 +203,12 @@
     .btnLogin {
         padding: 6px 16px;
         border-radius: 50px;
-        background-color: $primaryColor;
+        background-color: $primary-color;
         color: #ffffff;
         white-space: nowrap;
         font-family: $fontBold;
         cursor: pointer;
-        border: 2px solid $primaryColor;
+        border: 2px solid $primary-color;
         -webkit-transition: all 0.3s;
         -moz-transition: all 0.3s;
         -o-transition: all 0.3s;
@@ -223,6 +222,6 @@
     padding-bottom: 1rem;
 
     span {
-        color: $primaryColor;
+        color: $primary-color;
     }
 }

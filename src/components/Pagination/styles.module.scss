@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import "~bootstrap/scss/functions";
 @import "~bootstrap/scss/variables";
 @import "~bootstrap/scss/mixins/_breakpoints";
@@ -29,7 +29,7 @@
 
       &:hover {
         // background-color: transparent;
-        // color: $primaryColor;
+        // color: $primary-color;
       }
 
       &:active,
@@ -43,7 +43,7 @@
       }
     }
     .page-item.active .page-link {
-      color: $primaryColor;
+      color: $primary-color;
       background-color: transparent;
       font-size: 28px;
 

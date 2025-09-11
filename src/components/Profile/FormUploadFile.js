@@ -7,7 +7,7 @@ import Files from "react-butterfiles";
 import { FaTrashAlt } from "react-icons/fa";
 import { toast } from "react-toastify";
 import FormDownloadFile from "~/components/Profile/FormDownloadFile";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import { getListEntityFiles } from "~/services/getdata";
 import {
   deletePreFile,
@@ -19,7 +19,7 @@ import styles from "./styles.module.scss";
 
 const FormUploadFile = (props) => {
   const { item } = props;
-  const { guid, attributes } = useContext(UserContext);
+  const { guid, attributes } = useUserStore();
   const [fileName, setFileName] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const [pdfLink, setPdfLink] = useState();

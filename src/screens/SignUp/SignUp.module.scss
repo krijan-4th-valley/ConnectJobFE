@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .bannerLogo {
   cursor: pointer;
@@ -13,7 +13,7 @@
   font-family: $fontBold;
   font-size: 40px;
   text-align: center;
-  color: $primaryColor;
+  color: $primary-color;
   font-weight: bold;
   margin-bottom: 50px;
   @media (max-width: $break-md) {
@@ -72,8 +72,8 @@
 }
 
 .btnSignUp {
-  background-color: $primaryColor;
-  border-color: $primaryColor;
+  background-color: $primary-color;
+  border-color: $primary-color;
   font-family: $fontBold;
   color: #ffffff;
   text-transform: uppercase;
@@ -90,8 +90,8 @@
   &:focus,
   &:hover {
     color: #ffffff;
-    background-color: $primaryColor;
-    border-color: $primaryColor;
+    background-color: $primary-color;
+    border-color: $primary-color;
   }
 }
 
@@ -107,7 +107,7 @@
   line-height: 1.6;
   color: #383838;
   &:hover {
-    color: $primaryColor;
+    color: $primary-color;
   }
 }
 
@@ -124,7 +124,7 @@
 
 .noteLink {
   cursor: pointer;
-  color: $primaryColor;
+  color: $primary-color;
   &:hover {
     text-decoration: underline;
   }
@@ -137,7 +137,7 @@
   }
 
   input:checked ~ span {
-    background-color: $primaryColor !important;
+    background-color: $primary-color !important;
     border: unset !important;
   }
 }

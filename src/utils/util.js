@@ -56,9 +56,15 @@ export const removeBigBrackets = (str) => {
 };
 // function to enter new line
 export const newLineBreakData = (data) => {
-  return data
-    ?.split("\n")
-    ?.map((line, index) => <div key={index}>{line.replace(/,/g, ", ")}</div>);
+  if (!data) return null;
+
+  const lines = data.split("\n");
+  return lines.map((line, index) => (
+    <span key={index}>
+      {line.replace(/,/g, ", ")}
+      {index < lines.length - 1 && <br />}
+    </span>
+  ));
 };
 
 export const sectionName = (it) => {

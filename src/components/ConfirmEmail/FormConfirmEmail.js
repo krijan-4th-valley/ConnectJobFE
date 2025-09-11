@@ -6,18 +6,18 @@ import Spinner from "react-bootstrap/Spinner";
 import * as R from "ramda";
 import { toast } from "react-toastify";
 import cookies from "js-cookie";
-import queryString from "query-string";
-import { useRouter } from "next/navigation";
+
+import { useRouter, useSearchParams } from "next/navigation";
 import styles from "./ConfirmEmail.module.scss";
 import listField from "./listField";
 import FieldInput from "~/components/Fields/FieldInput";
-import FieldInputContext from "~/context/FieldInput";
+import { useFieldInputStore } from "~/store";
 
 function FormConfirmEmail(props) {
   const { actionOnSubmit, title, loading } = props;
   const router = useRouter();
-  const queryParse = queryString.parse(encodeURI(router.asPath.split(/\?/)[1]));
-  const { code } = queryParse;
+  const searchParams = useSearchParams();
+  const code = searchParams.get("code");
 
   const _initialValues = {
     current_email: cookies.get("email") ?? "",
@@ -42,7 +42,8 @@ function FormConfirmEmail(props) {
     onSubmit: onSubmit,
   });
 
-  const { handleSubmit, resetForm, validateForm, isValid, dirty } = formik;
+  const { handleSubmit, resetForm, validateForm, isValid, dirty, errors } =
+    formik;
 
   const handleConfirm = (e) => {
     e.preventDefault();
@@ -75,8 +76,14 @@ function FormConfirmEmail(props) {
     };
   }, []);
 
+  const { setFormik } = useFieldInputStore();
+
+  useEffect(() => {
+    setFormik(formik);
+  }, [formik, setFormik]);
+
   return (
-    <FieldInputContext.Provider value={formik}>
+    <>
       <div className={styles.titlePage}>{title}</div>
       <form onSubmit={handleConfirm} className={styles.formContent}>
         {listField.map((it, index) => (
@@ -97,7 +104,7 @@ function FormConfirmEmail(props) {
           )}
         </div>
       </form>
-    </FieldInputContext.Provider>
+    </>
   );
 }
 

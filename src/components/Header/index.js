@@ -1,22 +1,23 @@
-import { Auth } from "aws-amplify";
+import { signOut } from "aws-amplify/auth";
 import classnames from "classnames";
 import Link from "next/link";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import queryString from "query-string";
 import * as R from "ramda";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import { useTranslation } from "react-i18next";
 import ModalAlterConfirmEmail from "~/components/ModalAlterConfirmEmail";
 import ModalForgotPassword from "~/components/ModalForgotPassword";
 import ModalSignIn from "~/components/ModalSignIn";
 import ModalSignUp from "~/components/ModalSignUp";
-import HomeContext from "~/context/Header";
-import UserContext from "~/context/UserContext";
+import { useHeaderStore, useUserStore } from "~/store";
 import Dropdown from "../DropDown";
 import LanguageTranslation from "../LanguageTranslation";
 import UserProfile from "../UserProfile";
 import styles from "./styles.module.scss";
+// Ensure Amplify is configured
+import "../../lib/amplify-client";
 
 export const midCareer = [
   { title: "mid_career", link: "/job-event/mid-career" },
@@ -66,7 +67,17 @@ export const needHelp = [
 ];
 
 const Header = (props) => {
-  const { signedIn, checkUser, clearCandidateData } = useContext(UserContext);
+  const { signedIn, checkUser, clearCandidateData } = useUserStore();
+  const {
+    visibleModalSignIn,
+    setVisibleModalSignIn,
+    visibleModalSignUp,
+    setVisibleModalSignUp,
+    visibleModalFPW,
+    setVisibleModalFPW,
+    visibleModalResend,
+    setVisibleModalResend,
+  } = useHeaderStore();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -75,10 +86,6 @@ const Header = (props) => {
   const { t } = useTranslation();
 
   const { headerType } = props;
-  const [visibleModalSignIn, setVisibleModalSignIn] = useState(false);
-  const [visibleModalSignUp, setVisibleModalSignUp] = useState(false);
-  const [visibleModalFPW, setVisibleModalFPW] = useState(false);
-  const [visibleModalResend, setVisibleModalResend] = useState(false);
   const [click, setClick] = useState(true);
   const [scrollEffect, setScrollEffect] = useState(false);
   // const [scrollPercentage, setScrollPercent] = useState(0);
@@ -216,164 +223,151 @@ const Header = (props) => {
     setVisibleModalSignUp(true);
   };
 
-  const homeContextValue = {
-    visibleModalSignIn,
-    setVisibleModalSignIn,
-    visibleModalFPW,
-    setVisibleModalFPW,
-    visibleModalSignUp,
-    setVisibleModalSignUp,
-    visibleModalResend,
-    setVisibleModalResend,
-  };
-
   const handleLogout = async () => {
     clearCandidateData();
-    await Auth.signOut();
+    await signOut();
     await checkUser();
   };
   const scrollPercentage = useScrollPercentage();
   return (
-    <HomeContext.Provider value={homeContextValue}>
-      <div className={classnames(styles.navProp, "parentNav")}>
-        <Navbar
-          bg="bg-white"
-          expand="sm"
-          as={"div"}
-          className={classnames(
-            styles.topNav,
-            "container-padding d-flex justify-content-between",
-            headerType === "overlay" ? styles.overlay : {}
-          )}
-        >
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <div
-              className={classnames(
-                styles.hamburger_menu_container,
-                scrollEffect ? styles.hamBurgerOn : ""
-              )}
-            >
-              <div
-                className={
-                  click
-                    ? classnames(styles.hamburger_menu, styles.cross)
-                    : classnames(styles.hamburger_menu)
-                }
-                onClick={() => setClick(!click)}
-              >
-                <div></div>
-              </div>
-            </div>
-            <Link href="/" className="mr-0">
-              <Navbar.Brand as="div" className="mr-0">
-                {HeaderLogo()}
-              </Navbar.Brand>
-            </Link>
-          </div>
-          {signedIn && (
-            <div style={{ display: "flex" }}>
-              <LanguageTranslation signedIn={true} />
-              <UserProfile handleLogout={() => handleLogout()} />
-            </div>
-          )}
-          {!signedIn && (
-            <div className="d-flex flex-row justify-content-end align-items-center align-self-center">
-              <div>
-                {" "}
-                <a
-                  style={{ textDecoration: "none" }}
-                  href={process.env.NEXT_PUBLIC_VISA_ASSISTANT}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span
-                    className={classnames(
-                      styles.btnForEmployersMobile,
-                      styles.effectUnderline
-                    )}
-                  >
-                    AI VISA Assistant
-                  </span>
-                </a>
-              </div>
-              <div>
-                {" "}
-                <a
-                  style={{ textDecoration: "none" }}
-                  href={process.env.NEXT_PUBLIC_EMPLOYERS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span
-                    className={classnames(
-                      styles.btnForEmployersMobile,
-                      styles.effectUnderline
-                    )}
-                  >
-                    {t("for_employers")}
-                  </span>
-                </a>
-              </div>
-              <LanguageTranslation signedIn={true} />
-              <div onClick={handleSignIn}>
-                <span className={classnames(styles.btnSecondary)}>
-                  {t("signin")}
-                </span>
-              </div>
-              <div>
-                <span
-                  className={classnames(styles.btnMain)}
-                  onClick={handleSignUp}
-                >
-                  {t("signup")} <span styles={styles.free}>({t("free")})</span>
-                </span>
-              </div>
-            </div>
-          )}
-        </Navbar>
-
-        <div
-          className={classnames(
-            styles.secondNav,
-            click ? styles.showOn : styles.showOff
-          )}
-        >
-          <span
-            onClick={() => {
-              router.push(`/?scrollTo=latest_jobs`);
-            }}
-            className={classnames(styles.btnSignUp, styles.effectUnderline)}
-          >
-            {" "}
-            Latest Jobs
-          </span>
-          <span
-            onClick={() => {
-              router.push(`/?scrollTo=featured_events`);
-            }}
-            className={classnames(styles.btnSignUp, styles.effectUnderline)}
-          >
-            {" "}
-            Featured Events
-          </span>
-          <Dropdown title="service" list={service} image="jobHunt.gif" />
-          <Dropdown
-            title="need_help"
-            list={needHelp}
-            image="FAQs.gif"
-            customStyle={{
-              width: "11rem",
-              paddingTop: "0.8rem",
-              paddingBottom: "0.8rem",
-            }}
-          />
-        </div>
-        <div className={classnames(styles.backLine)}>
+    <div className={classnames(styles.navProp, "parentNav")}>
+      <Navbar
+        bg="bg-white"
+        expand="sm"
+        as={"div"}
+        className={classnames(
+          styles.topNav,
+          "container-padding d-flex justify-content-between",
+          headerType === "overlay" ? styles.overlay : {}
+        )}
+      >
+        <div style={{ display: "flex", alignItems: "center" }}>
           <div
-            className={classnames(styles.loaderLine)}
-            style={{ width: `${scrollPercentage}%` }}
-          ></div>
+            className={classnames(
+              styles.hamburger_menu_container,
+              scrollEffect ? styles.hamBurgerOn : ""
+            )}
+          >
+            <div
+              className={
+                click
+                  ? classnames(styles.hamburger_menu, styles.cross)
+                  : classnames(styles.hamburger_menu)
+              }
+              onClick={() => setClick(!click)}
+            >
+              <div></div>
+            </div>
+          </div>
+          <Link href="/" className="mr-0">
+            <Navbar.Brand as="div" className="mr-0">
+              {HeaderLogo()}
+            </Navbar.Brand>
+          </Link>
         </div>
+        {signedIn && (
+          <div style={{ display: "flex" }}>
+            <LanguageTranslation signedIn={true} />
+            <UserProfile handleLogout={() => handleLogout()} />
+          </div>
+        )}
+        {!signedIn && (
+          <div className="d-flex flex-row justify-content-end align-items-center align-self-center">
+            <div>
+              {" "}
+              <a
+                style={{ textDecoration: "none" }}
+                href={process.env.NEXT_PUBLIC_VISA_ASSISTANT}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span
+                  className={classnames(
+                    styles.btnForEmployersMobile,
+                    styles.effectUnderline
+                  )}
+                >
+                  AI VISA Assistant
+                </span>
+              </a>
+            </div>
+            <div>
+              {" "}
+              <a
+                style={{ textDecoration: "none" }}
+                href={process.env.NEXT_PUBLIC_EMPLOYERS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span
+                  className={classnames(
+                    styles.btnForEmployersMobile,
+                    styles.effectUnderline
+                  )}
+                >
+                  {t("for_employers")}
+                </span>
+              </a>
+            </div>
+            <LanguageTranslation signedIn={true} />
+            <div onClick={handleSignIn}>
+              <span className={classnames(styles.btnSecondary)}>
+                {t("signin")}
+              </span>
+            </div>
+            <div>
+              <span
+                className={classnames(styles.btnMain)}
+                onClick={handleSignUp}
+              >
+                {t("signup")} <span styles={styles.free}>({t("free")})</span>
+              </span>
+            </div>
+          </div>
+        )}
+      </Navbar>
+
+      <div
+        className={classnames(
+          styles.secondNav,
+          click ? styles.showOn : styles.showOff
+        )}
+      >
+        <span
+          onClick={() => {
+            router.push(`/?scrollTo=latest_jobs`);
+          }}
+          className={classnames(styles.btnSignUp, styles.effectUnderline)}
+        >
+          {" "}
+          Latest Jobs
+        </span>
+        <span
+          onClick={() => {
+            router.push(`/?scrollTo=featured_events`);
+          }}
+          className={classnames(styles.btnSignUp, styles.effectUnderline)}
+        >
+          {" "}
+          Featured Events
+        </span>
+        <Dropdown title="service" list={service} image="jobHunt.gif" />
+        <Dropdown
+          title="need_help"
+          list={needHelp}
+          image="FAQs.gif"
+          customStyle={{
+            width: "11rem",
+            paddingTop: "0.8rem",
+            paddingBottom: "0.8rem",
+          }}
+        />
+      </div>
+      <div className={classnames(styles.backLine)}>
+        <div
+          className={classnames(styles.loaderLine)}
+          style={{ width: `${scrollPercentage}%` }}
+        ></div>
       </div>
 
       {!signedIn && (
@@ -384,7 +378,7 @@ const Header = (props) => {
           <ModalAlterConfirmEmail />
         </>
       )}
-    </HomeContext.Provider>
+    </div>
   );
 };
 

@@ -17,7 +17,7 @@ import LoadingPage from "~/components/LoadingPage";
 import SpinnerApply from "~/components/LoadingPage/SpinnerApply";
 import ModalRedirect from "~/components/Onboarding/Modal/Redirect";
 import ScrollToSpecificId from "~/components/ScrollToSpecificId";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import useJobOrder from "~/hook/useJobOrder";
 import useListJobOrder from "~/hook/useListJobOrder";
 import { removeBigBrackets } from "~/utils/util";
@@ -32,8 +32,7 @@ function isPromotion(status) {
 const JobException = ["/fair-event/3989"];
 
 const FairEventScreen = () => {
-  const { signedIn, isProcessing, getOnboardingStatus } =
-    useContext(UserContext);
+  const { signedIn, isProcessing, getOnboardingStatus } = useUserStore();
   const router = useRouter();
   const asPath = router.asPath;
   const { status } = router.query;

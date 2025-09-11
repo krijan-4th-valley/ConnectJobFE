@@ -1,11 +1,10 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .topHeaderContainer {
   position: relative;
   width: 100%;
   scroll-behavior: smooth;
   padding: 150px 0px 20px 0px; // Add padding to ensure content doesn't touch edges
-
 }
 
 .topHeader {
@@ -112,7 +111,6 @@
 
   @media screen and (max-width: $break-xs) {
     width: 100%;
-
   }
 }
 
@@ -179,7 +177,6 @@
   @media screen and (max-width: $break-xs) {
     width: 100%;
     left: 0;
-
   }
 
   ul {

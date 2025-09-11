@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../styles/variables.scss";
 
 .internship {
     .image {
@@ -10,7 +10,7 @@
             width: 15rem;
         }
 
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             height: 6rem;
             width: 8rem;
         }
@@ -41,7 +41,7 @@
             .active {
                 background-color: #eb510e;
             }
-            
+
             .unactive {
                 background: rgb(174, 175, 194);
             }
@@ -62,7 +62,7 @@
                     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
                     border-radius: 4px;
 
-                    @media (max-width:700px) {
+                    @media (max-width: 700px) {
                         height: 30vh;
                     }
                 }
@@ -70,4 +70,3 @@
         }
     }
 }
-

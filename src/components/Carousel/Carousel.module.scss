@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .carousel {
     display: flex;
@@ -37,7 +37,6 @@
                     // object-position: top;
                     padding: 10px !important;
                     background-color: #cbe3fe;
-
                 }
             }
         }
@@ -69,7 +68,7 @@
                 &::-webkit-scrollbar-thumb {
                     border-radius: 10px;
                     -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-                    background-color: $primaryColor;
+                    background-color: $primary-color;
                 }
             }
         }
@@ -89,7 +88,6 @@
             opacity: 0.9;
         }
 
-
         .active {
             opacity: 1;
         }
@@ -105,8 +103,8 @@
         border: none;
         cursor: pointer;
 
-        span{
-            img{
+        span {
+            img {
                 margin: 3px 0px !important;
             }
         }
@@ -114,7 +112,6 @@
         @media (max-width: $break-sm) {
             opacity: 0;
         }
-
 
         &.prevButton {
             left: -50px;
@@ -147,6 +144,4 @@
     .dotActive {
         background-color: #eb510e;
     }
-
-
 }

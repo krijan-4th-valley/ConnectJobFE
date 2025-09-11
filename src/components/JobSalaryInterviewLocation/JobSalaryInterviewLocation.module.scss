@@ -1,12 +1,12 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .silSection {
-  @media (max-width:442px) {
+  @media (max-width: 442px) {
     margin-left: -65px !important;
     margin-top: 45px !important;
   }
 
-  @media (min-width:442px) and (max-width:$break-sm) {
+  @media (min-width: 442px) and (max-width: $break-sm) {
     margin-left: -65px !important;
     margin-top: 42px !important;
   }
@@ -38,7 +38,7 @@
   font-family: $fontBold;
   font-size: 12px;
   line-height: 1.71;
-  color: $primaryColor;
+  color: $primary-color;
 
   @media (min-width: $break-sm) and (max-width: $break-md) {
     font-size: 10.4px;

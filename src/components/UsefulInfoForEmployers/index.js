@@ -7,11 +7,7 @@ const UsefulInfoForEmployers = () => {
     <>
       <div className={styles.UsefulInfo}>
         <p
-          className={classNames(
-            "text-center",
-            "font-weight-bold",
-            styles.slidesTitle
-          )}
+          className={classNames("text-center", "fontBold", styles.slidesTitle)}
         >
           あわせて読みたい！
           <br />

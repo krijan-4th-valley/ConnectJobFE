@@ -1,11 +1,10 @@
 import React, { useContext } from "react";
 import Modal from "react-bootstrap/Modal";
 import styles from "./styles.module.scss";
-import ProfileContext from "~/context/Profile";
+import { useProfileStore } from "~/store";
 
 function ModalAlterUploaded() {
-  const { visibleModalUploaded, setVisibleModalUploaded } =
-    useContext(ProfileContext);
+  const { visibleModalUploaded, setVisibleModalUploaded } = useProfileStore();
 
   const handleClose = () => {
     setVisibleModalUploaded(false);

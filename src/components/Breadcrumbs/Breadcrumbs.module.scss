@@ -1,5 +1,5 @@
 /* Style the list */
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 ul.breadcrumb {
   padding: 0px 0px;
@@ -21,7 +21,7 @@ ul.breadcrumb {
     }
 
     a:hover {
-      color: $primaryColor;
+      color: $primary-color;
       text-decoration: underline;
     }
   }

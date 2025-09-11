@@ -1,10 +1,10 @@
 import classnames from "classnames";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import React, { useState } from "react";
 import Spinner from "react-bootstrap/Spinner";
 import ApplyConfirm from "~/components/ApplyConfirm/index";
 import ApplyForm from "~/components/ApplyForm/index";
-import FilePickerContext from "~/context/FilePicker";
+import { useFilePickerStore } from "~/store";
 import useJobOrder from "~/hook/useJobOrder";
 import useListOptionsMasterDb from "~/hook/useListOptionsMasterDb";
 import withAuth from "~/utils/withAuth";
@@ -88,15 +88,13 @@ function JobForm() {
   const { loadingState, listSelectOptionsMasterDb } = useListOptionsMasterDb(
     listFieldOptionsMasterDb
   );
-  const contextValue = {
-    setCVFiles,
-    setStatus,
-    setFormData,
-    formData,
-    listOptionsMasterDb: listSelectOptionsMasterDb ?? [],
-    cvFiles,
-    job,
-  };
+  // Initialize Zustand store with values
+  const { setCVFiles, setStatus, setFormData } = useFilePickerStore();
+
+  // Set initial values in the store if needed
+  React.useEffect(() => {
+    setFormData({ listOptionsMasterDb: listSelectOptionsMasterDb ?? [], job });
+  }, [listSelectOptionsMasterDb, job, setFormData]);
 
   if (loading && loadingState)
     return (
@@ -172,12 +170,10 @@ function JobForm() {
     });
   }
   return (
-    <FilePickerContext.Provider value={contextValue}>
-      <div className={classnames("container-padding")}>
-        {/* <JobSummary job={job} /> */}
-        <ApplyContent />
-      </div>
-    </FilePickerContext.Provider>
+    <div className={classnames("container-padding")}>
+      {/* <JobSummary job={job} /> */}
+      <ApplyContent />
+    </div>
   );
 }
 export default withAuth(withLayout(JobForm), true, true);

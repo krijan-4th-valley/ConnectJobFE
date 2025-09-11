@@ -11,9 +11,7 @@ const Breadcrumbs = (props) => {
           item && (
             <li key={`item_breadcrumbs_${index}`}>
               {item.path ? (
-                <Link href={item.path}>
-                  <a>{item.name}</a>
-                </Link>
+                <Link href={item.path}>{item.name}</Link>
               ) : (
                 item.name
               )}

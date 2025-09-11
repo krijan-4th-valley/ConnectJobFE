@@ -3,19 +3,18 @@ import { useRouter } from "next/navigation";
 import { useContext, useEffect, useState } from "react";
 import Spinner from "react-bootstrap/Spinner";
 import { toast } from "react-toastify";
-import FilePickerContext from "~/context/FilePicker";
-import UserContext from "~/context/UserContext";
+import { useFilePickerStore, useUserStore } from "~/store";
 import useListJobSubmission from "~/hook/useListJobSubmission";
 import { getListEntityFiles } from "~/services/getdata";
 import { createJobSubmission } from "~/services/postData";
 import styles from "./ApplyConfirm.module.scss";
 
 function ApplyConfirm({ isTalkSessionEvent, isMidCareer, isCasualEventNJob }) {
-  const { attributes, updateAttributes } = useContext(UserContext);
+  const { attributes, updateAttributes } = useUserStore();
   const router = useRouter();
   const { id } = router.query;
   const { order_id } = router.query;
-  const { setStatus, formData } = useContext(FilePickerContext);
+  const { setStatus, formData } = useFilePickerStore();
   const [engNameCV, setEngNameCV] = useState();
   const [jpnNameCV, setJpnNameCV] = useState();
   const [jpnNameCV2, setJpnNameCV2] = useState();

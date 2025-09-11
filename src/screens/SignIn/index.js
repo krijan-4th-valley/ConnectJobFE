@@ -10,14 +10,13 @@ import { Auth } from "aws-amplify";
 import { toast } from "react-toastify";
 import * as R from "ramda";
 
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import withLayout from "~/utils/withLayout";
 import withAuth from "~/utils/withAuth";
 import styles from "./SignIn.module.scss";
 
 function Page() {
-  const { checkUser, getCandidateLoginData, checkStatus } =
-    useContext(UserContext);
+  const { checkUser, getCandidateLoginData, checkStatus } = useUserStore();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 

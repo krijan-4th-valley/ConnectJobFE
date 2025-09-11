@@ -9,7 +9,7 @@ import cookies from "js-cookie";
 
 import styles from "./ResetPassword.module.scss";
 import FieldInput from "~/components/Fields/FieldInput";
-import FieldInputContext from "~/context/FieldInput";
+import { useFieldInputStore } from "~/store";
 import listFieldResetPassword from "./listFieldResetPassword";
 
 function FormResetPassword(props) {
@@ -71,7 +71,6 @@ function FormResetPassword(props) {
       toast.error(R.head(R.values(errors)), {
         position: toast.POSITION.TOP_RIGHT,
         style: { marginTop: "40px" },
-        
       });
       return;
     }
@@ -95,8 +94,14 @@ function FormResetPassword(props) {
     };
   }, []);
 
+  const { setFormik } = useFieldInputStore();
+
+  useEffect(() => {
+    setFormik(formik);
+  }, [formik, setFormik]);
+
   return (
-    <FieldInputContext.Provider value={formik}>
+    <>
       <div className={styles.titleResetPassword}>{title}</div>
       <form onSubmit={handleConfirm} className={styles.formContent}>
         {listFieldResetPassword.map((it, index) => (
@@ -117,7 +122,7 @@ function FormResetPassword(props) {
           )}
         </div>
       </form>
-    </FieldInputContext.Provider>
+    </>
   );
 }
 

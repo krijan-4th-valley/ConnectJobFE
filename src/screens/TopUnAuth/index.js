@@ -14,7 +14,7 @@ import NowFeature from "~/components/NowFeature";
 import OtherJobEvent from "~/components/OtherJobEvent";
 import ScrollToSpecificId from "~/components/ScrollToSpecificId";
 import TopHeader from "~/components/TopHeader";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 // import withAuth from "~/utils/withAuth";
 import withLayout from "~/utils/withLayout";
 import styles from "./TopUnAuth.module.scss";
@@ -23,7 +23,7 @@ import VisaAnalyticsChat from "~/components/VisaAnalyticsChat";
 const TopUnAuth = () => {
   const myRef = useRef(null);
   const executeScroll = () => {
-    myRef.current.scrollIntoView({});
+    myRef.current && myRef.current.scrollIntoView({});
   };
   const router = useRouter();
   const pathname = usePathname();
@@ -107,18 +107,17 @@ const TopUnAuth = () => {
         />
       </Head>
 
-      <div className={styles.container}>
+      <div className={classNames("container-padding", styles.container)}>
         <TopHeader headerType="default" />
-        {/* <ConnectJobFeature /> */}
-        {/* <NowFeature /> */}
-        {/* <FeaturedJobs /> */}
-        {/* <NewGraduatesJobEvent /> */}
-        {/* <MidCareerJobEvent /> */}
-        {/* <OtherJobEvent /> */}
-        <div ref={myRef}>
-          <Faq />
-        </div>
-        {/* <ScrollToSpecificId /> */}
+        <NowFeature myRef={myRef} />
+        <FeaturedJobs />
+        <NewGraduatesJobEvent />
+        <MidCareerJobEvent />
+        <OtherJobEvent />
+        <ConnectJobFeature />
+
+        <Faq />
+        <ScrollToSpecificId />
         {/* <VisaAnalyticsChat /> */}
       </div>
     </>

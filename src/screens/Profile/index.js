@@ -1,13 +1,12 @@
 import Head from "next/head";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "react-bootstrap";
 import FormMemberData from "~/components/Profile/FormMemberData";
 import FormUploadFile from "~/components/Profile/FormUploadFile";
 import ModalAlterSaved from "~/components/Profile/ModalAlterSaved";
 import ModalAlterUploaded from "~/components/Profile/ModalAlterUploaded";
 import ScrollToSpecificId from "~/components/ScrollToSpecificId";
-import ProfileContext from "~/context/Profile";
-import UserContext from "~/context/UserContext";
+import { useProfileStore, useUserStore } from "~/store";
 import withAuth from "~/utils/withAuth";
 import withLayout from "~/utils/withLayout";
 import CategorySelection from "../CategorySelection";
@@ -20,17 +19,11 @@ const jpNotice =
   "\n１. 各言語ごとに一番最後に更新されたファイルのみがアカウントに保存されますのでご注意ください。\n２. ファイル名はご自身のお名前のみでお願いいたします。（例：John_Smith.pdf）\n※ファイル名にはアルファベットのみ使用できます。";
 
 function Page() {
-  const { signedIn } = useContext(UserContext);
-  const [visibleModal, setVisibleModal] = useState(false);
-  const [visibleModalUploaded, setVisibleModalUploaded] = useState(false);
+  const { signedIn } = useUserStore();
+  const { setVisibleModal, visibleModal, setVisibleModalUploaded } =
+    useProfileStore();
   const [continueClick, setContinueClick] = useState(false); // Track button click state
-  const valueContext = {
-    setVisibleModal,
-    visibleModal,
-    setVisibleModalUploaded,
-    visibleModalUploaded,
-  };
-  const { checkStatus, attributes, updateAttributes } = useContext(UserContext);
+  const { checkStatus, attributes, updateAttributes } = useUserStore();
   const [selectedOption, setSelectedOption] = useState(null);
   const [showModal, setShowModal] = useState(false);
   // State for showing FormMemberData in the modal
@@ -263,12 +256,12 @@ function Page() {
   };
 
   return (
-    <ProfileContext.Provider value={valueContext}>
+    <>
       <Head>
         <title>Profile</title>
       </Head>
       {renderContent()}
-    </ProfileContext.Provider>
+    </>
   );
 }
 

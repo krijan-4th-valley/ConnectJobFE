@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
 
 .slidesWrapper {
@@ -43,8 +43,8 @@
         width: 10vw;
         border-radius: 40px;
         background: #fff;
-        border: 2px solid $primaryColor;
-        color: $primaryColor;
+        border: 2px solid $primary-color;
+        color: $primary-color;
         letter-spacing: 1px;
         text-shadow: 0;
         font-size: 1.1vh;
@@ -70,7 +70,7 @@
 
         &:hover {
           color: white;
-          background: $primaryColor;
+          background: $primary-color;
         }
         &:active {
           letter-spacing: 2px;

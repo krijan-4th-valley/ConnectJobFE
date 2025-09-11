@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useContext, useMemo, useEffect } from "react";
 import Modal from "react-bootstrap/Modal";
 import classnames from "classnames";
@@ -5,15 +6,16 @@ import Spinner from "react-bootstrap/Spinner";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import { toast } from "react-toastify";
-import { Auth } from "aws-amplify";
+import { signUp } from "aws-amplify/auth";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import cookies from "js-cookie";
 import * as R from "ramda";
 import styles from "./ModalSignUp.module.scss";
-import HeaderContext from "~/context/Header";
+import { useHeaderStore, useUserStore } from "~/store";
 import Checkbox from "~/components/Fields/Checkbox";
-import UserContext from "~/context/UserContext";
+// Ensure Amplify is configured
+import "../../lib/amplify-client";
 
 import {
   AiFillCloseCircle,
@@ -28,9 +30,9 @@ function ModalSignUp() {
     setVisibleModalSignUp,
     setVisibleModalSignIn,
     setVisibleModalFPW,
-  } = useContext(HeaderContext);
+  } = useHeaderStore();
 
-  const { checkUser } = useContext(UserContext);
+  const { checkUser } = useUserStore();
   const [loading, setLoading] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -102,12 +104,13 @@ function ModalSignUp() {
     setLoading(true);
     try {
       const { email, password } = dataInput;
-      let resData = await Auth.signUp({
+      let resData = await signUp({
         username: email,
         password: password,
       });
       if (resData) {
-        await checkUser();
+        console.log(resData, "resss");
+        // await checkUser();
         cookies.set("email", email, { expires: 1 });
         setLoading(false);
 
@@ -274,10 +277,12 @@ function ModalSignUp() {
             />
             <div className={styles.agreeTermsLabel}>
               <span>{"I agree to the "}</span>
-              <Link href="/term-of-use/en">
-                <a target="_blank" className={styles.agreeTermsLabelLink}>
-                  {"Terms of Use "}
-                </a>
+              <Link
+                href="/term-of-use/en"
+                target="_blank"
+                className={styles.agreeTermsLabelLink}
+              >
+                {"Terms of Use "}
               </Link>
               <span>{"and "}</span>
               <a
@@ -288,10 +293,12 @@ function ModalSignUp() {
                 {"Privacy Policy."}
               </a>
               <br />
-              <Link href="/term-of-use/ja">
-                <a target="_blank" className={styles.agreeTermsLabelLink}>
-                  {"利用規約"}
-                </a>
+              <Link
+                href="/term-of-use/ja"
+                target="_blank"
+                className={styles.agreeTermsLabelLink}
+              >
+                {"利用規約"}
               </Link>
               <span>{"と"}</span>
               <a

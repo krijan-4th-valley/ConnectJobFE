@@ -1,6 +1,7 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
-.jobFair {}
+.jobFair {
+}
 
 .jobCarousel {
   width: 100%;
@@ -9,7 +10,7 @@
     align-self: flex-start;
     font-weight: bold;
     font-size: 5vh !important;
-    color: $primaryColor;
+    color: $primary-color;
     margin-bottom: 50px;
 
     @media (max-width: $break-md) {
@@ -38,7 +39,7 @@
       font-size: 50px;
       font-family: $fontBold;
       line-height: 1.38;
-      color: $primaryColor;
+      color: $primary-color;
 
       @media (max-width: $break-md) {
         font-size: 36px;
@@ -68,7 +69,7 @@
     .titleISJ {
       font-size: 4vh;
       font-family: $fontBold;
-      color: $primaryColor;
+      color: $primary-color;
       padding-left: 50px;
 
       @media (max-width: $break-lg) {
@@ -113,7 +114,7 @@
       padding-bottom: 30px !important;
     }
 
-    @media (min-width: $break-sm) AND (max-width:$break-md) {
+    @media (min-width: $break-sm) AND (max-width: $break-md) {
       // padding-top: 30px !important;
       // padding-bottom: 30px !important;
     }

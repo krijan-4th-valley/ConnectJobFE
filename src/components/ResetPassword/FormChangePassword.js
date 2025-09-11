@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 
 import styles from "./ResetPassword.module.scss";
 import FieldInput from "~/components/Fields/FieldInput";
-import FieldInputContext from "~/context/FieldInput";
+import { useFieldInputStore } from "~/store";
 import listFieldChangePassword from "./listFieldChangePassword";
 
 function FormChangePassword(props) {
@@ -105,8 +105,14 @@ function FormChangePassword(props) {
     };
   }, []);
 
+  const { setFormik } = useFieldInputStore();
+
+  useEffect(() => {
+    setFormik(formik);
+  }, [formik, setFormik]);
+
   return (
-    <FieldInputContext.Provider value={formik}>
+    <>
       <div className={styles.titleResetPassword}>{title}</div>
       <form onSubmit={handleConfirm} className={styles.formContent}>
         {listFieldChangePassword.map((it, index) => (
@@ -127,7 +133,7 @@ function FormChangePassword(props) {
           )}
         </div>
       </form>
-    </FieldInputContext.Provider>
+    </>
   );
 }
 

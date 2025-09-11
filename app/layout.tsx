@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Providers } from "~/redux/provider";
 import I18nProvider from "./i18n-provider";
 // import Analytics from "./analytics";
-// import AmplifyProvider from "./amplify-provider";
+import AmplifyProvider from "../src/components/AmplifyProvider";
+import StoreProvider from "../src/store/StoreProvider";
 import "./globals.scss";
 
 export const metadata: Metadata = {
@@ -64,11 +64,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
         />
       </head>
       <body>
-        {/* <AmplifyProvider />
-        <Analytics /> */}
-        <I18nProvider>
-          <Providers>{children}</Providers>
-        </I18nProvider>
+        <AmplifyProvider>
+          <StoreProvider>
+            {/* <Analytics /> */}
+            <I18nProvider>{children}</I18nProvider>
+          </StoreProvider>
+        </AmplifyProvider>
       </body>
     </html>
   );

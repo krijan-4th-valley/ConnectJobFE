@@ -1,11 +1,9 @@
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
 import styles from "./OurFacts.module.scss";
 import classNames from "classnames";
 import { useTranslation } from "react-i18next";
 
 const OurFacts = (props) => {
-  const dispatch = useDispatch();
   const { t } = useTranslation();
   return (
     <section id="ourFacts" className="w-100">

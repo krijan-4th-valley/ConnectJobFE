@@ -1,15 +1,15 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import "~/mixins.scss.scss";
 
 .btnSave {
   width: 175px;
   height: 50px;
   border-radius: 7.8px;
-  border: solid 1px $primaryColor;
+  border: solid 1px $primary-color;
   font-size: 15px;
   font-weight: bold;
   text-align: center;
-  background-color: $primaryColor;
+  background-color: $primary-color;
   color: #ffffff;
 
   &:active:focus,
@@ -20,7 +20,7 @@
   &:active,
   &:focus,
   &:hover {
-    background-color: $primaryColor;
+    background-color: $primary-color;
     color: #ffffff;
   }
 }
@@ -33,7 +33,7 @@
 }
 
 .categoryLabel {
-  color: $primaryColor;
+  color: $primary-color;
   padding: 40px 0px 20px;
   font-weight: 600;
   font-size: 28px !important;
@@ -83,7 +83,7 @@
 .titleCvLanguage {
   font-size: 25px;
   font-weight: bold;
-  color: $primaryColor;
+  color: $primary-color;
   text-align: left;
   margin: 40px 0;
 }
@@ -128,7 +128,7 @@
   font-size: 13px;
   font-weight: bold;
   text-align: center;
-  color: $primaryColor;
+  color: $primary-color;
 }
 
 .btnDelete {

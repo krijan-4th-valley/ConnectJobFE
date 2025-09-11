@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .searchJobItem {
   border: 1px solid #d1d1d1;
@@ -15,7 +15,7 @@
     border: 1px solid #fff;
   }
   &:hover .jobShortDesc {
-    color: $primaryColor;
+    color: $primary-color;
   }
   &:hover .btnDetail {
     opacity: 1;

@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .textBox {
     width: 100%;
@@ -15,7 +15,7 @@
     opacity: 0;
     font-size: 1.4rem;
     width: 100%;
-    color: $primaryColor;
+    color: $primary-color;
     animation-timing-function: ease;
 }
 

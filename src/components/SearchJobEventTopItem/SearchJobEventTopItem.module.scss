@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .searchJobEventTopItem {
   background-color: #ffd8c3;
@@ -27,16 +27,13 @@
         font-size: 18px;
         font-weight: bold;
         line-height: 26px;
-
       }
 
       @media (max-width: $break-sm) {
-
         font-size: 20px;
         line-height: 23px;
         margin-bottom: 20px;
         font-weight: bold;
-
       }
     }
 
@@ -47,19 +44,15 @@
       line-height: 1.6;
 
       @media (min-width: $break-sm) AND (max-width: $break-lg) {
-
         font-size: 16px;
         line-height: 28px;
       }
 
       @media (max-width: $break-sm) {
-
         font-size: 16px;
         line-height: 28px;
         margin-bottom: 20px;
-
       }
-
     }
   }
 }

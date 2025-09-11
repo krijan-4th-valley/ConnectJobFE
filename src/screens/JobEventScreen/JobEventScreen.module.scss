@@ -1,6 +1,6 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
+@import "../../styles/mixins.scss";
 @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
-@import "~/mixins.scss";
 
 .containerTop {
   font-family: $fontBold;

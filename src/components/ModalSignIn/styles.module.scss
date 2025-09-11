@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .modalContent {
   border: none;
@@ -50,7 +50,7 @@
 .btnSignup {
   background-color: white;
   border-color: #979797;
-  color: $primaryColor;
+  color: $primary-color;
   font-family: $fontBold;
   width: 100%;
   height: 52px;
@@ -61,8 +61,8 @@
 }
 
 .btnLogin {
-  background-color: $primaryColor;
-  border-color: $primaryColor;
+  background-color: $primary-color;
+  border-color: $primary-color;
   font-family: $fontBold;
   color: #ffffff;
   text-transform: uppercase;
@@ -79,8 +79,8 @@
   &:focus,
   &:hover {
     color: #ffffff;
-    background-color: $primaryColor;
-    border-color: $primaryColor;
+    background-color: $primary-color;
+    border-color: $primary-color;
   }
 }
 
@@ -102,11 +102,11 @@
   cursor: pointer;
   svg {
     font-size: 2rem;
-    fill: $primaryColor;
+    fill: $primary-color;
   }
 }
 .signUp {
-  color: $primaryColor;
+  color: $primary-color;
   cursor: pointer;
 }
 .svgOpen {

@@ -1,18 +1,19 @@
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import classnames from "classnames";
 import Spinner from "react-bootstrap/Spinner";
-import { Auth } from "aws-amplify";
+import { resendSignUpCode } from "aws-amplify/auth";
 import cookies from "js-cookie";
+// Ensure Amplify is configured
+import "../../lib/amplify-client";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
+import { useHeaderStore } from "~/store";
 
 import styles from "./ModalAlterConfirmEmail.module.scss";
-import HeaderContext from "~/context/Header";
 
 function ModalAlterConfirmEmail() {
-  const { visibleModalResend, setVisibleModalResend } =
-    useContext(HeaderContext);
+  const { visibleModalResend, setVisibleModalResend } = useHeaderStore();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -25,7 +26,7 @@ function ModalAlterConfirmEmail() {
       try {
         setLoading(true);
         const email = cookies.get("email");
-        await Auth.resendSignUp(email);
+        await resendSignUpCode({ username: email });
         router.push("/confirm-email");
       } catch (error) {
         setLoading(false);

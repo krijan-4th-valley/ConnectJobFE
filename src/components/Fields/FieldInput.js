@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import classnames from "classnames";
 import styles from "./styles.module.scss";
-import FieldInputContext from "~/context/FieldInput";
+import { useFieldInputStore } from "~/store";
 import InputCheckbox from "./Checkbox";
 import NewLineToBr from "~/components/NewLineToBr";
 import AnimatedMulti from "./AnimatedMulti";
@@ -125,8 +125,9 @@ function FieldInput(props) {
     labelClassName,
     onClick,
   } = props;
+  const { formik } = useFieldInputStore();
   const { handleChange, handleBlur, setFieldValue, values, touched, errors } =
-    useContext(FieldInputContext);
+    formik || {};
 
   if (propertyOther && values[propertyOther] !== "other") {
     return <></>;
@@ -236,9 +237,9 @@ function FieldInput(props) {
                     >
                       {propertyLabel
                         ? it[propertyLabel]
-                        : it[propertyItem].split(",")[
+                        : (it[propertyItem].split(",")[
                             it[propertyItem].split(",").length - 1
-                          ] ?? it}
+                          ] ?? it)}
                     </option>
                   ))}
               </select>
@@ -413,7 +414,7 @@ function FieldInput(props) {
                             >
                               {propertyLabel
                                 ? it[propertyLabel]
-                                : it[propertyItem] ?? it}
+                                : (it[propertyItem] ?? it)}
                             </option>
                           );
                         }
@@ -440,7 +441,7 @@ function FieldInput(props) {
                           >
                             {propertyLabel
                               ? it[propertyLabel]
-                              : it[propertyItem] ?? it}
+                              : (it[propertyItem] ?? it)}
                           </option>
                         );
                       }

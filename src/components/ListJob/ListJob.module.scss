@@ -1,10 +1,10 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .listJob {
   padding-top: 53px;
   width: 100%;
   position: relative;
-  background-color:rgba(235, 81, 14, 0.2);
+  background-color: rgba(235, 81, 14, 0.2);
   color: #383838;
   @media (max-width: $break-xs) {
     padding-top: unset;
@@ -108,7 +108,7 @@
     .salary {
       font-size: 12px;
       line-height: 1.71;
-      color: $primaryColor;
+      color: $primary-color;
       img {
         width: 20px;
         height: 20px;

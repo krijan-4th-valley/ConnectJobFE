@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
-import { Auth } from "aws-amplify";
+import { confirmSignUp } from "aws-amplify/auth";
 import { toast } from "react-toastify";
+// Ensure Amplify is configured
+import "../../lib/amplify-client";
 import cookies from "js-cookie";
 import styles from "./styles.module.scss";
 import withLayout from "~/utils/withLayout";
@@ -17,7 +19,10 @@ function Page(props) {
   const actionOnSubmit = async ({ current_email, code_confirm }) => {
     setLoading(true);
     try {
-      const res = await Auth.confirmSignUp(current_email, code_confirm);
+      const res = await confirmSignUp({
+        username: current_email,
+        confirmationCode: code_confirm,
+      });
       if (res) {
         setLoading(false);
         setRequestSuccess(true);

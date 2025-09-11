@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../styles/variables.scss";
 
 .header {
     .header_top {
@@ -9,7 +9,7 @@
             cursor: pointer;
             width: 80px;
             height: 80px;
-            @media (max-width: $min) {
+            @media (max-width: $break-lg) {
                 margin: 0%;
                 width: 50px;
                 height: 50px;
@@ -19,7 +19,7 @@
                 height: 100%;
             }
         }
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             width: 100%;
             position: fixed;
             top: 0;
@@ -30,13 +30,13 @@
     .header_text {
         margin: auto;
         cursor: pointer;
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             padding-right: 3rem;
         }
         h4 {
-            color: $primaryColor;
+            color: $primary-color;
             font-weight: 600;
-            @media (max-width: $min) {
+            @media (max-width: $break-lg) {
                 font-size: medium;
                 font-weight: 400;
             }
@@ -47,7 +47,7 @@
     }
     .header_bottom {
         display: flex;
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             margin-bottom: 3rem;
         }
         .header_text {
@@ -57,7 +57,7 @@
             transform: translate(-36px);
             margin: 0.5rem;
             font-size: 1.25rem;
-            @media (max-width: $min) {
+            @media (max-width: $break-lg) {
                 display: none;
             }
         }
@@ -65,7 +65,7 @@
             position: absolute;
             right: 10px;
             display: flex;
-            @media (max-width: $min) {
+            @media (max-width: $break-lg) {
                 right: auto;
                 margin-bottom: 1rem;
             }
@@ -83,7 +83,7 @@
     padding-top: 4rem;
     z-index: 10000;
     pointer-events: none;
-    @media (min-width: $min) {
+    @media (min-width: $break-lg) {
         display: none;
     }
     .mobile_text {
@@ -108,7 +108,7 @@
     top: 0rem;
     display: none;
     z-index: 10001;
-    @media (max-width: $min) {
+    @media (max-width: $break-lg) {
         display: block;
     }
     .hamburger_menu {

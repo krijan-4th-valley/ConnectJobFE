@@ -1,10 +1,10 @@
 import React, { useContext, useEffect } from "react";
 import Modal from "react-bootstrap/Modal";
 import styles from "./styles.module.scss";
-import ProfileContext from "~/context/Profile";
+import { useProfileStore } from "~/store";
 
 function ModalAlterSaved({ setShowFormModal }) {
-  const { visibleModal, setVisibleModal } = useContext(ProfileContext);
+  const { visibleModal, setVisibleModal } = useProfileStore();
 
   const handleClose = () => {
     setVisibleModal(false);

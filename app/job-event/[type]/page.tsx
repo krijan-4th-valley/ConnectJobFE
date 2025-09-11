@@ -1,4 +1,4 @@
-import JobEvent from "~/screens/JobEvent";
+import JobEvent from "~/screens/JobEventScreen";
 
 interface JobEventPageProps {
   params: {
@@ -9,5 +9,5 @@ interface JobEventPageProps {
 export default function JobEventPage({
   params,
 }: JobEventPageProps): JSX.Element {
-  return <JobEvent />;
+  return <JobEvent type={params.type} />;
 }

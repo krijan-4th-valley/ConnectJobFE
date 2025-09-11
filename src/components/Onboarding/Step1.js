@@ -6,11 +6,9 @@ import * as R from "ramda";
 import { toast } from "react-toastify";
 import cookies from "js-cookie";
 import styles from "./Onboarding.module.scss";
-import OnboardingContext from "~/context/Onboarding";
+import { useOnboardingStore, useUserStore } from "~/store";
 import FieldInput from "~/components/Fields/FieldInput";
-import FieldInputContext from "~/context/FieldInput";
 import * as constant from "~/constant";
-import UserContext from "~/context/UserContext";
 import { getFullName } from "~/utils/transferName";
 import { cleanArrayField, sectionName } from "~/utils/util";
 
@@ -21,8 +19,8 @@ function Step1() {
     memberInfo,
     step,
     listSelectOptionsMasterDb,
-  } = useContext(OnboardingContext);
-  const { attributes } = useContext(UserContext);
+  } = useOnboardingStore();
+  const { attributes } = useUserStore();
 
   const _initialValues = useMemo(() => {
     return {
@@ -334,8 +332,14 @@ function Step1() {
     [JSON.stringify(listSelectOptionsMasterDb)]
   );
 
+  const { setFormik } = useFieldInputStore();
+
+  useEffect(() => {
+    setFormik(formik);
+  }, [formik, setFormik]);
+
   return (
-    <FieldInputContext.Provider value={formik}>
+    <>
       <form onSubmit={handleNext} className={styles.formContent}>
         {fields.map((it, index) => (
           <React.Fragment key={index}>
@@ -354,7 +358,7 @@ function Step1() {
           </button>
         </div>
       </form>
-    </FieldInputContext.Provider>
+    </>
   );
 }
 

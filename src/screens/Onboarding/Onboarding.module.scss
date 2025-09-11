@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .titleSignUp {
   font-size: 40px;
@@ -42,8 +42,8 @@
 }
 
 .stepActive {
-  border-color: $primaryColor;
-  color: $primaryColor;
+  border-color: $primary-color;
+  color: $primary-color;
 }
 
 .bannerLogo {

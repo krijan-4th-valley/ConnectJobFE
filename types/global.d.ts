@@ -8,15 +8,6 @@ declare global {
   }
 }
 
-// Redux store types
-export interface RootState {
-  // Define your root state structure here
-  // Example:
-  // user: UserState;
-  // jobs: JobsState;
-  // etc.
-}
-
 // Common component props
 export interface BaseComponentProps {
   className?: string;

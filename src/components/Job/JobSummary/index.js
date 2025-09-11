@@ -1,13 +1,13 @@
 import classNames from "classnames";
 import Link from "next/link";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 import Skeleton from "react-loading-skeleton";
 import "react-multi-carousel/lib/styles.css";
 import { toast } from "react-toastify";
 import SpinnerApply from "~/components/LoadingPage/SpinnerApply";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import useListJobSubmission from "~/hook/useListJobSubmission";
 import { removeBigBrackets } from "~/utils/util";
 import JobSalaryInterviewLocation from "../../JobSalaryInterviewLocation";
@@ -17,7 +17,7 @@ const JobSummary = (props) => {
   const [tags, setTags] = useState([]);
   const { t } = useTranslation();
   const [disabled, setDisabled] = useState(false);
-  const { attributes } = useContext(UserContext);
+  const { attributes } = useUserStore();
   const {
     job,
     complete,

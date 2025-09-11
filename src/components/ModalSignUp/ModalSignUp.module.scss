@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .modalContent {
   border: none;
@@ -30,7 +30,7 @@
   cursor: pointer;
   svg {
     font-size: 2rem;
-    fill: $primaryColor;
+    fill: $primary-color;
   }
 }
 .btnBackToEdit {
@@ -126,12 +126,12 @@
   margin-top: 30px;
 }
 .signIn {
-  color: $primaryColor;
+  color: $primary-color;
   cursor: pointer;
 }
 .btnSignUp {
-  background-color: $primaryColor;
-  border-color: $primaryColor;
+  background-color: $primary-color;
+  border-color: $primary-color;
   font-family: $fontBold;
   color: #ffffff;
   text-transform: uppercase;
@@ -148,8 +148,8 @@
   &:focus,
   &:hover {
     color: #ffffff;
-    background-color: $primaryColor;
-    border-color: $primaryColor;
+    background-color: $primary-color;
+    border-color: $primary-color;
   }
 }
 
@@ -165,7 +165,7 @@
   line-height: 1.6;
   color: #383838;
   &:hover {
-    color: $primaryColor;
+    color: $primary-color;
   }
 }
 
@@ -181,7 +181,7 @@
 
 .noteLink {
   cursor: pointer;
-  color: $primaryColor;
+  color: $primary-color;
   &:hover {
     text-decoration: underline;
   }
@@ -194,7 +194,7 @@
   }
 
   input:checked ~ span {
-    background-color: $primaryColor !important;
+    background-color: $primary-color !important;
     border: unset !important;
   }
 }

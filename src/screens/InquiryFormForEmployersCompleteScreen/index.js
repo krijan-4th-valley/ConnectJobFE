@@ -34,7 +34,7 @@ function InquiryFormCompleteForEmployers() {
           <p
             className={classNames(
               "text-center",
-              "font-weight-bold",
+              "fontBold",
               styles.slidesTitle
             )}
           >

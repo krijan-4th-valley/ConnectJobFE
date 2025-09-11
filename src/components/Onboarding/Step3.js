@@ -5,13 +5,11 @@ import * as yup from "yup";
 import * as R from "ramda";
 import { toast } from "react-toastify";
 import styles from "./Onboarding.module.scss";
-import OnboardingContext from "~/context/Onboarding";
+import { useOnboardingStore, useUserStore } from "~/store";
 import FieldInput from "~/components/Fields/FieldInput";
-import FieldInputContext from "~/context/FieldInput";
 import * as constant from "~/constant";
 import { useRouter } from "next/navigation";
 import { sectionName } from "~/utils/util";
-import UserContext from "~/context/UserContext";
 
 const categories = [
   "Sales",
@@ -29,7 +27,7 @@ const categories = [
 ];
 
 function Step3() {
-  const { getId } = useContext(UserContext);
+  const { getId } = useUserStore();
   const router = useRouter(); // Access router
   const [loading, setLoading] = useState(false);
   const {
@@ -39,7 +37,7 @@ function Step3() {
     step,
     listSelectOptionsMasterDb,
     setId,
-  } = useContext(OnboardingContext);
+  } = useOnboardingStore();
   // Check if the query contains "mid-career"
   const isMidCareer = router.query.selected === "midcareer";
   // localStorage.setItem("IsMidCareerStudentFillingOnboardingForm", isMidCareer);
@@ -366,8 +364,14 @@ function Step3() {
     [JSON.stringify(listSelectOptionsMasterDb)]
   );
 
+  const { setFormik } = useFieldInputStore();
+
+  useEffect(() => {
+    setFormik(formik);
+  }, [formik, setFormik]);
+
   return (
-    <FieldInputContext.Provider value={formik}>
+    <>
       <form onSubmit={handleNext} className={styles.formContent}>
         {fields.map((it, index) => (
           <React.Fragment key={index}>
@@ -394,7 +398,7 @@ function Step3() {
           </button>
         </div>
       </form>
-    </FieldInputContext.Provider>
+    </>
   );
 }
 

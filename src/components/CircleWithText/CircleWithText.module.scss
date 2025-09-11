@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .circle {
     display: grid;
@@ -8,20 +8,19 @@
     font-size: 14px;
     text-align: center;
 
-    @media (max-width:$break-xs) {
+    @media (max-width: $break-xs) {
         font-size: 10px;
         grid-gap: 40px;
     }
 
     div {
-
         img {
             height: 9vh;
             width: auto;
             margin-bottom: 15px;
             color: rgb(235, 81, 14);
 
-            @media (max-width:$break-xs) {
+            @media (max-width: $break-xs) {
                 height: 40px;
                 width: 40px;
             }
@@ -33,7 +32,7 @@
             font-weight: bold;
             margin-bottom: 15px;
 
-            @media (max-width:$break-sm) {
+            @media (max-width: $break-sm) {
                 font-size: 12px;
             }
         }
@@ -42,33 +41,29 @@
             color: rgb(0, 0, 0);
             font-size: 13px;
 
-            @media (max-width:$break-sm) {
+            @media (max-width: $break-sm) {
                 font-size: 10px;
             }
         }
-
-
     }
 
     .arrow {
         transform: translate(220px, -115px);
         font-size: 40px;
 
-        @media (max-width:$break-sm) {
+        @media (max-width: $break-sm) {
             transform: translate(60px, -140px);
             font-size: 25px;
         }
 
-        @media (min-width:$break-sm) AND (max-width:$break-md) {
+        @media (min-width: $break-sm) AND (max-width: $break-md) {
             transform: translate(130px, -160px);
             font-size: 40px;
-
         }
 
-        @media (min-width:$break-md)AND (max-width:$break-lg) {
+        @media (min-width: $break-md) AND (max-width: $break-lg) {
             transform: translate(150px, -115px);
             font-size: 40px;
-
         }
     }
 }

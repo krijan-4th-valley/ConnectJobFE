@@ -2,12 +2,12 @@ import classnames from "classnames";
 import { useContext } from "react";
 import { toast } from "react-toastify";
 import { AiOutlineDownload } from "react-icons/ai";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import { getListEntityFiles } from "~/services/getdata";
 
 const FormDownloadFile = (props) => {
   const { item } = props;
-  const { attributes } = useContext(UserContext);
+  const { attributes } = useUserStore();
 
   const getFileByUpload = async () => {
     let getFile = await getListEntityFiles({

@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../../styles/variables.scss";
 
 .companyInfo {
   color: #383838;
@@ -6,9 +6,8 @@
   padding: 30px;
   // margin-bottom: 100px;
 
-  @media (max-width:$break-sm) {
+  @media (max-width: $break-sm) {
     padding: 30px 10px;
-
   }
 
   .title {
@@ -16,9 +15,8 @@
     font-weight: bold;
     line-height: 2.3;
 
-    @media (max-width:$break-sm) {
+    @media (max-width: $break-sm) {
       font-size: 12px;
-
     }
   }
 
@@ -28,9 +26,8 @@
     line-height: 2;
     margin-bottom: 10px;
 
-    @media (max-width:$break-sm) {
+    @media (max-width: $break-sm) {
       font-size: 14px;
-
     }
   }
 

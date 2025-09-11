@@ -2,13 +2,13 @@ import React, { useContext, useEffect, useState } from "react";
 import Head from "next/head";
 import { Spinner } from "react-bootstrap";
 import styles from "./SignInSuccess.module.scss";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import withLayout from "~/utils/withLayout";
 import withAuth from "~/utils/withAuth";
 import { useRouter } from "next/navigation";
 
 function SignInSuccess() {
-  const { getOnboardingStatus } = useContext(UserContext);
+  const { getOnboardingStatus } = useUserStore();
   const router = useRouter();
   const [status, setStatus] = useState("");
 

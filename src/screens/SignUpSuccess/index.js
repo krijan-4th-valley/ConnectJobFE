@@ -1,3 +1,4 @@
+"use client";
 import React, { useEffect } from "react";
 import Head from "next/head";
 import Link from "next/link";
@@ -10,23 +11,25 @@ import { useRouter } from "next/navigation";
 
 function Page() {
   const router = useRouter();
-  const { ref } = router.query;
+  // const { ref } = router.query;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const goToConfirmEmail = () => {
-    if (ref) {
-      router.push({
-        pathname: "/confirm-email",
-        query: {
-          ref: router.query.ref,
-        },
-      });
-    } else {
-      router.push("/confirm-email");
-    }
+    router.push("/confirm-email");
+
+    // if (ref) {
+    //   router.push({
+    //     pathname: "/confirm-email",
+    //     query: {
+    //       // ref: router.query.ref,
+    //     },
+    //   });
+    // } else {
+    //   router.push("/confirm-email");
+    // }
   };
 
   return (

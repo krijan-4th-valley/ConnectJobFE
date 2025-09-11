@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import "~/mixins.scss.scss";
 
 .pageContent {
@@ -9,7 +9,7 @@
   font-size: 35px;
   font-weight: bold;
   text-align: center;
-  color: $primaryColor;
+  color: $primary-color;
   margin: 75px 0 30px;
 
   @media (max-width: $break-sm) {

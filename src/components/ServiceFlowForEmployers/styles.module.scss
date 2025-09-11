@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
 
 .ServiceFlow {
@@ -54,7 +54,7 @@
   min-width: 249px;
   height: 269px;
   background: #ffffff;
-  color: $primaryColor;
+  color: $primary-color;
   box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
   border-radius: 18px;
 
@@ -76,7 +76,7 @@
 }
 
 .image:hover {
-  background: $primaryColor;
+  background: $primary-color;
   color: #ffffff;
 }
 
@@ -87,7 +87,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background-color: $primaryColor;
+  background-color: $primary-color;
   text-align: center;
   color: #ffffff;
   font-size: 20px;
@@ -113,7 +113,7 @@
 
 .image:hover .circle {
   background-color: #ffffff;
-  color: $primaryColor;
+  color: $primary-color;
 }
 
 .iconDiv {

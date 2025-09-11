@@ -1,6 +1,5 @@
 import classNames from "classnames";
 import styles from "./ConnectJobFeature.module.scss";
-// import NewLineToBr from "../NewLineToBr";
 import { useTranslation } from "react-i18next";
 
 const ConnectJobFeature = (props) => {

@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../styles/variables.scss";
 
 .gridConatiner {
     display: grid;
@@ -35,7 +35,7 @@
 
     .unactive {
         /* Add your active tab styles here */
-        background-color: #FAFAFA;
+        background-color: #fafafa;
         font-weight: bold;
         font-size: 18px;
 
@@ -45,7 +45,7 @@
     }
 
     .gridItem:not(:last-child)::after {
-        content: '';
+        content: "";
         position: absolute;
         top: 0;
         right: 0;

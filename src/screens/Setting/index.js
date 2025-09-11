@@ -1,14 +1,14 @@
 import classnames from "classnames";
 import Head from "next/head";
 import Link from "next/link";
-import { useContext, useEffect } from "react";
-import UserContext from "~/context/UserContext";
+import { useEffect } from "react";
+import { useUserStore } from "~/store";
 import withAuth from "~/utils/withAuth";
 import withLayout from "~/utils/withLayout";
 import styles from "./Setting.module.scss";
 
 function Page() {
-  const { checkStatus } = useContext(UserContext);
+  const { checkStatus } = useUserStore();
   // Check Onboarding Status
   useEffect(() => {
     checkStatus();

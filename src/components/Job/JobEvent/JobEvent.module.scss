@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../styles/variables.scss";
 
 .jobColumn {
   color: $black;
@@ -17,7 +17,6 @@
     padding-top: 30px;
 
     .cardList {
-
       // padding-bottom: 30px;
       @media screen and (max-width: $break-md) {
         padding-bottom: 30px;
@@ -58,12 +57,12 @@
 
       &:hover {
         .cardContent {
-          background-color: $primaryColor;
+          background-color: $primary-color;
           // background: rgb(235, 81, 14);
           // background: radial-gradient(circle, rgba(235, 81, 14, 1) 50%, rgba(236, 95, 13, 0.6475840336134453) 100%);
           transform: translateY(-5px);
           box-shadow: 0px 10px 20px 2px rgba(0, 0, 0, 0.25);
-          
+
           span:first-child {
             color: $white;
           }

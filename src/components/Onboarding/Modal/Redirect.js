@@ -1,11 +1,11 @@
 import { useRouter } from "next/navigation";
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { Button } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 
 function ModalRedirect({ showOnboardingRedirectModal, handleModalClose }) {
-  const { getOnboardingStatus } = useContext(UserContext);
+  const { getOnboardingStatus } = useUserStore();
   const router = useRouter();
   const [status, setStatus] = useState("");
 

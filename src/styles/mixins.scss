@@ -61,9 +61,7 @@
         @media screen and (min-width: $break-xs) and (max-width: $break-md) {
             padding-bottom: 40px;
         }
-    }
-
-    @else if $paddingBottom ==40px {
+    } @else if $paddingBottom ==40px {
         @media screen and (max-width: $break-xs) {
             padding-bottom: 15px;
         }
@@ -71,9 +69,7 @@
         @media screen and (min-width: $break-xs) and (max-width: $break-md) {
             padding-bottom: 25px;
         }
-    }
-
-    @else if $paddingBottom ==25px {
+    } @else if $paddingBottom ==25px {
         @media screen and (max-width: $break-xs) {
             padding-bottom: 5px;
         }
@@ -81,9 +77,7 @@
         @media screen and (min-width: $break-xs) and (max-width: $break-md) {
             padding-bottom: 15px;
         }
-    }
-
-    @else {
+    } @else {
         padding-bottom: $paddingBottom;
     }
 }
@@ -119,7 +113,6 @@
     @media (max-width: $break-xs) {
         margin: 60px 0 45px;
     }
-
 }
 
 @mixin textNoteBig {

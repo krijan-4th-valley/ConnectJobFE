@@ -6,7 +6,7 @@ import Modal from "react-bootstrap/Modal";
 import { useTranslation } from "react-i18next";
 import Skeleton from "react-loading-skeleton";
 import "react-multi-carousel/lib/styles.css";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import useDateMemo from "~/hook/useDateMemo";
 import { notificationData } from "~/mockup/notification";
 import Checkbox from "../Fields/Checkbox";
@@ -42,7 +42,7 @@ const DateMemo = (props) => {
     "FAIR_EVENT",
   ];
   if (!job) return null;
-  const { signedIn } = useContext(UserContext);
+  const { signedIn } = useUserStore();
   const {
     id,
     customText6,
@@ -382,10 +382,8 @@ const DateMemo = (props) => {
                       {!signedIn ? (
                         <>
                           Apply from Connect Job,{" "}
-                          <Link href="/?showModal=signUp">
-                            <a target="_blank">
-                              <u>Register for Free!</u>
-                            </a>
+                          <Link href="/?showModal=signUp" target="_blank">
+                            <u>Register for Free!</u>
                           </Link>
                         </>
                       ) : (

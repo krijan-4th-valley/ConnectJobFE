@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useContext, useEffect, useState } from "react";
 import Spinner from "react-bootstrap/Spinner";
 import XDate from "xdate";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import useListJobSubmission from "~/hook/useListJobSubmission";
 import { getJobOrder } from "~/services/searchJob";
 import withAuth from "~/utils/withAuth";
@@ -12,7 +12,7 @@ import withLayout from "~/utils/withLayout";
 import styles from "./styles.module.scss";
 
 function Page() {
-  const { attributes, checkStatus } = useContext(UserContext);
+  const { attributes, checkStatus } = useUserStore();
   const [url, setUrl] = useState({});
 
   const where = attributes?.id ? `candidate = ${attributes?.id}` : undefined;
@@ -159,12 +159,11 @@ function Page() {
                 <div className={classNames(styles.second)}>
                   <Link
                     href={`/${url[item?.jobOrder?.id]}/${item?.jobOrder?.id}`}
+                    className={styles.secondDecor}
                   >
-                    <a className={styles.secondDecor}>
-                      <span className="w-100 word-break text-wrap">
-                        {item?.jobOrder?.title ?? ""}
-                      </span>
-                    </a>
+                    <span className="w-100 word-break text-wrap">
+                      {item?.jobOrder?.title ?? ""}
+                    </span>
                   </Link>
                 </div>
                 <div className={classNames(styles.third)}>
@@ -190,4 +189,5 @@ function Page() {
     </>
   );
 }
+
 export default withAuth(withLayout(Page), true, true);

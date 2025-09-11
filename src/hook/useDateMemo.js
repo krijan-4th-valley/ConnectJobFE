@@ -1,7 +1,7 @@
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { searchJobOrder } from "~/services/searchJob";
 import XDate from "xdate";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import { getListJobSubmission } from "~/services/getdata";
 
 const eventList = ["CASUAL_EVENT", "TALK_SESSION_EVENT", "SELECTION_EVENT"];
@@ -11,7 +11,7 @@ export default function useDateMemo(job) {
   const [error, setError] = useState(undefined);
   const [dateMemos, setDateMemos] = useState([]);
 
-  const { attributes } = useContext(UserContext);
+  const { attributes } = useUserStore();
 
   useEffect(() => {
     const getDate = (startDate, endDate) => {

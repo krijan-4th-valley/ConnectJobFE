@@ -1,11 +1,11 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .titlePage {
   font-size: 40px;
   font-weight: bold;
   line-height: 1.2;
   text-align: center;
-  color: $primaryColor;
+  color: $primary-color;
   margin: 67px 0;
   @media (max-width: $break-md) {
     font-size: 25px;
@@ -30,8 +30,8 @@
 }
 
 .btnNext {
-  background-color: $primaryColor;
-  border-color: $primaryColor;
+  background-color: $primary-color;
+  border-color: $primary-color;
   color: #ffffff;
   text-transform: capitalize;
   width: 100%;
@@ -57,14 +57,14 @@
   &:focus,
   &:hover {
     color: #ffffff;
-    background-color: $primaryColor;
-    border-color: $primaryColor;
+    background-color: $primary-color;
+    border-color: $primary-color;
   }
 }
 
 .btnConfirm {
-  background-color: $primaryColor;
-  border-color: $primaryColor;
+  background-color: $primary-color;
+  border-color: $primary-color;
   color: #ffffff;
   text-transform: capitalize;
   width: 100%;
@@ -86,8 +86,8 @@
   &:focus,
   &:hover {
     color: #ffffff;
-    background-color: $primaryColor;
-    border-color: $primaryColor;
+    background-color: $primary-color;
+    border-color: $primary-color;
   }
 }
 

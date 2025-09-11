@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../styles/variables.scss";
 
 .seminar {
     .image {
@@ -10,7 +10,7 @@
             width: 15rem;
         }
 
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             height: 6rem;
             width: 8rem;
         }
@@ -40,11 +40,8 @@
     }
 
     .sup_cards {
-
         padding: 1rem;
         background: #f7f7f7;
-
-
 
         .sup_card {
             padding-bottom: 1.3rem;
@@ -70,6 +67,4 @@
             }
         }
     }
-
-
 }

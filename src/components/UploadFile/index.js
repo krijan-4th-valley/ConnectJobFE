@@ -6,7 +6,7 @@ import { API, Auth } from "aws-amplify";
 import * as R from "ramda";
 import Spinner from "react-bootstrap/Spinner";
 
-import FilePickerContext from "~/context/FilePicker";
+import { useFilePickerStore } from "~/store";
 import styles from "./UploadFile.module.scss";
 import { putFile } from "~/services/postData";
 
@@ -20,7 +20,7 @@ const UploadFile = (props) => {
       reader.onerror = (error) => reject(error);
     });
 
-  const { cvFiles, setCVFiles } = useContext(FilePickerContext);
+  const { cvFiles, setCVFiles } = useFilePickerStore();
   const inputFile = useRef(null);
 
   const upload = useCallback(async (filePick) => {

@@ -10,8 +10,7 @@ import { toast } from "react-toastify";
 import * as yup from "yup";
 import FieldInput from "~/components/Fields/FieldInput";
 import * as constant from "~/constant";
-import FieldInputContext from "~/context/FieldInput";
-import ProfileContext from "~/context/Profile";
+import { useFieldInputStore, useProfileStore } from "~/store";
 import useListOptionsMasterDb from "~/hook/useListOptionsMasterDb";
 import { getFullName } from "~/utils/transferName";
 import ConfirmationModal from "../ModalProfileSave";
@@ -79,7 +78,7 @@ function FormMemberData({
   );
 
   const [loading, setLoading] = useState(false);
-  const { setVisibleModal } = useContext(ProfileContext);
+  const { setVisibleModal } = useProfileStore();
 
   useEffect(() => {
     if (dirty === false && !R.isEmpty(attributes)) {
@@ -1140,12 +1139,18 @@ function FormMemberData({
     return null; // No next tab for "Job Preferences"
   };
 
+  const { setFormik } = useFieldInputStore();
+
+  useEffect(() => {
+    setFormik(formik);
+  }, [formik, setFormik]);
+
   return (
     <>
       {loadingState ? (
         <Skeleton height={800} width="100%" />
       ) : (
-        <FieldInputContext.Provider value={formik}>
+        <>
           <div className={styles.tabContainer}>
             <button
               className={classnames(styles.tabButton, {
@@ -1273,7 +1278,7 @@ function FormMemberData({
             note=" Note: Once saved, this action cannot be undone. You will need to
                     contact the support team."
           />
-        </FieldInputContext.Provider>
+        </>
       )}
     </>
   );

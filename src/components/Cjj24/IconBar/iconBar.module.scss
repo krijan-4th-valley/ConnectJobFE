@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../styles/variables.scss";
 
 .icon_bar {
     position: fixed;
@@ -9,14 +9,14 @@
     -ms-transform: translateY(-50%);
     z-index: 1000;
     border-radius: 50%;
-    @media (max-width: $min) {
+    @media (max-width: $break-lg) {
         top: 60%;
     }
     .social_link {
         height: 25px;
         width: 25px;
         margin: 0.5rem;
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             height: 40px;
             width: 40px;
         }
@@ -41,7 +41,7 @@
         &:hover {
             transform: scale(1.12);
         }
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             height: 35px;
             width: 35px;
             font-size: 1.2rem;
@@ -54,7 +54,7 @@
     .facebook {
         background: #3b5998;
         padding-left: 0.6rem;
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             padding-left: 0.45rem;
         }
     }
@@ -62,21 +62,21 @@
     .instagram {
         background-color: #e4405f;
         padding-left: 0.76rem;
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             padding-left: 0.5rem;
         }
     }
     .linkedIn {
         background-color: #0077b5;
         padding-left: 0.76rem;
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             padding-left: 0.5rem;
         }
     }
     .link {
         background-color: #ffffff;
         padding-left: 0.7rem;
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             padding-left: 0.5rem;
         }
     }

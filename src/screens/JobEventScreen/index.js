@@ -1,8 +1,9 @@
+"use client";
 import classNames from "classnames";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useContext } from "react";
+import React from "react";
 import { Button } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 import Breadcrumbs from "~/components/Breadcrumbs";
@@ -14,7 +15,7 @@ import NewLineToBr from "~/components/NewLineToBr";
 import NowFeature from "~/components/NowFeature";
 import ScrollToSpecificId from "~/components/ScrollToSpecificId";
 import { jobEventType } from "~/constant";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 import { getContentData } from "~/mockup/jobEvent";
 import withAuth from "~/utils/withAuth";
 import withLayout from "~/utils/withLayout";
@@ -22,20 +23,13 @@ import styles from "./JobEventScreen.module.scss";
 import FeaturedJobs from "~/components/FeaturedJobs";
 import { getTitleAndDescription } from "./constant";
 import { newLineBreakData } from "~/utils/util";
-// import CalendarView from "~/components/Calendar";
-// import moment from "moment";
-// import { getJobOrderLink } from "~/utils/util";
 
-const JobEventScreen = () => {
+const JobEventScreen = ({ type }) => {
   const router = useRouter();
   const { t } = useTranslation();
-  const { type } = router.query;
   const typeIdx = jobEventType.findIndex((element) => element === type);
-  const { signedIn } = useContext(UserContext);
-  // const [modal, setModal] = useState(false);
-  // const [event, setEvent] = useState(undefined);
-  // const [click, setClick] = useState(false);
-  // const [link, setLink] = useState("");
+  const { signedIn } = useUserStore();
+
   const { title, description } = getTitleAndDescription(type);
 
   const foreignStudentLivingAbroadContent = getContentData(
@@ -306,77 +300,10 @@ const JobEventScreen = () => {
       >
         <Faq fresherSectionData={isFresherInJapan?.faq} isFresher={true} />
       </section>
-      {/* ------------------------Calendar------------------------------------------ */}
-      {/* {jobs && (
-        <section
-          id="calendar"
-          style={{ marginBottom: "100px" }}
-          className={classNames(
-            "container-padding",
-            styles.sectionJobEventScreen
-          )}
-        >
-          <CalendarView
-            jobs={jobs}
-            modalView={(e) => {
-              setModal(true);
-              setEvent(e);
-            }}
-            click={click}
-            setClick={setClick}
-          />
-        </section>
-      )}
-      <Modal show={modal} onHide={() => setModal(false)} centered>
-        <Modal.Body className="p-4">
-          <div class="modal-header">
-            <h4 class="modal-title">{event?.title}</h4>
-            <button
-              type="button"
-              class="close"
-              data-dismiss="modal"
-              aria-label="Close"
-              onClick={() => setModal(false)}
-            >
-              <span aria-hidden="true">&times;</span>
-            </button>
-          </div>
-
-          <div className="p-2">
-            <div
-              className="d-flex mt-3"
-              style={{ justifyContent: "space-around" }}
-            >
-              <span>
-                <h6 style={{ fontSize: "14px", fontWeight: "bold" }}>
-                  Event Location
-                </h6>
-                <p style={{ fontSize: "13px" }}>{event?.location} </p>
-              </span>
-              <span>
-                <h6 style={{ fontSize: "14px", fontWeight: "bold" }}>
-                  Application Deadline
-                </h6>
-                <p style={{ fontSize: "13px" }}>
-                  {moment(event?.endDate)?.format("YYYY-MM-DD")}{" "}
-                </p>
-              </span>
-            </div>
-
-            <hr />
-            <div className="d-flex justify-content-center">
-              <span>
-                <Link href={link}>
-                  <Button>View Event</Button>
-                </Link>
-              </span>
-            </div>
-          </div>
-        </Modal.Body>
-      </Modal> */}
     </>
   );
 };
 
 const headerType = "overlay";
-export default withAuth(withLayout(JobEventScreen, headerType), false);
+export default withLayout(JobEventScreen, headerType);
+// export default withAuth(withLayout(JobEventScreen, headerType), false);

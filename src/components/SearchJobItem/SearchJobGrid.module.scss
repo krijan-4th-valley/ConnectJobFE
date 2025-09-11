@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .searchJobItem {
     border: 1px solid #d1d1d1;
@@ -16,7 +16,7 @@
         border: 1px solid #fff;
     }
     &:hover .jobShortDesc {
-        color: $primaryColor;
+        color: $primary-color;
     }
     &:hover .btnDetail {
         opacity: 1;
@@ -70,7 +70,7 @@
         &::-webkit-scrollbar-thumb {
             border-radius: 10px;
             -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-            background-color: $primaryColor;
+            background-color: $primary-color;
         }
         @media (max-width: $break-md) {
             font-size: 0.75rem;

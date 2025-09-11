@@ -1,8 +1,8 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
 
 .container {
-  font-family:$fontBold;
+  font-family: $fontBold;
 }
 
 .title {
@@ -78,7 +78,7 @@
       }
       .img {
         width: 85%;
-        border: 1px solid $primaryColor;
+        border: 1px solid $primary-color;
 
         @media (max-width: $break-xs) {
           width: 100%;
@@ -102,7 +102,7 @@
           text-align: center;
           font-weight: bold;
           text-decoration: underline;
-          color: $primaryColor;
+          color: $primary-color;
         }
       }
       .contact {
@@ -154,7 +154,7 @@
   .formInput {
     background: rgba(#000, 0.02);
     border: none;
-    border-bottom: 3px solid $primaryColor;
+    border-bottom: 3px solid $primary-color;
     width: 100%;
     font-size: 2vh;
     outline: 0;
@@ -172,7 +172,7 @@
       background: rgba(#000, 0.04);
     }
     &:focus {
-      border-bottom: 5px solid $primaryColor;
+      border-bottom: 5px solid $primary-color;
       outline: none;
     }
   }
@@ -258,7 +258,7 @@
 
     &::before {
       background: #fff;
-      border: 1px solid $primaryColor;
+      border: 1px solid $primary-color;
       content: "";
       display: block;
       height: 16px;
@@ -283,8 +283,8 @@
     }
 
     &::after {
-      border-right: 3px solid $primaryColor;
-      border-bottom: 3px solid $primaryColor;
+      border-right: 3px solid $primary-color;
+      border-bottom: 3px solid $primary-color;
       content: "";
       display: block;
       height: 11px;
@@ -347,7 +347,7 @@
   display: inline-block;
   border-radius: 20.7px;
   text-align: left;
-  background-color: $primaryColor;
+  background-color: $primary-color;
   font-size: 2.6vh;
   height: 6.5vh;
   color: #fff;

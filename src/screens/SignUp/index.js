@@ -15,10 +15,10 @@ import styles from "./SignUp.module.scss";
 import withLayout from "~/utils/withLayout";
 import withAuth from "~/utils/withAuth";
 import Checkbox from "~/components/Fields/Checkbox";
-import UserContext from "~/context/UserContext";
+import { useUserStore } from "~/store";
 
 function Page() {
-  const { checkUser } = useContext(UserContext);
+  const { checkUser } = useUserStore();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -218,10 +218,12 @@ function Page() {
             />
             <div className={styles.agreeTermsLabel}>
               <span>{"I agree to the "}</span>
-              <Link href="/term-of-use/en">
-                <a target="_blank" className={styles.agreeTermsLabelLink}>
-                  {"Terms of Use "}
-                </a>
+              <Link
+                href="/term-of-use/en"
+                target="_blank"
+                className={styles.agreeTermsLabelLink}
+              >
+                {"Terms of Use "}
               </Link>
               <span>{"and "}</span>
               <a
@@ -232,10 +234,12 @@ function Page() {
                 {"Privacy Policy."}
               </a>
               <br />
-              <Link href="/term-of-use/ja">
-                <a target="_blank" className={styles.agreeTermsLabelLink}>
-                  {"利用規約"}
-                </a>
+              <Link
+                href="/term-of-use/ja"
+                target="_blank"
+                className={styles.agreeTermsLabelLink}
+              >
+                {"利用規約"}
               </Link>
               <span>{"と"}</span>
               <a

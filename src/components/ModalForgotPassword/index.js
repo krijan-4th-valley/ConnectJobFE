@@ -5,14 +5,16 @@ import classnames from "classnames";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import Spinner from "react-bootstrap/Spinner";
-import { Auth } from "aws-amplify";
+import { forgotPassword } from "aws-amplify/auth";
 import cookies from "js-cookie";
+// Ensure Amplify is configured
+import "../../lib/amplify-client";
 
 import styles from "./styles.module.scss";
-import HeaderContext from "~/context/Header";
+import { useHeaderStore } from "~/store";
 
 function ModalForgotPassword() {
-  const { visibleModalFPW, setVisibleModalFPW } = useContext(HeaderContext);
+  const { visibleModalFPW, setVisibleModalFPW } = useHeaderStore();
   const [loading, setLoading] = useState(false);
   const [requestSuccess, setRequestSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -37,7 +39,7 @@ function ModalForgotPassword() {
   const onSubmit = async ({ email }) => {
     setLoading(true);
     try {
-      let res = await Auth.forgotPassword(email);
+      let res = await forgotPassword({ username: email });
       if (res) {
         setRequestSuccess(true);
         setLoading(false);

@@ -1,4 +1,4 @@
-@import "./variables.scss";
+@import "../src/styles/variables.scss";
 @import "react-big-calendar/lib/sass/styles";
 
 $theme-colors: (
@@ -229,7 +229,7 @@ a {
   line-height: normal;
   color: #3174ad;
 
-  @media (max-width:768px) {
+  @media (max-width: 768px) {
     font-size: 60% !important;
   }
 }
@@ -278,10 +278,10 @@ a {
 }
 
 .form-control {
-  @media (max-width:424px) {
+  @media (max-width: 424px) {
     padding: 0px;
   }
-  @media (max-width:768px) {
-    padding: 0.275rem 0.4rem
+  @media (max-width: 768px) {
+    padding: 0.275rem 0.4rem;
   }
 }

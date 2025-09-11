@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../styles/variables.scss";
 
 .service2 {
     .border_box {
@@ -23,7 +23,7 @@
             height: 8rem;
             width: 15rem;
         }
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             height: 6rem;
             width: 8rem;
         }
@@ -59,7 +59,7 @@
             }
             .number {
                 position: absolute;
-                background: $primaryColor;
+                background: $primary-color;
                 width: 6.5rem;
                 height: 6.5rem;
                 border-radius: 50%;
@@ -81,7 +81,7 @@
                     padding: 1rem;
                     line-height: 35px;
                     text-align: center;
-                    @media (max-width: $min) {
+                    @media (max-width: $break-lg) {
                         font-size: 1rem;
                         padding: 0.5rem;
                         line-height: 25px;
@@ -112,7 +112,7 @@
             .list2 {
                 font-size: 1rem;
             }
-            @media (max-width: $min) {
+            @media (max-width: $break-lg) {
                 padding: 1rem;
                 line-height: 25px;
 

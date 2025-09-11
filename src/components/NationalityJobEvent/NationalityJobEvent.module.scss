@@ -1,15 +1,15 @@
-@import "~/variables.scss";
-@import "~/mixins.scss";
+@import "../../styles/variables.scss";
+
 
 .sectionBackground {
-  @include sectionBackground(100px);
+  /* @include sectionBackground(100px) */;
   margin-bottom: 100px;
 
   h2 {
-    @include h2(32px);
+    /* @include h2(32px) */;
   }
 
   .one {
-    @include one(55px);
+    /* @include one(55px) */;
   }
 }

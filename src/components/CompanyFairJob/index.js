@@ -1,5 +1,4 @@
 import React, { useState, useMemo } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import styles from "./CompanyFairJob.module.scss";
 import classNames from "classnames";
 import Link from "next/link";
@@ -9,7 +8,6 @@ import useListEntityFile from "~/hook/useListEntityFile";
 import useListJobOrder from "~/hook/useListJobOrder";
 
 const CompanyFairJob = (props) => {
-  const dispatch = useDispatch();
   const { jobs } = props;
   const [open, setOpen] = useState(false);
 
@@ -32,15 +30,13 @@ const CompanyFairJob = (props) => {
           {job.title}
         </div>
         <Link href={`/job-detail/${job.id}`}>
-        <div className="col-12 col-md-3">
-          
+          <div className="col-12 col-md-3">
             <button
               className={classNames(styles.seeDetail, "btn-block-md-down")}
             >
               <span>See Detail</span>
             </button>
-          
-        </div>
+          </div>
         </Link>
       </div>
     </div>

@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
 
 .itemBox {
@@ -61,7 +61,7 @@
     &::-webkit-scrollbar-thumb {
       border-radius: 10px;
       -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-      background-color: $primaryColor;
+      background-color: $primary-color;
     }
 
     p {
@@ -168,7 +168,8 @@
       }
     }
 
-    img {}
+    img {
+    }
 
     @media (max-width: $break-sm) {
       width: 100% !important;
@@ -184,7 +185,6 @@
   }
 
   .rightBox {
-
     // position: relative;
     .buttonDetail {
       border: 2px solid #eb501e;
@@ -218,13 +218,13 @@
   padding: 6px 16px;
   border-radius: 6px;
   margin-top: 10px;
-  background-color: $primaryColor;
+  background-color: $primary-color;
   color: #ffffff;
   white-space: nowrap;
   opacity: 0;
   font-family: $fontBold;
   cursor: pointer;
-  border: 2px solid $primaryColor;
+  border: 2px solid $primary-color;
   -webkit-transition: all 0.3s;
   -moz-transition: all 0.3s;
   -o-transition: all 0.3s;

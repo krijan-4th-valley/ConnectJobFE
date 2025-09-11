@@ -1,23 +1,34 @@
-import { Auth } from "aws-amplify";
+import { signOut } from "aws-amplify/auth";
 import classnames from "classnames";
+// Ensure Amplify is configured
+import "../../lib/amplify-client";
 import Link from "next/link";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { IoMdArrowDropdown } from "react-icons/io";
 import ModalAlterConfirmEmail from "~/components/ModalAlterConfirmEmail";
 import ModalForgotPassword from "~/components/ModalForgotPassword";
 import ModalSignIn from "~/components/ModalSignIn";
 import ModalSignUp from "~/components/ModalSignUp";
-import HomeContext from "~/context/Header";
-import UserContext from "~/context/UserContext";
+import { useHeaderStore, useUserStore } from "~/store";
 import { service, needHelp } from "../Header";
 import LanguageTranslation from "../LanguageTranslation";
 import UserProfile from "../UserProfile";
 import styles from "./MobileNav.module.scss";
 
 function MobileNav({ ProfileType }) {
-  const { signedIn, checkUser, clearCandidateData } = useContext(UserContext);
+  const { signedIn, checkUser, clearCandidateData } = useUserStore();
+  const {
+    visibleModalSignIn,
+    setVisibleModalSignIn,
+    visibleModalSignUp,
+    setVisibleModalSignUp,
+    visibleModalFPW,
+    setVisibleModalFPW,
+    visibleModalResend,
+    setVisibleModalResend,
+  } = useHeaderStore();
   const [click, setClick] = useState(false);
   const [show, setShow] = useState(""); // Tracks which submenu is open
   const [activeSubmenu, setActiveSubmenu] = useState(""); // Tracks which specific submenu (junior, midcareer, etc.) is open
@@ -25,11 +36,6 @@ function MobileNav({ ProfileType }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-
-  const [visibleModalSignIn, setVisibleModalSignIn] = useState(false);
-  const [visibleModalSignUp, setVisibleModalSignUp] = useState(false);
-  const [visibleModalFPW, setVisibleModalFPW] = useState(false);
-  const [visibleModalResend, setVisibleModalResend] = useState(false);
 
   const handleClick = (item) => {
     setClick(false); // Close menu
@@ -50,20 +56,10 @@ function MobileNav({ ProfileType }) {
 
   const handleLogout = async () => {
     clearCandidateData();
-    await Auth.signOut();
+    await signOut();
     await checkUser();
   };
 
-  const homeContextValue = {
-    visibleModalSignIn,
-    setVisibleModalSignIn,
-    visibleModalFPW,
-    setVisibleModalFPW,
-    visibleModalSignUp,
-    setVisibleModalSignUp,
-    visibleModalResend,
-    setVisibleModalResend,
-  };
   // Hide header logo for METI-related jobs
   const HeaderLogo = () => {
     const id = searchParams.get("id");
@@ -88,7 +84,7 @@ function MobileNav({ ProfileType }) {
     );
   };
   return (
-    <HomeContext.Provider value={homeContextValue}>
+    <>
       <div className={classnames(styles.header)}>
         <div
           className={classnames(
@@ -304,7 +300,7 @@ function MobileNav({ ProfileType }) {
           <ModalAlterConfirmEmail />
         </>
       )}
-    </HomeContext.Provider>
+    </>
   );
 }
 

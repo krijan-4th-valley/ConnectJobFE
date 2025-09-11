@@ -1,11 +1,9 @@
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
 import styles from "./OurFeature.module.scss";
 import classNames from "classnames";
 import { ourFeatures } from "~/constant";
 
 const OurFeature = (props) => {
-  const dispatch = useDispatch();
   const { typeIdx } = props;
   const features = ourFeatures[typeIdx];
 

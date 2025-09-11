@@ -4,19 +4,20 @@ import Spinner from "react-bootstrap/Spinner";
 import classnames from "classnames";
 import { useFormik } from "formik";
 import * as yup from "yup";
-import { Auth } from "aws-amplify";
+import { signIn, confirmSignIn, getCurrentUser } from "aws-amplify/auth";
 import { toast } from "react-toastify";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import cookies from "js-cookie";
 import styles from "./styles.module.scss";
-import HeaderContext from "~/context/Header";
-import UserContext from "~/context/UserContext";
+import { useHeaderStore, useUserStore } from "~/store";
 import {
   AiFillCloseCircle,
   AiFillEye,
   AiFillEyeInvisible,
 } from "react-icons/ai";
 import { BsAsterisk } from "react-icons/bs";
+// Ensure Amplify is configured
+import "../../lib/amplify-client";
 
 function ModalSignIn() {
   const {
@@ -25,9 +26,8 @@ function ModalSignIn() {
     setVisibleModalFPW,
     setVisibleModalSignUp,
     setVisibleModalResend,
-  } = useContext(HeaderContext);
-  const { checkStatus, getCandidateLoginData, checkUser } =
-    useContext(UserContext);
+  } = useHeaderStore();
+  const { checkStatus, getCandidateLoginData, checkUser } = useUserStore();
   const [loading, setLoading] = useState(false);
   const [show, setShow] = useState(false);
   const router = useRouter();
@@ -56,39 +56,61 @@ function ModalSignIn() {
       }),
     []
   );
-  const onSubmit = async ({ email, password }) => {
+  const onSubmit = async ({
+    email,
+    password,
+  }: {
+    email: string;
+    password: string;
+  }) => {
     setLoading(true);
     try {
-      let user = await Auth.signIn(email, password);
-      if (user.challengeName === "NEW_PASSWORD_REQUIRED") {
-        await Auth.completeNewPassword(user, password);
-        await Auth.signIn(email, password);
+      let user = await signIn({ username: email, password });
+      console.log("user", user);
+      if (
+        user.nextStep.signInStep ===
+        "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED"
+      ) {
+        await confirmSignIn({ challengeResponse: password });
+        user = await signIn({ username: email, password });
       }
       if (user) {
-        await getCandidateLoginData();
-        await checkStatus();
-        await checkUser();
-
-        setVisibleModalSignIn(false);
-        const ref = searchParams.get("ref");
-        if (ref) {
-          router.push(ref);
-        } else {
-          router.push(pathname);
+        // User is already authenticated after successful sign in
+        // In v6, we can use getCurrentUser() if we need to verify the current user
+        try {
+          const currentUser = await getCurrentUser();
+          console.log("Current authenticated user:", currentUser);
+        } catch (error) {
+          console.log("No current user found:", error);
         }
       }
+      console.log("user", user);
+      // if (user) {
+      //   await getCandidateLoginData();
+      //   await checkStatus();
+      //   await checkUser();
+
+      //   setVisibleModalSignIn(false);
+      //   const ref = searchParams.get("ref");
+      //   if (ref) {
+      //     router.push(ref);
+      //   } else {
+      //     router.push(pathname);
+      //   }
+      // }
     } catch (error) {
-      console.log(error);
+      console.log(error, "error");
       setLoading(false);
-      toast.error(error?.message ?? "", {
-        position: toast.POSITION.TOP_RIGHT,
-        style: { marginTop: "40px" },
-      });
-      if (error.code === "UserNotConfirmedException") {
-        cookies.set("email", email, { expires: 1 });
-        setVisibleModalSignIn(false);
-        setVisibleModalResend(true);
-      }
+      //       toast.error(error?.message ?? "", {
+      //   position: toast.POSITION.TOP_RIGHT,
+      //   style: { marginTop: "40px" },
+      // });
+      // toast.error(error?.message ?? "", {
+      // if (error.code === "UserNotConfirmedException") {
+      //   cookies.set("email", email, { expires: 1 });
+      //   setVisibleModalSignIn(false);
+      //   setVisibleModalResend(true);
+      // }
     }
   };
 
@@ -118,7 +140,7 @@ function ModalSignIn() {
     resetForm();
   };
 
-  const handleForgotPassword = (e) => {
+  const handleForgotPassword = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setVisibleModalFPW(true);
     setVisibleModalSignIn(false);
@@ -127,7 +149,7 @@ function ModalSignIn() {
     resetForm();
   };
 
-  const handleSignUp = (e) => {
+  const handleSignUp = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setVisibleModalFPW(false);
     setVisibleModalSignIn(false);
@@ -136,7 +158,7 @@ function ModalSignIn() {
     resetForm();
   };
 
-  const handleSignIn = (e) => {
+  const handleSignIn = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     validateForm();
     if (!isValid) return;
@@ -145,17 +167,17 @@ function ModalSignIn() {
 
   useEffect(() => {
     if (!visibleModalSignIn) return;
-    const listener = (event) => {
+    const listener = (event: KeyboardEvent) => {
       if (event.code === "Enter" || event.code === "NumpadEnter") {
         console.log("ModalSignIn... Enter key was pressed. Run your function.");
-        handleSignIn(event);
+        handleSubmit();
       }
     };
     document.addEventListener("keydown", listener);
     return () => {
       document.removeEventListener("keydown", listener);
     };
-  }, [visibleModalSignIn]);
+  }, [visibleModalSignIn, handleSubmit]);
 
   return (
     <Modal
@@ -163,10 +185,10 @@ function ModalSignIn() {
       onHide={handleClose}
       centered
       animation={false}
-      contentClassName={styles.modalContent}
+      contentClassName={styles.modalContent || ""}
     >
       <Modal.Body className="p-0">
-        <form onSubmit={handleSignIn}>
+        <form onSubmit={handleSubmit}>
           <div className={classnames(styles.loginHeader)}>
             <img
               src={`${process.env.NEXT_PUBLIC_RESOURCE_DOMAIN}/cjj24/logo.png`}

@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../styles/variables.scss";
 
 .outerConatiner {
   height: 75vh;
@@ -25,7 +25,6 @@
         padding: 20px 0px;
       }
     }
-
   }
 
   .linkButton {
@@ -34,8 +33,6 @@
     text-decoration: underline;
     cursor: pointer;
   }
-
-
 }
 
 /* Media query for mobile devices */
@@ -69,4 +66,5 @@
 }
 
 /* Media query for tablets devices */
-@media screen and (max-width: $break-lg) {}
+@media screen and (max-width: $break-lg) {
+}

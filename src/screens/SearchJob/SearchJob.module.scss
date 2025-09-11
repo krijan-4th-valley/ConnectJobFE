@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 
 .container {
   margin-bottom: 40px;
@@ -128,7 +128,6 @@
   @media screen and (max-width: $break-xs) {
     width: 100%;
     padding-right: 0px;
-    
   }
 }
 

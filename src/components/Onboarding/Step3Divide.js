@@ -8,8 +8,7 @@ import { toast } from "react-toastify";
 import * as yup from "yup";
 import FieldInput from "~/components/Fields/FieldInput";
 import * as constant from "~/constant";
-import FieldInputContext from "~/context/FieldInput";
-import OnboardingContext from "~/context/Onboarding";
+import { useFieldInputStore, useOnboardingStore } from "~/store";
 import { subcategoriesData } from "~/components/Fields/FieldInput";
 import styles from "./Onboarding.module.scss";
 
@@ -30,8 +29,7 @@ const categories = [
 
 function StepNew() {
   const router = useRouter();
-  const { setStep, setMemberInfo, memberInfo, step } =
-    useContext(OnboardingContext);
+  const { setStep, setMemberInfo, memberInfo, step } = useOnboardingStore();
 
   // Initialize experiences based on memberInfo
   const [experiences, setExperiences] = useState(() => {
@@ -269,8 +267,14 @@ function StepNew() {
     }
   };
 
+  const { setFormik } = useFieldInputStore();
+
+  useEffect(() => {
+    setFormik(formik);
+  }, [formik, setFormik]);
+
   return (
-    <FieldInputContext.Provider value={formik}>
+    <>
       <form onSubmit={handleNext} className={styles.formContent}>
         {/* Render top-level fields */}
         <FieldInput
@@ -403,7 +407,7 @@ function StepNew() {
           </button>
         </div>
       </form>
-    </FieldInputContext.Provider>
+    </>
   );
 }
 

@@ -1,11 +1,9 @@
 import React from "react";
-import { useDispatch, useSelector } from "react-redux";
 import styles from "./JobFair.module.scss";
 import classNames from "classnames";
 import Link from "next/link";
 
 const JobFair = (props) => {
-  const dispatch = useDispatch();
   const { image, textOver, textUnder } = props;
   return (
     <div
@@ -26,10 +24,8 @@ const JobFair = (props) => {
       </div>
       <div className={styles.fairTitle}>
         <Link href="/">
-          <a>
-            【国内留学生向け】Work in Kanagawa Online
-            Fair/外国人留学生向けWEB合同会社説明会
-          </a>
+          【国内留学生向け】Work in Kanagawa Online
+          Fair/外国人留学生向けWEB合同会社説明会
         </Link>
       </div>
     </div>

@@ -72,7 +72,9 @@ const Faq = (props) => {
                   {activeIndex === index && (
                     <div className={classNames("accordionContent")}>
                       <p
-                        dangerouslySetInnerHTML={{ __html: item.description.replace(/\n/g, '<br>') }}
+                        dangerouslySetInnerHTML={{
+                          __html: item.description.replace(/\n/g, "<br>"),
+                        }}
                       />
 
                       {/* <NewLineToBr> {item.description} </NewLineToBr>

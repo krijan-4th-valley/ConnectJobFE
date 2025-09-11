@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../../styles/variables.scss";
 
 .selection {
     .image {
@@ -10,7 +10,7 @@
             width: 15rem;
         }
 
-        @media (max-width: $min) {
+        @media (max-width: $break-lg) {
             height: 6rem;
             width: 8rem;
         }

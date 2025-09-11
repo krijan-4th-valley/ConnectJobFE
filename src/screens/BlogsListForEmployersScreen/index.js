@@ -146,7 +146,7 @@ function BlogsListForEmployers() {
                               />
                             </div>
                             <br />
-                            <h5 className="card-title font-weight-bold">
+                            <h5 className="card-title fontBold">
                               {post.post_title}
                             </h5>
                             <p>更新日：{timeChange(post.updated_at)}</p>

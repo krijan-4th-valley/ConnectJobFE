@@ -1,4 +1,4 @@
-@import "~/variables.scss";
+@import "../../styles/variables.scss";
 @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
 
 .topHeader {
@@ -82,7 +82,7 @@
   display: inline-block;
   border-radius: 20.7px;
   text-align: left;
-  background-color: $primaryColor;
+  background-color: $primary-color;
   font-size: 2.6vh;
   height: 6.5vh;
   color: #fff;

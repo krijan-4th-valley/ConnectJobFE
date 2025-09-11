@@ -3,14 +3,13 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import styles from "./Onboarding.module.scss";
 import Spinner from "react-bootstrap/Spinner";
-import UserContext from "~/context/UserContext";
-import OnboardingContext from "~/context/Onboarding";
+import { useUserStore, useOnboardingStore } from "~/store";
 import React, { useContext, useMemo, useState, useEffect } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 
 function Step4({ dormant }) {
-  const { insertAttributes } = useContext(UserContext);
-  const { memberInfo, setStep, id } = useContext(OnboardingContext);
+  const { insertAttributes } = useUserStore();
+  const { memberInfo, setStep, id } = useOnboardingStore();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const isMounted = React.useRef(true); // Track if component is mounted
